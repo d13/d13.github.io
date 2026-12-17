@@ -11,3 +11,4 @@ out
 pnpm-lock.yaml
 site.webmanifest.njk
 src/media
+custom-elements.json

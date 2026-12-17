@@ -5,6 +5,7 @@
     "eamodio.gitlens",
     "esbenp.prettier-vscode",
     "jackolope.lit-analyzer-plugin",
-    "stylelint.vscode-stylelint"
+    "stylelint.vscode-stylelint",
+    "wc-toolkit.web-components-language-server"
   ]
 }
