@@ -1126,6 +1126,7 @@
     grid-row: 1;
     gap: var(--gl-ed-card-gap);
     padding-top: calc(var(--cs-node-y) - var(--cs-card-meta-y));
+    pointer-events: none;
   }
 
   .cs-beat--cards-left .cs-beat__cards {
@@ -1177,6 +1178,7 @@
 
   .cs-card {
     padding: 1.5rem 1.75rem;
+    pointer-events: auto;
     background: var(--gl-surface-base);
     border: var(--gl-ed-card-border-w, 1px) solid var(--gl-border-raised);
     border-left: 4px solid var(--cs-lane);
@@ -1637,6 +1639,7 @@
       gap: 1rem;
       align-self: stretch;
       padding: 1.5rem 1.25rem;
+      pointer-events: auto;
       background: var(--gl-surface-base);
       border: var(--gl-ed-card-border-w, 1px) solid var(--gl-border-raised);
       border-left: 4px solid var(--cs-lane);
