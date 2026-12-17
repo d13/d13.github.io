@@ -88,6 +88,7 @@ To use the compound config, start Chrome with `--remote-debugging-port=9222` or 
 - **Routing.** File-based. `/` is the primary surface; in-page nav uses section anchors (`#about`, `#story`, `#work`, `#connect`). `/story` is the only secondary page.
 - **Locked copy.** The hero intro + sub-line (now inline in `index.astro`) are positioning-locked. Treat as data, not copy.
 - **Accessibility.** Skip-links at the top of every page. Custom elements declare `aria-hidden` where they are decorative. Case-study modals are native `<dialog closedby="any">` opened via invoker commands (`command="show-modal"` / `commandfor`), no JS wiring.
+- **Comments**: write none by default. Never describe this repo's code in a comment, and delete such comments in the code you change. An added comment is one short line (two at most) and carries one of four tags: `HACK:` (don't copy this), `KEEP:` (don't simplify this — state the constraint), `SEE:` (a fact from outside the repo, with its source) or `TODO:` (a gap outside the task). Never rely on a comment to learn what code does — read the code.
 
 ## Common gotchas
 
