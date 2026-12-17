@@ -2,16 +2,7 @@ import { css, html, LitElement, nothing, type PropertyValues, type TemplateResul
 import { customElement, query, state } from 'lit/decorators.js';
 import { currentSection, getMode, getTheme, sections, setMode, setTheme, stateChanged } from './state';
 
-/**
- * VS Code-style quick pick for the case study:
- * - ⌘P / Ctrl+P: jump to a section.
- * - ⌘⇧P / Ctrl+Shift+P (or F1): commands.
- * - ⌘K ⌘T (or ⌘K then T): color theme. Arrowing or hovering previews live,
- *   Enter or click commits, Esc reverts.
- * Any element with `data-cs-command="theme"` opens the theme pick too.
- */
-
-type Mode = 'sections' | 'commands' | 'themes';
+type Mode = 'quick' | 'sections' | 'commands' | 'themes';
 
 interface ThemeConfig {
   id: string;
@@ -29,37 +20,46 @@ interface Config {
 interface Item {
   id: string;
   label: string;
-  detail?: string;
+  icon?: string;
+  description?: string;
+  keys?: string[];
   group?: string;
   run: () => void;
 }
 
 const placeholders: Record<Mode, string> = {
+  quick: 'Search sections by name, or type > to run a command',
   sections: 'Go to section',
   commands: 'Type a command',
   themes: 'Select Color Theme (Up/Down Keys to Preview)',
 };
 
+const commandPrefix = '>';
+
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+const modKey = isMac ? '⌘' : 'Ctrl';
+const shiftKey = isMac ? '⇧' : 'Shift';
 
 @customElement('cs-palette')
 export class CsPalette extends LitElement {
   static override styles = css`
     dialog {
       position: fixed;
-      top: calc(var(--cs-header-h) + 0.5rem);
-      width: min(36rem, calc(100vw - 2rem));
+      top: calc(var(--cs-header-h) + 0.375rem);
+      box-sizing: content-box;
+      width: min(600px, calc(100vw - 2rem));
       max-height: min(28rem, calc(100vh - 6rem));
       padding: 0;
       margin: 0 auto;
       overflow: hidden;
       font-family: var(--gl-ui-font);
-      font-size: 0.8125rem;
-      color: var(--gl-fg);
-      background: var(--gl-surface-overlay);
-      border: 1px solid var(--gl-border-raised);
-      border-radius: 6px;
-      box-shadow: 0 8px 28px var(--gl-shadow);
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--qi-fg);
+      background: var(--qi-bg);
+      border: 1px solid var(--qi-border);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
     }
 
     dialog[open] {
@@ -72,71 +72,152 @@ export class CsPalette extends LitElement {
     }
 
     .input {
-      padding: 0.5rem;
+      padding: 6px 6px 4px;
     }
 
     input {
       box-sizing: border-box;
       width: 100%;
-      padding: 0.375rem 0.625rem;
+      height: 25px;
+      padding: 4px 6px;
       font: inherit;
-      color: var(--gl-fg);
-      outline: none;
-      background: var(--gl-surface-base);
-      border: 1px solid var(--gl-border-focus);
-      border-radius: 2px;
+      color: var(--qi-input-fg);
+      background: var(--qi-input-bg);
+      border: 1px solid var(--qi-input-border);
+      border-radius: 6px;
+    }
+
+    input::placeholder {
+      color: var(--qi-placeholder);
+    }
+
+    input:focus {
+      outline: 1px solid var(--qi-focus-border);
+      outline-offset: -1px;
     }
 
     ul {
       flex: 1;
-      padding: 0 0 0.5rem;
+      padding: 0 6px 7px;
       margin: 0;
       overflow-y: auto;
       list-style: none;
     }
 
-    .group {
-      padding: 0.375rem 1rem 0.125rem;
-      font-size: 0.6875rem;
-      color: var(--gl-fg-secondary);
-      text-align: right;
-      border-top: 1px solid var(--gl-divider-base);
-    }
-
-    .group:first-child {
-      border-top: 0;
+    .separator {
+      height: 0;
+      margin: 0.75px 0;
+      border-top: 1px solid var(--qi-group-border);
     }
 
     [role='option'] {
       display: flex;
-      gap: 1rem;
       align-items: center;
-      justify-content: space-between;
-      min-height: 1.75rem;
-      padding: 0.125rem 1rem;
+      height: 22px;
+      padding: 0 6px 0 11px;
+      line-height: 22px;
+      white-space: nowrap;
       cursor: pointer;
+      border-radius: 3px;
+    }
+
+    [role='option']:hover {
+      outline: var(--qi-hover-outline);
+      outline-offset: -1px;
+      background: var(--qi-hover-bg);
     }
 
     [role='option'][aria-selected='true'] {
-      color: var(--gl-actions-primary-fg);
-      outline: 1px solid var(--gl-border-focus);
+      color: var(--qi-focus-fg);
+      outline: var(--qi-focus-outline);
       outline-offset: -1px;
-      background: var(--gl-list-active-bg);
+      background: var(--qi-focus-bg);
     }
 
-    .detail {
-      font-size: 0.75rem;
-      color: var(--gl-fg-secondary);
-      white-space: nowrap;
+    .icon {
+      flex: none;
+      width: 16px;
+      margin-right: 6px;
+      font-family: var(--gl-mono-font);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--level, var(--qi-icon));
+      text-align: center;
+      letter-spacing: -0.04em;
     }
 
-    [aria-selected='true'] .detail {
+    .icon[data-level='H1'] {
+      --level: var(--qi-h1);
+    }
+
+    .icon[data-level='H2'] {
+      --level: var(--qi-h2);
+    }
+
+    .icon[data-level='H3'] {
+      --level: var(--qi-h3);
+    }
+
+    [aria-selected='true'] .icon {
+      color: var(--qi-focus-icon, var(--level));
+    }
+
+    .label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .description {
+      margin-left: 0.5em;
+      font-size: 0.9em;
+      opacity: var(--qi-desc-opacity);
+    }
+
+    .group {
+      margin-left: 1rem;
+      font-size: 11px;
+      color: var(--qi-group-fg);
+    }
+
+    [aria-selected='true'] .group {
       color: inherit;
     }
 
+    .keys {
+      display: flex;
+      gap: 2px;
+      margin-left: 1rem;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 12px;
+      height: 10px;
+      padding: 3px 5px;
+      font: inherit;
+      font-size: 11px;
+      line-height: 10px;
+      color: var(--qi-key-fg);
+      background: var(--qi-key-bg);
+      border: 1px solid var(--qi-key-border);
+      border-bottom-color: var(--qi-key-bottom);
+      border-radius: 3px;
+      box-shadow: inset 0 -1px 0 var(--qi-key-shadow);
+    }
+
+    [aria-selected='true'] kbd {
+      color: inherit;
+      background: transparent;
+      border-color: var(--qi-focus-key-border);
+    }
+
     .empty {
-      padding: 0.25rem 1rem;
-      color: var(--gl-fg-secondary);
+      padding: 0 11px;
+      line-height: 22px;
     }
 
     .status {
@@ -145,12 +226,12 @@ export class CsPalette extends LitElement {
       left: 50%;
       padding: 0.5rem 0.875rem;
       font-family: var(--gl-ui-font);
-      font-size: 0.8125rem;
-      color: var(--gl-fg);
-      background: var(--gl-surface-overlay);
-      border: 1px solid var(--gl-border-raised);
-      border-radius: 4px;
-      box-shadow: 0 8px 28px var(--gl-shadow);
+      font-size: 13px;
+      color: var(--qi-fg);
+      background: var(--qi-bg);
+      border: 1px solid var(--qi-border);
+      border-radius: 6px;
+      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
       transform: translateX(-50%);
     }
 
@@ -160,6 +241,7 @@ export class CsPalette extends LitElement {
   `;
 
   @state() private mode: Mode = 'sections';
+  private home: 'quick' | 'sections' = 'sections';
   @state() private filter = '';
   @state() private active = 0;
   @state() private status = '';
@@ -169,7 +251,6 @@ export class CsPalette extends LitElement {
 
   private config!: Config;
   private themeBeforePreview: string | undefined;
-  private chordUntil = 0;
   private statusTimer: number | undefined;
 
   override connectedCallback(): void {
@@ -193,8 +274,9 @@ export class CsPalette extends LitElement {
   open(mode: Mode): void {
     if (this.dialog.open && this.mode === 'themes' && mode !== 'themes') this.revertPreview();
     this.mode = mode;
+    if (mode === 'quick' || mode === 'sections') this.home = mode;
     this.filter = '';
-    this.input.value = '';
+    this.input.value = mode === 'commands' ? commandPrefix : '';
     const items = this.items;
     if (mode === 'themes') {
       this.themeBeforePreview = getTheme();
@@ -239,7 +321,10 @@ export class CsPalette extends LitElement {
   private get items(): Item[] {
     const all = this.allItems();
     const q = this.filter.trim().toLowerCase();
-    return q ? all.filter(i => `${i.label} ${i.detail ?? ''}`.toLowerCase().includes(q)) : all;
+    if (!q) return all;
+    return all.filter(
+      i => (this.mode !== 'quick' || i.group != null) && `${i.label} ${i.description ?? ''}`.toLowerCase().includes(q),
+    );
   }
 
   private allItems(): Item[] {
@@ -254,24 +339,42 @@ export class CsPalette extends LitElement {
             this.close();
           },
         }));
-      case 'sections':
-        return sections().map(el => ({
-          id: el.id,
-          label: el.dataset.csLabel ?? el.id,
-          detail: el.dataset.csDetail,
-          run: () => {
-            this.close();
-            this.goTo(el);
+      case 'quick':
+        return [
+          {
+            id: 'quick:sections',
+            label: 'Go to Section',
+            keys: [modKey, 'P'],
+            run: () => {
+              this.open('sections');
+            },
           },
-        }));
+          {
+            id: 'quick:commands',
+            label: 'Show and Run Commands',
+            description: commandPrefix,
+            keys: [shiftKey, modKey, 'P'],
+            run: () => {
+              this.open('commands');
+            },
+          },
+          {
+            id: 'quick:themes',
+            label: 'Select Color Theme',
+            run: () => {
+              this.open('themes');
+            },
+          },
+          ...this.sectionItems().map(item => ({ ...item, group: 'sections' })),
+        ];
+      case 'sections':
+        return this.sectionItems();
       case 'commands': {
         const next = getMode() === 'read' ? 'Skim' : 'Read';
-        const key = (mac: string, other: string) => (isMac ? mac : other);
         return [
           {
             id: 'theme',
             label: 'Preferences: Color Theme',
-            detail: key('⌘K ⌘T', 'Ctrl+K Ctrl+T'),
             run: () => {
               this.open('themes');
             },
@@ -279,7 +382,7 @@ export class CsPalette extends LitElement {
           {
             id: 'go',
             label: 'Go to Section…',
-            detail: key('⌘P', 'Ctrl+P'),
+            keys: [modKey, 'P'],
             run: () => {
               this.open('sections');
             },
@@ -303,7 +406,7 @@ export class CsPalette extends LitElement {
           {
             id: 'source',
             label: 'Open GitLens Source on GitHub',
-            detail: 'gitkraken/vscode-gitlens',
+            description: 'gitkraken/vscode-gitlens',
             run: () => {
               this.close();
               window.open(this.config.sourceUrl, '_blank', 'noopener');
@@ -312,6 +415,19 @@ export class CsPalette extends LitElement {
         ];
       }
     }
+  }
+
+  private sectionItems(): Item[] {
+    return sections().map(el => ({
+      id: el.id,
+      label: el.dataset.csLabel ?? el.id,
+      icon: el.querySelector('h1, h2, h3, h4, h5, h6')?.tagName,
+      description: el.dataset.csDetail,
+      run: () => {
+        this.close();
+        this.goTo(el);
+      },
+    }));
   }
 
   private goTo(el: HTMLElement): void {
@@ -371,7 +487,7 @@ export class CsPalette extends LitElement {
             const groupLabel = item.group && item.group !== lastGroup ? item.group : undefined;
             lastGroup = item.group;
             return html`
-              ${groupLabel ? html`<li class="group" role="presentation">${groupLabel}</li>` : nothing}
+              ${groupLabel && i > 0 ? html`<li class="separator" role="presentation"></li>` : nothing}
               <li
                 id=${`cs-opt-${String(i)}`}
                 role="option"
@@ -383,8 +499,16 @@ export class CsPalette extends LitElement {
                   item.run();
                 }}
               >
-                <span>${item.label}</span>
-                ${item.detail ? html`<span class="detail">${item.detail}</span>` : nothing}
+                ${item.icon
+                  ? html`<span class="icon" data-level=${item.icon} aria-hidden="true">${item.icon}</span>`
+                  : nothing}
+                <span class="label"
+                  >${item.label}${item.description
+                    ? html`<span class="description">${item.description}</span>`
+                    : nothing}</span
+                >
+                ${groupLabel ? html`<span class="group">${groupLabel}</span>` : nothing}
+                ${item.keys ? html`<span class="keys">${item.keys.map(k => html`<kbd>${k}</kbd>`)}</span>` : nothing}
               </li>
             `;
           })}
@@ -421,25 +545,15 @@ export class CsPalette extends LitElement {
   };
 
   private readonly onDocumentClick = (e: MouseEvent): void => {
-    const trigger = (e.target as Element | null)?.closest('[data-cs-command]');
-    if (trigger?.getAttribute('data-cs-command') === 'theme') this.open('themes');
+    const command = (e.target as Element | null)?.closest('[data-cs-command]')?.getAttribute('data-cs-command');
+    if (command === 'theme') this.open('themes');
+    else if (command === 'quick') this.open('quick');
   };
 
   private readonly onGlobalKeydown = (e: KeyboardEvent): void => {
     const mod = isMac ? e.metaKey : e.ctrlKey;
     const key = e.key.toLowerCase();
 
-    if (Date.now() < this.chordUntil && key === 't') {
-      e.preventDefault();
-      this.chordUntil = 0;
-      this.open('themes');
-      return;
-    }
-    if (mod && key === 'k') {
-      e.preventDefault();
-      this.chordUntil = Date.now() + 1500;
-      return;
-    }
     if ((mod && e.shiftKey && key === 'p') || e.key === 'F1') {
       e.preventDefault();
       this.open('commands');
@@ -457,7 +571,6 @@ export class CsPalette extends LitElement {
   };
 
   private readonly onDialogClick = (e: MouseEvent): void => {
-    // A click on the backdrop lands on the dialog itself, outside its box.
     if (e.target !== this.dialog) return;
     const r = this.dialog.getBoundingClientRect();
     const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
@@ -465,7 +578,9 @@ export class CsPalette extends LitElement {
   };
 
   private readonly onInput = (e: InputEvent): void => {
-    this.filter = (e.target as HTMLInputElement).value;
+    const value = (e.target as HTMLInputElement).value;
+    if (this.mode !== 'themes') this.mode = value.startsWith(commandPrefix) ? 'commands' : this.home;
+    this.filter = this.mode === 'commands' ? value.slice(commandPrefix.length) : value;
     this.active = 0;
     if (this.mode === 'themes') {
       const first = this.items.at(0);

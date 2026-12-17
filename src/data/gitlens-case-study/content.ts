@@ -25,6 +25,9 @@ export const trackX: Record<Track, number> = {
   'third-party': 80,
 };
 
+/** The anchor name of a card that brings in `track`, which its node and line start position against. */
+export const cardAnchor = (beatId: string, track: Track) => `--cs-card-${beatId}-${track}`;
+
 /** A shot is a capture or crop, named without its theme suffix, e.g. `captures/07-commit-details-v12.2.0`. */
 export interface ShotRef {
   src: string;
@@ -33,24 +36,30 @@ export interface ShotRef {
   version: string;
 }
 
-export type Layer = { kind: 'shot'; shot: ShotRef } | { kind: 'pair'; items: { label: string; shot: ShotRef }[] };
+/** A region of a capture as fractions of the full frame: x0, y0, x1, y1. */
+export type Region = readonly [number, number, number, number];
+
+export interface View {
+  shot: ShotRef;
+  region?: Region;
+}
 
 export interface Card {
   /** The first sentence: what Skim mode keeps. */
   lede: string;
   /** The rest of the card's text, hidden in Skim mode. */
   rest?: string;
-  /** What the pinned capture crossfades to as this card crosses the reading line. */
-  layer?: Layer;
+  /** What the pinned capture crossfades or zooms to as this card crosses the reading line. */
+  view?: View;
+  /** A card after the first that brings in a track: it gets its own node on that track. */
+  track?: Track;
 }
 
 export interface SpineLine {
   track: Track;
-  /** Where the line starts in this section: the top edge, or the beat's node. */
-  from?: 'top' | 'node';
-  /** Where it ends: the bottom edge, or a merge into the components track at the node. */
+  from?: 'top' | 'node' | 'card';
   to?: 'bottom' | 'merge';
-  dashed?: boolean;
+  dashed?: boolean | 'until-node' | 'from-node';
   thin?: boolean;
 }
 
@@ -105,50 +114,47 @@ export interface Chapter {
 const shot = (src: string, view: string, version: string): ShotRef => ({ src, view, version });
 
 const welcome121 = shot('captures/01c-welcome-v12.1.0', 'Welcome page with uppercase, letter-spaced buttons', '12.1');
-const settingsHeading121 = shot(
-  'crops/settings-heading',
-  'Settings page heading with the large logo and large type',
-  '12.1',
-);
-const uppercaseButton121 = shot(
-  'crops/uppercase-button',
-  'Uppercase button reading “See what’s new in GitLens 12”',
-  '12.1',
-);
+const settings121 = shot('captures/01b-settings-v12.1.0', 'Settings page with the large logo and large type', '12.1');
 const commitDetails122 = shot(
   'captures/07-commit-details-v12.2.0',
   'Commit Details, the first Lit webview, beside theme.scss',
   '12.2',
 );
-const commitDetailsPanel122 = shot('crops/commit-details-panel-v12.2', 'Commit Details panel, roomy', '12.2');
-const inspectHeader198 = shot(
-  'crops/inspect-header-v19.8',
-  'Inspect header for the same commit, at IDE density',
+const commitDetails198 = shot(
+  'captures/07-commit-details-v19.8.0',
+  'Inspect showing the same commit beside theme.scss, at IDE density',
   '19.8',
 );
+const graphScss156 = shot(
+  'captures/15-graph-scss-v15.6.0',
+  'graph.scss: Commit Graph styles taking radius and spacing from Shoelace tokens',
+  '15.6',
+);
 const graph122 = shot('captures/03-graph-v12.2.0', 'The first Commit Graph, built on the React library', '12.2');
-const graphBanner122 = shot(
-  'crops/graph-preview-banner-v12.2',
-  'Commit Graph “GitLens+ Feature Preview” banner',
-  '12.2',
-);
 const focus141 = shot('captures/04-focus-v14.1.0', 'Focus view built from the shared web components', '14.1');
-const focusRows141 = shot(
-  'crops/focus-issue-rows-v14.1',
-  'Focus view issue rows from the shared web components',
-  '14.1',
-);
-const colorMix122 = shot(
-  'crops/color-mix-lines-v12.2',
-  'theme.scss lines 37–45: color-mix() copies of the background',
-  '12.2',
-);
-const ladder122 = shot(
-  'crops/foreground-ladder-v12.2',
-  'theme.scss lines 54–58: the foreground opacity ladder',
-  '12.2',
-);
+
+const regions = {
+  uppercaseButton: [0.397, 0.621, 0.629, 0.673],
+  commitDetailsPanel: [0, 0.13, 0.28, 0.4],
+  inspectHeader: [0.035, 0.02, 0.26, 0.22],
+  colorMixLines: [0.285, 0.07, 0.95, 0.33],
+  foregroundLadder: [0.285, 0.495, 0.95, 0.615],
+  shoelaceRules: [0, 0.17, 0.62, 0.58],
+  graphBanner: [0.02, 0.05, 0.99, 0.21],
+  focusRows: [0.02, 0.53, 0.99, 0.95],
+} satisfies Record<string, Region>;
+
 const graph171 = shot('captures/06-graph-v17.1.0', 'Commit Graph with the Lit app shell', '17.1');
+const copilotGrep = shot(
+  'captures/08a-copilot-grep-v19.8.0',
+  'Copilot Chat finding a menu button component by grepping and reading source files',
+  '19.8',
+);
+const copilotMcp = shot(
+  'captures/08b-copilot-wcai-mcp-v19.8.0',
+  'Copilot Chat finding the same component by calling the Web Component AI Tools MCP server',
+  '19.8',
+);
 
 // ---------------------------------------------------------------------------
 // Chapters
@@ -199,12 +205,12 @@ export const chapters: Chapter[] = [
           {
             lede: 'What it didn’t have was a design language.',
             rest: 'There were about seven webviews, each its own HTML template, stylesheet, and hand-written DOM script. There were no components. Colors were calculated at runtime: a script read about 15 VS Code theme variables and lightened, darkened, and faded them into roughly 40 variants like <code>--color-foreground--85</code>. Light and dark themes were handled with hand-written overrides, and high contrast wasn’t handled at all.',
-            layer: { kind: 'shot', shot: settingsHeading121 },
+            view: { shot: settings121 },
           },
           {
             lede: 'These were practical answers from a capable engineer.',
             rest: 'But they meant every new screen started from scratch, and nothing guaranteed that GitLens looked or behaved like one product, or like part of VS Code.',
-            layer: { kind: 'shot', shot: uppercaseButton121 },
+            view: { shot: welcome121, region: regions.uppercaseButton },
           },
         ],
         spine: { lines: [L('tokens', { from: 'node' })], node: 'tokens' },
@@ -226,17 +232,11 @@ export const chapters: Chapter[] = [
         cards: [
           {
             lede: 'Seven weeks in, I added GitLens’s first Lit components.',
-            layer: { kind: 'shot', shot: commitDetailsPanel122 },
+            view: { shot: commitDetails122, region: regions.commitDetailsPanel },
           },
           {
             lede: 'With those first new webviews, I also began moving GitLens from its roomy, brand-like look toward the density developers expect in an IDE, so it would read as part of VS Code, not a site inside it.',
-            layer: {
-              kind: 'pair',
-              items: [
-                { label: 'v12.2', shot: commitDetailsPanel122 },
-                { label: '19.8, same commit', shot: inspectHeader198 },
-              ],
-            },
+            view: { shot: commitDetails198, region: regions.inspectHeader },
           },
         ],
         spine: { lines: [L('tokens'), L('components', { from: 'node' })], node: 'components' },
@@ -253,7 +253,7 @@ export const chapters: Chapter[] = [
           {
             lede: 'In the same release, I turned an extracted set of React components into a real, published library for the new Commit Graph, and built the bridge that let it talk to the extension.',
           },
-          { lede: 'Components started to have a system.', layer: { kind: 'shot', shot: graphBanner122 } },
+          { lede: 'Components started to have a system.', view: { shot: graph122, region: regions.graphBanner } },
         ],
         spine: { lines: [L('tokens'), L('components'), L('shared', { from: 'node' })], node: 'shared' },
       },
@@ -272,7 +272,7 @@ export const chapters: Chapter[] = [
           {
             lede: 'GitLens adopted it first, then GitKraken Desktop, then gitkraken.dev.',
             rest: 'Components became a GitKraken system, led from GitLens.',
-            layer: { kind: 'shot', shot: focusRows141 },
+            view: { shot: focus141, region: regions.focusRows },
           },
         ],
         spine: { lines: [L('tokens'), L('components'), L('shared')], node: 'shared' },
@@ -288,16 +288,25 @@ export const chapters: Chapter[] = [
         cards: [
           {
             lede: 'I moved color out of JavaScript and into CSS <code>color-mix()</code>, but the variables stayed the same: an opacity ladder and lightened or darkened copies of a few theme colors.',
-            layer: { kind: 'shot', shot: colorMix122 },
+            view: { shot: commitDetails122, region: regions.colorMixLines },
           },
           {
             lede: 'Size, spacing, type, and roundness had no scale of their own, only the ones borrowed from third-party component libraries.',
-            layer: { kind: 'shot', shot: settingsHeading121 },
+            view: { shot: graphScss156, region: regions.shoelaceRules },
+            track: 'third-party',
           },
-          { lede: 'Tokens moved, but they didn’t become a language.', layer: { kind: 'shot', shot: ladder122 } },
+          {
+            lede: 'Tokens moved, but they didn’t become a language.',
+            view: { shot: commitDetails122, region: regions.foregroundLadder },
+          },
         ],
         spine: {
-          lines: [L('tokens'), L('components'), L('shared'), L('third-party', { from: 'node', thin: true })],
+          lines: [
+            L('tokens', { dashed: 'from-node' }),
+            L('components'),
+            L('shared'),
+            L('third-party', { from: 'card', thin: true }),
+          ],
           node: 'tokens',
         },
       },
@@ -334,9 +343,12 @@ export const chapters: Chapter[] = [
         trackNote: 'tokens: nothing to find',
         title: 'Agents arrive',
         side: 'left',
-        placeholder: {
-          title: 'Session pair',
-          note: 'Shot 8, still to capture: an older agent session grepping files to find components, and a newer one calling the Web Component AI Tools MCP tools instead.',
+        capture: {
+          label: 'Copilot session',
+          options: [
+            { label: 'Grepping files', shot: copilotGrep },
+            { label: 'MCP tools', shot: copilotMcp },
+          ],
         },
         cards: [
           {
@@ -354,7 +366,6 @@ export const chapters: Chapter[] = [
         spine: {
           lines: [L('tokens', { dashed: true }), L('components'), L('shared'), L('third-party', { thin: true })],
           node: 'components',
-          ghost: 'tokens',
         },
       },
       {
@@ -407,7 +418,12 @@ export const chapters: Chapter[] = [
           },
         ],
         spine: {
-          lines: [L('tokens'), L('components'), L('shared'), L('third-party', { thin: true })],
+          lines: [
+            L('tokens', { dashed: 'until-node' }),
+            L('components'),
+            L('shared'),
+            L('third-party', { thin: true }),
+          ],
           node: 'tokens',
         },
       },

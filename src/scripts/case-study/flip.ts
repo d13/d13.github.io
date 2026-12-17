@@ -1,10 +1,6 @@
 import { css, html, LitElement, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 
-/**
- * A pair (or more) that flips in place: one frame, a small segmented toggle above
- * it. ←/→ flip while the toggle has focus. Children carry `data-label`.
- */
 @customElement('cs-flip')
 export class CsFlip extends LitElement {
   static override styles = css`
@@ -55,6 +51,10 @@ export class CsFlip extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.labels = this.frames.map(f => f.dataset.label ?? '');
+    this.index = Math.max(
+      0,
+      this.frames.findIndex(f => !f.hidden),
+    );
   }
 
   override render(): TemplateResult {
