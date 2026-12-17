@@ -1,0 +1,18 @@
+# Shot 10 stage 3: a derived foreground, --gl-color-feedback-success-fg, in OKLab with contrast-color()
+# File:   src/webviews/apps/shared/styles/colors.scss
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  182-183, 185-187, 202, 305-309
+# ----------------------------------------------------------------
+	--gl-color-feedback-success-bg: color-mix(in oklab, var(--vscode-charts-green) 17%, var(--gl-color-surface-base));
+	--gl-color-feedback-success-border: var(--vscode-charts-green);
+
+	// On-fill derivation, not a token lookup: VS Code has no general "text on a colored fill" color,
+	// and no single global value can satisfy amber, green and red at once. Picks black or white from the
+	// fill's own lightness, flipping hard at the threshold (x1000 then clamped to 0..1).
+	--gl-color-feedback-success-fg: oklab(from var(--gl-color-feedback-success-bg) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+
+@supports (color: contrast-color(red)) {
+	:root {
+		--gl-color-feedback-success-fg: contrast-color(var(--gl-color-feedback-success-bg));
+	}
+}

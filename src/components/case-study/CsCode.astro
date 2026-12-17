@@ -1,0 +1,80 @@
+---
+import type { Snippet } from '../../data/gitlens-case-study/content';
+
+interface Props {
+  snippet: Snippet;
+  class?: string;
+}
+
+const { snippet, class: className } = Astro.props;
+
+const files = import.meta.glob<string>('/src/data/gitlens-case-study/snippets/*.txt', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const raw = files[`/src/data/gitlens-case-study/snippets/${snippet.file}`];
+if (raw == null) throw new Error(`CsCode: missing snippet ${snippet.file}`);
+
+const all = raw.replace(/\r\n/g, '\n').split('\n');
+const rule = all.findIndex(line => /^# -{8,}/.test(line));
+const header = all.slice(0, rule);
+const body = all.slice(rule + 1);
+
+const meta = Object.fromEntries(
+  header
+    .map(line => /^#\s+(File|Rev|Lines|Commit|Source):\s+(.*)$/.exec(line))
+    .filter(m => m != null)
+    .map(m => [m[1], m[2].trim()]),
+);
+
+interface Line {
+  text: string;
+  mark?: '-' | '+';
+  gap?: boolean;
+}
+
+const dedent = (lines: string[]): Line[] => {
+  const split = lines.map(line => {
+    const m = /^([-+])\t/.exec(line);
+    return { mark: m?.[1] as Line['mark'], text: (m ? line.slice(1) : line).replace(/\t/g, '  ') };
+  });
+  const indents = split.filter(l => l.text.trim()).map(l => /^ */.exec(l.text)?.[0].length ?? 0);
+  const cut = indents.length ? Math.min(...indents) : 0;
+  return split.map(l => ({ mark: l.mark, text: l.text.slice(cut) }));
+};
+
+const trim = (lines: string[]) => {
+  let start = 0;
+  let end = lines.length;
+  while (start < end && !lines[start].trim()) start++;
+  while (end > start && !lines[end - 1].trim()) end--;
+  return lines.slice(start, end);
+};
+
+const ranges = snippet.lines ?? [[1, body.length]];
+const rows: Line[] = ranges.flatMap(([from, to], i) => [
+  ...(i > 0 ? [{ text: '⋯', gap: true }] : []),
+  ...dedent(trim(body.slice(from - 1, to))),
+]);
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rowClass = (row: Line) =>
+  row.gap ? 'cs-code__gap' : row.mark === '-' ? 'cs-code__line--del' : row.mark === '+' ? 'cs-code__line--add' : '';
+const html = rows
+  .map(row => {
+    const text = escape(`${row.mark ? `${row.mark} ` : ''}${row.text}`);
+    const cls = rowClass(row);
+    return cls ? `<span class="${cls}">${text}</span>` : text;
+  })
+  .join('\n');
+
+const source = [meta.File ?? (meta.Commit ? `commit ${meta.Commit}` : undefined), meta.Rev, meta.Lines && `lines ${meta.Lines}`]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<figure class:list={['cs-code', { 'cs-code--prose': snippet.prose }, className]}>
+  {source && <figcaption class="cs-code__source">{source}</figcaption>}
+  <pre class="cs-code__body" tabindex="0"><code set:html={html} /></pre>
+</figure>

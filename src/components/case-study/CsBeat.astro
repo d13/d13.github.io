@@ -1,5 +1,6 @@
 ---
 import { cardAnchor, trackLabels, trackX, type Beat, type ShotRef, type Flip } from '../../data/gitlens-case-study/content';
+import CsCode from './CsCode.astro';
 import CsShot from './CsShot.astro';
 import CsSpine from './CsSpine.astro';
 import { planStage } from './stage';
@@ -15,7 +16,7 @@ const isFlip = (c: Beat['capture']): c is Flip => c != null && 'options' in c;
 const capture = beat.capture;
 const headingId = `${beat.id}-title`;
 
-const hasMedia = capture != null || beat.stats != null || beat.placeholder != null;
+const hasMedia = capture != null || beat.stats != null || beat.swaps != null;
 const mediaSizes = '(min-width: 900px) 62vw, 100vw';
 const zoomSizes = '(min-width: 900px) 124vw, 100vw';
 const baseShot: ShotRef | undefined = capture == null ? undefined : isFlip(capture) ? undefined : capture;
@@ -125,12 +126,53 @@ const stage = baseShot ? planStage(beat.id, baseShot, beat.cards) : undefined;
 
             {isFlip(capture) && (
               <cs-flip class="cs-stage cs-stage--flip" label={capture.label}>
-                {capture.options.map((option, index) => (
-                  <div class="cs-stage__frame" data-label={option.label} hidden={index < capture.options.length - 1 ? true : undefined}>
-                    <CsShot shot={option.shot} sizes={mediaSizes} />
-                  </div>
-                ))}
+                {capture.options.map((option, index) => {
+                  const shown = capture.start === 'first' ? 0 : capture.options.length - 1;
+                  return (
+                    <div
+                      class:list={['cs-stage__frame', { 'cs-stage__frame--code': 'snippet' in option }]}
+                      data-label={option.label}
+                      hidden={index !== shown ? true : undefined}
+                    >
+                      {'snippet' in option ? (
+                        <CsCode snippet={option.snippet} />
+                      ) : (
+                        <CsShot shot={option.shot} sizes={mediaSizes} />
+                      )}
+                    </div>
+                  );
+                })}
               </cs-flip>
+            )}
+
+            {beat.swaps && (
+              <div class="cs-swaps">
+                {beat.swaps.items.map(swap => (
+                  <section class:list={['cs-swap', { 'cs-swap--wide': swap.wide }]} aria-label={swap.name}>
+                    <p class="cs-swap__head">
+                      <span class="cs-swap__name">{swap.name}</span>
+                      {swap.identical && <span class="cs-swap__badge">0 pixels changed</span>}
+                    </p>
+                    {swap.identical ? (
+                      <CsShot shot={swap.after} sizes="(min-width: 900px) 30vw, 100vw" class="cs-swap__shot" />
+                    ) : (
+                      <cs-flip label={swap.name}>
+                        <div data-label="v19.7" hidden>
+                          <CsShot shot={swap.before} sizes="(min-width: 900px) 30vw, 100vw" class="cs-swap__shot" />
+                        </div>
+                        <div data-label="v19.8">
+                          <CsShot shot={swap.after} sizes="(min-width: 900px) 30vw, 100vw" class="cs-swap__shot" />
+                        </div>
+                      </cs-flip>
+                    )}
+                    <p class="cs-swap__change">{swap.change}</p>
+                  </section>
+                ))}
+                <p class="cs-swaps__stat">
+                  <span class="cs-swaps__value">{beat.swaps.stat.value}</span>
+                  <span class="cs-swaps__label">{beat.swaps.stat.label}</span>
+                </p>
+              </div>
             )}
 
             {beat.stats && (
@@ -144,12 +186,6 @@ const stage = baseShot ? planStage(beat.id, baseShot, beat.cards) : undefined;
               </dl>
             )}
 
-            {beat.placeholder && (
-              <div class="cs-placeholder" role="note">
-                <p class="cs-placeholder__title">{beat.placeholder.title}</p>
-                <p class="cs-placeholder__note">{beat.placeholder.note}</p>
-              </div>
-            )}
           </div>
         </div>
       )

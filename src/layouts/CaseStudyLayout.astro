@@ -74,11 +74,16 @@ const boot = { themeIds, themeStorageKey, modeStorageKey, lightTheme: lightTheme
   <body class="cs-page">
     <a class="cs-skip" href="#cs-main">Skip to content</a>
     <header class="cs-header">
-      <p class="cs-header__title">
-        <a class="cs-header__home" href="/">Keith Daulton</a>
-        <span aria-hidden="true">·</span>
-        {heading}
-      </p>
+      <div class="cs-header__brand">
+        <a class="cs-header__logo" href="/" tabindex="-1" aria-hidden="true">
+          <img src="/media/branding/logo.svg" width="749" height="899" alt="" />
+        </a>
+        <p class="cs-header__title">
+          <a class="cs-header__home" href="/">Keith Daulton</a>
+          <span aria-hidden="true">·</span>
+          <span class="cs-header__heading">{heading}</span>
+        </p>
+      </div>
       <slot name="header-end" />
     </header>
     <main id="cs-main" class="cs-main">
