@@ -19,10 +19,18 @@ interface Props {
   eager?: boolean;
   /** Show the "captured in Dark+" notes for themes this shot has no capture for. */
   notes?: boolean;
+  images?: boolean;
   class?: string;
 }
 
-const { shot, sizes = '(min-width: 900px) 60vw, 100vw', eager = false, notes = true, class: className } = Astro.props;
+const {
+  shot,
+  sizes = '(min-width: 900px) 60vw, 100vw',
+  eager = false,
+  notes = true,
+  images = true,
+  class: className,
+} = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/gitlens-case-study/**/*.png', {
   eager: true,
@@ -64,27 +72,31 @@ const targetWidths = [640, 1280, 1920];
 ---
 
 <figure class:list={['cs-shot', className]}>
-  <div class="cs-shot__frame">
-    {
-      [...byFile.values()].map(({ image, variant, themes: served }) => {
-        const widths = targetWidths.filter(w => w < image.width).concat(image.width);
-        return (
-          <Image
-            class="cs-shot__img"
-            src={image}
-            widths={widths}
-            sizes={sizes}
-            format="webp"
-            quality={82}
-            loading={eager ? 'eager' : 'lazy'}
-            decoding="async"
-            data-themes={served.join(' ')}
-            alt={`${shot.view}, GitLens ${shot.version}, ${variantNames[variant]}`}
-          />
-        );
-      })
-    }
-  </div>
+  {
+    images && (
+    <div class="cs-shot__frame">
+      {
+        [...byFile.values()].map(({ image, variant, themes: served }) => {
+          const widths = targetWidths.filter(w => w < image.width).concat(image.width);
+          return (
+            <Image
+              class="cs-shot__img"
+              src={image}
+              widths={widths}
+              sizes={sizes}
+              format="webp"
+              quality={82}
+              loading={eager ? 'eager' : 'lazy'}
+              decoding="async"
+              data-themes={served.join(' ')}
+              alt={`${shot.view}, GitLens ${shot.version}, ${variantNames[variant]}`}
+            />
+          );
+        })
+      }
+    </div>
+    )
+  }
   {
     notes && fallbacks.length > 0 && (
       <figcaption class="cs-shot__notes">

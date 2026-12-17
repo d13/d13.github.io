@@ -1,35 +1,25 @@
 ---
-/**
- * One beat on the timeline: "lines + magazine overlap" with a pinned capture.
- *
- * The capture pins while the beat's cards scroll up past it, overlapping its edge.
- * As each card crosses the reading line, the capture crossfades to that card's
- * crop. Each card owns a view timeline (--cs-c0…--cs-c3), and `timeline-scope` on
- * the beat lets the capture's layers subscribe to them. Without scroll timelines,
- * or with reduced motion, it is a plain static spread: every card visible, the
- * first capture shown.
- */
-import { trackLabels, trackX, type Beat, type ShotRef, type Flip } from '../../data/gitlens-case-study/content';
+import { cardAnchor, trackLabels, trackX, type Beat, type ShotRef, type Flip } from '../../data/gitlens-case-study/content';
 import CsShot from './CsShot.astro';
 import CsSpine from './CsSpine.astro';
+import { planStage } from './stage';
 
 interface Props {
   beat: Beat;
+  showNumeral?: boolean;
 }
 
-const { beat } = Astro.props;
+const { beat, showNumeral = true } = Astro.props;
 
 const isFlip = (c: Beat['capture']): c is Flip => c != null && 'options' in c;
 const capture = beat.capture;
 const headingId = `${beat.id}-title`;
-const layered = beat.cards
-  .map((card, index) => ({ layer: card.layer, index }))
-  .filter((l): l is { layer: NonNullable<typeof l.layer>; index: number } => l.layer != null);
 
 const hasMedia = capture != null || beat.stats != null || beat.placeholder != null;
 const mediaSizes = '(min-width: 900px) 62vw, 100vw';
-const layerSizes = '(min-width: 900px) 52vw, 100vw';
+const zoomSizes = '(min-width: 900px) 124vw, 100vw';
 const baseShot: ShotRef | undefined = capture == null ? undefined : isFlip(capture) ? undefined : capture;
+const stage = baseShot ? planStage(beat.id, baseShot, beat.cards) : undefined;
 ---
 
 <section
@@ -38,29 +28,51 @@ const baseShot: ShotRef | undefined = capture == null ? undefined : isFlip(captu
     'cs-row',
     'cs-beat',
     `cs-beat--cards-${beat.side}`,
-    { 'cs-beat--no-media': !hasMedia, 'cs-beat--layered': layered.length > 0 },
+    { 'cs-beat--no-media': !hasMedia, 'cs-beat--layered': Boolean(stage?.css) },
   ]}
   data-track={beat.track}
   data-cs-section
   data-cs-label={beat.title}
   data-cs-detail={beat.date}
   aria-labelledby={headingId}
-  style={`--cs-node-x: ${trackX[beat.track]}px`}
+  style={`--cs-node-x: ${trackX[beat.spine.node ?? beat.track]}px`}
 >
-  <CsSpine spine={beat.spine} />
+  <CsSpine spine={beat.spine} beatId={beat.id} />
 
   <div class="cs-beat__rail" aria-hidden="true">
     <span class="cs-beat__branch"></span>
     <span class="cs-beat__node"></span>
   </div>
 
+  {
+    beat.cards
+      .flatMap(card => (card.track ? [card.track] : []))
+      .map(track => (
+        <span
+          class="cs-card-node"
+          data-track={track}
+          style={`--cs-x: ${trackX[track]}px; position-anchor: ${cardAnchor(beat.id, track)}`}
+          aria-hidden="true"
+        />
+      ))
+  }
+
   <div class="cs-beat__body">
-    <span class="cs-beat__numeral" aria-hidden="true">{beat.numeral}</span>
+    {
+      showNumeral && (
+        <span class="cs-beat__numeral" aria-hidden="true">
+          {beat.numeral}
+        </span>
+      )
+    }
 
     <div class="cs-beat__cards">
       {
         beat.cards.map((card, index) => (
-          <article class="cs-card" style={`view-timeline-name: --cs-c${index}`}>
+          <article
+            class="cs-card"
+            style={`view-timeline-name: --cs-c${index}${card.track ? `; anchor-name: ${cardAnchor(beat.id, card.track)}` : ''}`}
+          >
             {index === 0 && (
               <>
                 <p class="cs-card__meta">
@@ -91,34 +103,30 @@ const baseShot: ShotRef | undefined = capture == null ? undefined : isFlip(captu
       hasMedia && (
         <div class="cs-beat__media">
           <div class="cs-beat__pin">
-            {baseShot && (
+            {stage && (
               <div class="cs-stage">
                 <div class="cs-stage__frame">
-                  <CsShot shot={baseShot} sizes={mediaSizes} class="cs-stage__base" />
-                  {layered.map(({ layer, index }) => (
-                    <div class="cs-stage__layer" style={`animation-timeline: --cs-c${index}`}>
-                      {layer.kind === 'shot' ? (
-                        <CsShot shot={layer.shot} sizes={layerSizes} notes={false} class="cs-stage__crop" />
-                      ) : (
-                        <div class="cs-stage__pair">
-                          {layer.items.map(item => (
-                            <div class="cs-stage__pair-item">
-                              <p class="cs-stage__label">{item.label}</p>
-                              <CsShot shot={item.shot} sizes="(min-width: 900px) 26vw, 50vw" notes={false} />
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                  {stage.views.map(view => (
+                    <div class="cs-stage__view" data-cs-view={view.index} data-cs-hidden={view.hidden || undefined}>
+                      <div class="cs-stage__camera" style={view.transform === 'none' ? undefined : `transform: ${view.transform}`}>
+                        <CsShot
+                          shot={view.shot}
+                          sizes={view.maxScale > 1.5 ? zoomSizes : mediaSizes}
+                          notes={false}
+                        />
+                      </div>
                     </div>
                   ))}
+                  <CsShot shot={stage.views[0].shot} images={false} class="cs-stage__notes" />
                 </div>
+                {stage.css && <Fragment set:html={`<style>${stage.css}</style>`} />}
               </div>
             )}
 
             {isFlip(capture) && (
               <cs-flip class="cs-stage cs-stage--flip" label={capture.label}>
                 {capture.options.map((option, index) => (
-                  <div class="cs-stage__frame" data-label={option.label} hidden={index > 0 ? true : undefined}>
+                  <div class="cs-stage__frame" data-label={option.label} hidden={index < capture.options.length - 1 ? true : undefined}>
                     <CsShot shot={option.shot} sizes={mediaSizes} />
                   </div>
                 ))}
