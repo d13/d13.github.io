@@ -1,0 +1,1181 @@
+/*
+ * GitLens case study. Standalone: none of the site's layers or tokens apply here.
+ *
+ * Every color comes from the --gl-* tokens below, mapped per VS Code theme, so the
+ * theme switch restyles the whole page. Lane colors are GitLens's own Commit Graph
+ * lane defaults (gitlens.graphLane{2,4,7,1}Color, v19.8.0), picked by theme kind.
+ * --gl-ed-* are the editorial tokens (names and values are placeholders per spec).
+ */
+
+@layer cs.props, cs.base, cs.layout, cs.parts, cs.motion, cs.narrow;
+
+/* ------------------------------------------------------------------------ */
+
+/* Tokens */
+
+@layer cs.props {
+  :root {
+    --gl-ui-font: -apple-system, blinkmacsystemfont, 'Segoe WPC', 'Segoe UI', system-ui, sans-serif;
+    --gl-mono-font: 'SF Mono', menlo, monaco, consolas, 'Courier New', monospace;
+    --gl-ed-title: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+    --gl-ed-chapter: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+    --gl-ed-card-title: 1.5rem;
+    --gl-ed-lede: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+    --gl-ed-body: 1.0625rem;
+    --gl-ed-small: 0.8125rem;
+    --gl-ed-micro: 0.75rem;
+    --gl-ed-measure: 64ch;
+    --gl-ed-beat-gap: 7rem;
+    --gl-ed-card-gap: 1.25rem;
+    --gl-ed-pinned-card-gap: 18rem;
+    --gl-ed-radius: 12px;
+    --gl-ed-radius-sm: 4px;
+
+    /* Geometry */
+    --cs-header-h: 3.5rem;
+    --cs-bar-h: 3.25rem;
+    --cs-gutter: 88px;
+    --cs-max: 1240px;
+    --cs-pad: 2rem;
+    --cs-node-y: 9rem;
+    --cs-stick-y: calc(var(--cs-header-h) + var(--cs-bar-h) + 1.5rem);
+  }
+
+  [data-cs-theme='dark-plus'] {
+    --gl-surface-base: #1e1e1e;
+    --gl-surface-raised: #252526;
+    --gl-surface-overlay: #252526;
+    --gl-border-raised: #454545;
+    --gl-border-focus: #007fd4;
+    --gl-divider-base: #3c3c3c;
+    --gl-fg: #ccc;
+    --gl-fg-secondary: #9d9d9d;
+    --gl-fg-link: #3794ff;
+    --gl-fg-code: #d7ba7d;
+    --gl-actions-primary-bg: #0e639c;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #04395e;
+    --gl-shadow: rgb(0 0 0 / 0.45);
+  }
+
+  [data-cs-theme='monokai'] {
+    --gl-surface-base: #272822;
+    --gl-surface-raised: #1e1f1c;
+    --gl-surface-overlay: #1e1f1c;
+    --gl-border-raised: #414339;
+    --gl-border-focus: #99947c;
+    --gl-divider-base: #414339;
+    --gl-fg: #f8f8f2;
+    --gl-fg-secondary: #b4b4a8;
+    --gl-fg-link: #66d9ef;
+    --gl-fg-code: #e6db74;
+    --gl-actions-primary-bg: #75715e;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #414339;
+    --gl-shadow: rgb(0 0 0 / 0.5);
+  }
+
+  [data-cs-theme='solarized-dark'] {
+    --gl-surface-base: #002b36;
+    --gl-surface-raised: #00212b;
+    --gl-surface-overlay: #00212b;
+    --gl-border-raised: #1d6a68;
+    --gl-border-focus: #2aa198;
+    --gl-divider-base: #0a4352;
+    --gl-fg: #93a1a1;
+    --gl-fg-secondary: #839496;
+    --gl-fg-link: #2aa198;
+    --gl-fg-code: #b58900;
+    --gl-actions-primary-bg: #1f7a76;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #005a6f;
+    --gl-shadow: rgb(0 0 0 / 0.5);
+  }
+
+  [data-cs-theme='light-plus'] {
+    --gl-surface-base: #fff;
+    --gl-surface-raised: #f3f3f3;
+    --gl-surface-overlay: #f3f3f3;
+    --gl-border-raised: #c8c8c8;
+    --gl-border-focus: #0090f1;
+    --gl-divider-base: #e0e0e0;
+    --gl-fg: #3b3b3b;
+    --gl-fg-secondary: #616161;
+    --gl-fg-link: #006ab1;
+    --gl-fg-code: #a31515;
+    --gl-actions-primary-bg: #007acc;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #0060c0;
+    --gl-shadow: rgb(0 0 0 / 0.18);
+  }
+
+  [data-cs-theme='hc-dark'] {
+    --gl-surface-base: #000;
+    --gl-surface-raised: #0c141f;
+    --gl-surface-overlay: #0c141f;
+    --gl-border-raised: #6fc3df;
+    --gl-border-focus: #f38518;
+    --gl-divider-base: #6fc3df;
+    --gl-fg: #fff;
+    --gl-fg-secondary: #d0d0d0;
+    --gl-fg-link: #21a6ff;
+    --gl-fg-code: #d7ba7d;
+    --gl-actions-primary-bg: #000;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #000;
+    --gl-shadow: transparent;
+  }
+
+  [data-cs-theme='hc-light'] {
+    --gl-surface-base: #fff;
+    --gl-surface-raised: #fff;
+    --gl-surface-overlay: #fff;
+    --gl-border-raised: #0f4a85;
+    --gl-border-focus: #006bbd;
+    --gl-divider-base: #0f4a85;
+    --gl-fg: #292929;
+    --gl-fg-secondary: #4b4b4b;
+    --gl-fg-link: #0f4a85;
+    --gl-fg-code: #292929;
+    --gl-actions-primary-bg: #0f4a85;
+    --gl-actions-primary-fg: #fff;
+    --gl-list-active-bg: #fff;
+    --gl-shadow: transparent;
+  }
+
+  /* Lanes by theme kind (dark + HC dark share the dark defaults). */
+  :root:is(
+    [data-cs-theme='dark-plus'],
+    [data-cs-theme='monokai'],
+    [data-cs-theme='solarized-dark'],
+    [data-cs-theme='hc-dark']
+  ) {
+    --gl-lane-tokens: #fe9b5e;
+    --gl-lane-components: #45c6fe;
+    --gl-lane-shared: #c9a1fe;
+    --gl-lane-third-party: #18d1d1;
+  }
+
+  :root[data-cs-theme='light-plus'] {
+    --gl-lane-tokens: #f25d2e;
+    --gl-lane-components: #0669f7;
+    --gl-lane-shared: #c517b6;
+    --gl-lane-third-party: #15a0bf;
+  }
+
+  :root[data-cs-theme='hc-light'] {
+    --gl-lane-tokens: #863015;
+    --gl-lane-components: #0347ac;
+    --gl-lane-shared: #850c7a;
+    --gl-lane-third-party: #07596c;
+  }
+
+  [data-cs-theme^='hc-'] {
+    --gl-ed-card-border-w: 1px;
+  }
+
+  [data-track='tokens'] {
+    --cs-lane: var(--gl-lane-tokens);
+  }
+
+  [data-track='components'] {
+    --cs-lane: var(--gl-lane-components);
+  }
+
+  [data-track='shared'] {
+    --cs-lane: var(--gl-lane-shared);
+  }
+
+  [data-track='third-party'] {
+    --cs-lane: var(--gl-lane-third-party);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Base */
+
+@layer cs.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--cs-header-h) + var(--cs-bar-h) + 1rem);
+    background: var(--gl-surface-base);
+    text-size-adjust: 100%;
+  }
+
+  [data-cs-theme='light-plus'],
+  [data-cs-theme='hc-light'] {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--gl-ui-font);
+    font-size: var(--gl-ed-body);
+    line-height: 1.6;
+    color: var(--gl-fg);
+    background: var(--gl-surface-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--gl-fg-link);
+    text-underline-offset: 0.2em;
+  }
+
+  code,
+  kbd {
+    font-family: var(--gl-mono-font);
+    font-size: 0.88em;
+  }
+
+  code {
+    color: var(--gl-fg-code);
+    overflow-wrap: anywhere;
+  }
+
+  kbd {
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--gl-border-focus);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  cs-palette:not(:defined) {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Chrome: header, reading-mode bar, footer */
+
+@layer cs.layout {
+  .cs-skip {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 30;
+    padding: 0.5rem 0.75rem;
+    color: var(--gl-actions-primary-fg);
+    background: var(--gl-actions-primary-bg);
+    transform: translateY(-200%);
+  }
+
+  .cs-skip:focus {
+    transform: none;
+  }
+
+  .cs-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--cs-header-h);
+    padding: 0 var(--cs-pad);
+    background: var(--gl-surface-base);
+    border-bottom: 1px solid var(--gl-divider-base);
+  }
+
+  .cs-header__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--gl-ed-small);
+    color: var(--gl-fg-secondary);
+    white-space: nowrap;
+  }
+
+  .cs-header__home {
+    font-weight: 600;
+    color: var(--gl-fg);
+    text-decoration: none;
+  }
+
+  .cs-header__home:hover {
+    text-decoration: underline;
+  }
+
+  .cs-theme-button {
+    display: inline-flex;
+    flex: none;
+    gap: 0.625rem;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    font: inherit;
+    font-size: var(--gl-ed-small);
+    color: var(--gl-fg);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius-sm);
+  }
+
+  .cs-theme-button:hover {
+    background: var(--gl-surface-raised);
+  }
+
+  .cs-bar {
+    position: sticky;
+    top: var(--cs-header-h);
+    z-index: 19;
+    height: var(--cs-bar-h);
+    pointer-events: none;
+    background: linear-gradient(var(--gl-surface-base) 65%, transparent);
+  }
+
+  .cs-bar__inner {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-end;
+    max-width: var(--cs-max);
+    height: 100%;
+    padding: 0 var(--cs-pad);
+    margin: 0 auto;
+  }
+
+  .cs-bar__hint {
+    padding: 0.25rem 0.5rem;
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+    pointer-events: auto;
+    background: var(--gl-surface-base);
+    border-radius: var(--gl-ed-radius-sm);
+  }
+
+  .cs-segmented {
+    display: inline-flex;
+    overflow: hidden;
+    pointer-events: auto;
+    background: var(--gl-surface-base);
+    border: 1px solid var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius-sm);
+  }
+
+  .cs-segmented__option {
+    min-width: 3.5rem;
+    min-height: 2rem;
+    padding: 0 0.875rem;
+    font: inherit;
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+
+  .cs-segmented__option[aria-pressed='true'] {
+    color: var(--gl-actions-primary-fg);
+    background: var(--gl-actions-primary-bg);
+  }
+
+  [data-cs-theme^='hc-'] .cs-segmented__option[aria-pressed='true'] {
+    outline: 1px solid var(--gl-border-focus);
+    outline-offset: -3px;
+  }
+
+  .cs-main {
+    max-width: var(--cs-max);
+    padding: 0 var(--cs-pad) 6rem;
+    margin: 0 auto;
+  }
+
+  .cs-footer {
+    max-width: var(--cs-max);
+    padding: 2rem var(--cs-pad) 4rem;
+    margin: 0 auto;
+    font-size: var(--gl-ed-small);
+    color: var(--gl-fg-secondary);
+    border-top: 1px solid var(--gl-divider-base);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Opening, chapters, prose */
+
+@layer cs.parts {
+  .cs-opening {
+    max-width: calc(var(--gl-ed-measure) + 8rem);
+    padding: 3rem 0 5rem var(--cs-gutter);
+  }
+
+  .cs-opening__kicker {
+    margin-bottom: 1rem;
+    font-family: var(--gl-mono-font);
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-opening__title {
+    margin-bottom: 1.5rem;
+    font-size: var(--gl-ed-title);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .cs-opening__lede {
+    max-width: var(--gl-ed-measure);
+    margin-bottom: 1rem;
+    font-size: var(--gl-ed-lede);
+    line-height: 1.5;
+  }
+
+  .cs-summary {
+    display: grid;
+    gap: 1.25rem;
+    max-width: var(--gl-ed-measure);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--gl-divider-base);
+  }
+
+  .cs-summary__term,
+  .cs-points__term {
+    font-weight: 600;
+  }
+
+  .cs-summary__text,
+  .cs-points__text {
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    font-family: var(--gl-mono-font);
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+    list-style: none;
+  }
+
+  .cs-legend__item {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .cs-legend__swatch,
+  .cs-card__swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--cs-lane);
+    border-radius: 50%;
+  }
+
+  /* Rows carry no padding of their own: the spine fills only the grid area, so
+   * spacing lives on the row's content to keep the line continuous. */
+  .cs-chapter > .cs-chapter__title {
+    padding: 2rem 0 3rem;
+  }
+
+  .cs-chapter__title {
+    grid-row: 1;
+    grid-column: 2;
+    max-width: var(--gl-ed-measure);
+    font-size: var(--gl-ed-chapter);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .cs-prose {
+    max-width: var(--gl-ed-measure);
+    margin-top: 1rem;
+  }
+
+  .cs-outcome__body {
+    grid-row: 1;
+    grid-column: 2;
+    padding: calc(var(--cs-node-y) - 1.25rem) 0 4rem;
+  }
+
+  .cs-points {
+    display: grid;
+    gap: 1rem;
+    max-width: var(--gl-ed-measure);
+    margin: 2rem 0;
+  }
+
+  .cs-reflection {
+    padding: 2rem 0 0 var(--cs-gutter);
+  }
+
+  .cs-placeholder {
+    display: grid;
+    gap: 0.5rem;
+    align-content: center;
+    min-height: 14rem;
+    padding: 2rem;
+    color: var(--gl-fg-secondary);
+    background: var(--gl-surface-base);
+    border: 1px dashed var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius);
+  }
+
+  .cs-beat--cards-left .cs-beat__media .cs-stats,
+  .cs-beat--cards-left .cs-beat__media .cs-placeholder {
+    padding-left: 18%;
+  }
+
+  .cs-beat--cards-right .cs-beat__media .cs-stats,
+  .cs-beat--cards-right .cs-beat__media .cs-placeholder {
+    padding-right: 18%;
+  }
+
+  .cs-placeholder__title {
+    font-family: var(--gl-mono-font);
+    font-size: var(--gl-ed-small);
+    color: var(--gl-fg);
+  }
+
+  .cs-placeholder__note {
+    max-width: 52ch;
+    font-size: var(--gl-ed-small);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Spine */
+
+@layer cs.parts {
+  .cs-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--cs-gutter) minmax(0, 1fr);
+  }
+
+  .cs-spine {
+    position: relative;
+    grid-row: 1;
+    grid-column: 1;
+    pointer-events: none;
+  }
+
+  .cs-spine__draw {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cs-spine__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--cs-x) - 1px);
+    width: 2px;
+    background: var(--cs-lane);
+  }
+
+  .cs-spine__line--thin {
+    left: calc(var(--cs-x) - 0.5px);
+    width: 1.5px;
+  }
+
+  .cs-spine__line--from-node {
+    top: var(--cs-node-y);
+  }
+
+  .cs-spine__line--to-node {
+    bottom: auto;
+    height: var(--cs-node-y);
+  }
+
+  .cs-spine__line--to-merge {
+    height: calc(var(--cs-node-y) - 56px);
+  }
+
+  .cs-spine__line--dashed {
+    background: repeating-linear-gradient(to bottom, var(--cs-lane) 0 6px, transparent 6px 12px);
+  }
+
+  .cs-spine__merge {
+    position: absolute;
+    top: calc(var(--cs-node-y) - 56px);
+    left: 0;
+    overflow: visible;
+    fill: none;
+    stroke: var(--cs-lane);
+  }
+
+  .cs-spine__ghost,
+  .cs-spine__end {
+    position: absolute;
+    top: calc(var(--cs-node-y) - 6px);
+    left: calc(var(--cs-x) - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .cs-spine__ghost {
+    background: var(--gl-surface-base);
+    border: 2px solid var(--cs-lane);
+  }
+
+  .cs-spine__end {
+    background: var(--cs-lane);
+    box-shadow: 0 0 0 3px var(--gl-surface-base);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Beats */
+
+@layer cs.parts {
+  .cs-beat {
+    timeline-scope: --cs-c0, --cs-c1, --cs-c2, --cs-c3;
+  }
+
+  /* Node + branch, pinned beside the cards while the beat is in view. */
+  .cs-beat__rail {
+    position: sticky;
+    top: var(--cs-stick-y);
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: start;
+    height: 0;
+    margin-top: var(--cs-node-y);
+    pointer-events: none;
+  }
+
+  .cs-beat__node {
+    position: absolute;
+    top: -6px;
+    left: calc(var(--cs-node-x) - 6px);
+    width: 12px;
+    height: 12px;
+    background: var(--cs-lane);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--gl-surface-base);
+  }
+
+  .cs-beat__branch {
+    position: absolute;
+    top: -1px;
+    left: var(--cs-node-x);
+    width: calc(var(--cs-gutter) - var(--cs-node-x) + 3rem);
+    height: 2px;
+    background: var(--cs-lane);
+  }
+
+  .cs-beat--cards-right .cs-beat__branch {
+    width: calc(100% - var(--cs-node-x) - 20%);
+  }
+
+  .cs-beat__body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-row: 1;
+    grid-column: 2;
+    align-items: start;
+    padding-bottom: var(--gl-ed-beat-gap);
+  }
+
+  .cs-beat__numeral {
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    font-size: clamp(7rem, 4rem + 12vw, 13rem);
+    font-weight: 700;
+    line-height: 1;
+    color: color-mix(in srgb, var(--gl-fg) 6%, transparent);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* The numeral sits above the cards, on the side the capture doesn't cover. */
+  .cs-beat--cards-left .cs-beat__numeral {
+    left: -0.06em;
+  }
+
+  .cs-beat--cards-right .cs-beat__numeral {
+    right: 0;
+  }
+
+  .cs-beat__cards {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-row: 1;
+    gap: var(--gl-ed-card-gap);
+    padding-top: calc(var(--cs-node-y) - 1.75rem);
+  }
+
+  .cs-beat--cards-left .cs-beat__cards {
+    grid-column: 1 / span 5;
+  }
+
+  .cs-beat--cards-right .cs-beat__cards {
+    grid-column: 8 / -1;
+  }
+
+  .cs-beat--no-media .cs-beat__cards {
+    grid-column: 1 / span 7;
+  }
+
+  .cs-beat--no-media.cs-beat--cards-right .cs-beat__cards {
+    grid-column: 6 / -1;
+  }
+
+  .cs-beat__media {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    align-self: stretch;
+    padding-top: 2.5rem;
+  }
+
+  .cs-beat--cards-left .cs-beat__media {
+    grid-column: 5 / -1;
+    margin-right: -6%;
+  }
+
+  .cs-beat--cards-right .cs-beat__media {
+    grid-column: 1 / span 8;
+  }
+
+  .cs-beat__pin {
+    position: sticky;
+    top: var(--cs-stick-y);
+  }
+
+  .cs-beat__closing {
+    grid-column: 2 / -1;
+    max-width: 40ch;
+    padding-top: 4rem;
+    font-size: var(--gl-ed-lede);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .cs-card {
+    padding: 1.5rem 1.75rem;
+    background: var(--gl-surface-base);
+    border: var(--gl-ed-card-border-w, 1px) solid var(--gl-border-raised);
+    border-left: 4px solid var(--cs-lane);
+    border-radius: var(--gl-ed-radius);
+    box-shadow: 0 20px 60px var(--gl-shadow);
+  }
+
+  .cs-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-family: var(--gl-mono-font);
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-card__title {
+    margin-bottom: 0.75rem;
+    font-size: var(--gl-ed-card-title);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .cs-card__text {
+    line-height: 1.7;
+  }
+
+  .cs-card__rest {
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-card:first-child .cs-card__lede {
+    color: var(--gl-fg);
+  }
+
+  /* Skim: each beat collapses to its first card's title and first sentence. */
+  [data-cs-mode='skim'] .cs-card:not(:first-child),
+  [data-cs-mode='skim'] .cs-card__rest {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Captures */
+
+@layer cs.parts {
+  .cs-shot {
+    margin: 0;
+  }
+
+  .cs-shot__img,
+  .cs-shot__note {
+    display: none;
+  }
+
+  [data-cs-theme='dark-plus'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='dark-plus'],
+  [data-cs-theme='monokai'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='monokai'],
+  [data-cs-theme='solarized-dark'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='solarized-dark'],
+  [data-cs-theme='light-plus'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='light-plus'],
+  [data-cs-theme='hc-dark'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='hc-dark'],
+  [data-cs-theme='hc-light'] :is(.cs-shot__img, .cs-shot__note)[data-themes~='hc-light'] {
+    display: block;
+  }
+
+  .cs-shot__img {
+    width: 100%;
+  }
+
+  .cs-shot__notes {
+    margin-top: 0.75rem;
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-stage {
+    display: block;
+    perspective: 1600px;
+  }
+
+  .cs-stage__frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--gl-surface-raised);
+    border: 1px solid var(--gl-border-raised);
+    border-radius: 10px;
+    box-shadow: 0 30px 80px var(--gl-shadow);
+    transform: rotateY(-9deg);
+    transform-origin: left center;
+  }
+
+  .cs-beat--cards-right .cs-stage__frame {
+    transform: rotateY(9deg);
+    transform-origin: right center;
+  }
+
+  /* The base capture's note sits under the frame, so lift it out. */
+  .cs-stage__base .cs-shot__notes {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.375rem 0.75rem;
+    margin: 0;
+    background: color-mix(in srgb, var(--gl-surface-base) 88%, transparent);
+    border-top: 1px solid var(--gl-divider-base);
+  }
+
+  .cs-stage__layer {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    visibility: hidden;
+    place-items: center;
+    padding: 6%;
+    background: var(--gl-surface-raised);
+    opacity: 0;
+  }
+
+  /* Keep crops clear of the card that overlaps the capture's inner edge. */
+  .cs-beat--cards-left .cs-stage__layer {
+    padding-left: 16%;
+  }
+
+  .cs-beat--cards-right .cs-stage__layer {
+    padding-right: 16%;
+  }
+
+  .cs-stage__crop {
+    width: 100%;
+  }
+
+  .cs-stage__crop .cs-shot__img {
+    max-height: 100%;
+    border: 1px solid var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius-sm);
+  }
+
+  .cs-stage__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    align-items: start;
+    width: 100%;
+  }
+
+  .cs-stage__label {
+    margin-bottom: 0.5rem;
+    font-family: var(--gl-mono-font);
+    font-size: var(--gl-ed-micro);
+    color: var(--gl-fg-secondary);
+  }
+
+  .cs-stage__pair .cs-shot__img {
+    border: 1px solid var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius-sm);
+  }
+
+  .cs-stage--flip .cs-stage__frame[hidden] {
+    display: none;
+  }
+
+  cs-flip:not(:defined) > .cs-stage__frame + .cs-stage__frame {
+    display: none;
+  }
+
+  .cs-stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--gl-surface-raised);
+    border: 1px solid var(--gl-border-raised);
+    border-radius: var(--gl-ed-radius);
+  }
+
+  .cs-stats__item {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gl-divider-base);
+  }
+
+  .cs-stats__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .cs-stats__value {
+    font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .cs-stats__label {
+    color: var(--gl-fg-secondary);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Scroll-driven motion. Without support, or with reduced motion, the page is
+ * static: lines fully drawn, captures still, every card in plain flow. */
+
+@layer cs.motion {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (width >= 900px) {
+      /* Each section draws its own segment while it crosses the reading line at 50%. */
+      .cs-row {
+        view-timeline: --cs-row block;
+        view-timeline-inset: 50% 50%;
+      }
+
+      .cs-spine__draw {
+        animation: cs-draw linear both;
+        animation-range: cover 0% cover 100%;
+        animation-timeline: --cs-row;
+      }
+
+      /* Cards that arrive: spaced so each crosses the pinned capture in turn. */
+      [data-cs-mode='read'] .cs-beat--layered .cs-beat__cards {
+        gap: var(--gl-ed-pinned-card-gap);
+      }
+
+      /* The capture develops in: rises, fades in, loses a slight blur. */
+      .cs-stage {
+        animation: cs-develop linear both;
+        animation-range: entry 0% entry 80%;
+        animation-timeline: view();
+      }
+
+      /* Each layer fades in as its card crosses the reading line. */
+      .cs-stage__layer {
+        visibility: visible;
+        animation: cs-layer-in linear both;
+        animation-range: cover 35% cover 50%;
+      }
+
+      [data-cs-mode='skim'] .cs-stage__layer {
+        visibility: hidden;
+      }
+    }
+  }
+
+  @keyframes cs-draw {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes cs-develop {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 0 48px;
+    }
+
+    to {
+      opacity: 1;
+      filter: none;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes cs-layer-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+
+/* Narrow screens: one thin line, captures above their cards, no tilt or pin. */
+
+@layer cs.narrow {
+  @media (width < 900px) {
+    :root {
+      --cs-gutter: 24px;
+      --cs-pad: 1rem;
+      --cs-node-y: 2.5rem;
+    }
+
+    .cs-bar__hint {
+      display: none;
+    }
+
+    .cs-header__title {
+      white-space: normal;
+    }
+
+    .cs-spine__line,
+    .cs-spine__line--thin {
+      left: 7px;
+      width: 2px;
+    }
+
+    .cs-spine__merge,
+    .cs-spine__ghost,
+    .cs-beat__branch {
+      display: none;
+    }
+
+    .cs-spine__end,
+    .cs-beat__node {
+      left: 2px;
+    }
+
+    .cs-beat__rail {
+      position: static;
+    }
+
+    .cs-beat__body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cs-beat__media {
+      order: -1;
+      padding-top: var(--cs-node-y);
+      margin-right: 0;
+    }
+
+    .cs-beat__cards {
+      padding-top: 0;
+    }
+
+    .cs-beat__media :is(.cs-stats, .cs-placeholder) {
+      padding-inline: 1.25rem;
+    }
+
+    .cs-beat__pin {
+      position: static;
+    }
+
+    .cs-stage__frame,
+    .cs-beat--cards-right .cs-stage__frame {
+      transform: none;
+    }
+
+    .cs-beat__numeral {
+      font-size: 6rem;
+    }
+
+    .cs-beat__closing {
+      padding-top: 1rem;
+    }
+
+    .cs-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-stats__item {
+      gap: 0.25rem;
+    }
+  }
+}
+
+@media print {
+  .cs-header,
+  .cs-bar,
+  .cs-beat__rail,
+  .cs-spine {
+    display: none;
+  }
+
+  .cs-row {
+    display: block;
+  }
+}

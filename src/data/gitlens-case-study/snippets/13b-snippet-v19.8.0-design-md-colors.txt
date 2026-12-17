@@ -1,0 +1,13 @@
+# Shot 13: DESIGN.md, Colors rules
+# File:   DESIGN.md
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  36-43
+# ----------------------------------------------------------------
+## Colors
+
+- Color belongs to the user's theme. Never write a hex in a component's CSS.
+- Pick by role, not by look: surface, border, divider, feedback, action (`--gl-color-*`). The rules for adding one are at the top of `src/webviews/apps/shared/styles/colors.scss`.
+- A color VS Code has no token for is derived from `--vscode-*` with `color-mix()` in `oklab`. A color GitLens owns outright (a graph lane, a pull request state) is a contributed theme color with defaults for dark, light and both high contrast kinds, so users and themes can override it.
+- Feedback colors (info, warning, danger, success) carry that meaning, on a message, a badge or a button. They are never used for emphasis alone.
+- Gradients and glows are used tastefully and intentionally, never as decoration. Today that means the brand gradient (`--gl-gradient-brand`) in marketing-like areas; the AI accent (`--gl-ai-accent-*`) on AI affordances; and functional effects such as scroll-edge fades, loading shimmers, sliders and charts. Reuse those. A new use needs a reason you can state, so ask first.
+- State is never carried by color alone. Check every change in dark, light and high contrast themes.

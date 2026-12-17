@@ -1,0 +1,47 @@
+# Shot 10 stage 3: how the opacity ladder maps onto VS Code tokens (Settings migration)
+# Commit: a38d84b5a (first released in v19.6.0)
+# Source: commit message body + representative diff lines
+# ----------------------------------------------------------------
+Migrates the settings webview onto the color design tokens
+
+Moves the settings app off the foreground opacity ladder and borrowed colors
+onto the color tokens, adopting 12 more of them (33 of 46 now in use).
+
+Not a no-op. Measured before/after across all 24 pages in Dark/Light Modern,
+Dark+/Light+ and both high-contrast themes, plus the notification cards in
+four themes:
+- Secondary text takes descriptionForeground; done and disconnected rows take
+  disabledForeground, which raises the disconnected icons' contrast
+- Inline code in the format token picker takes VS Code's textPreformat colors,
+  padded like the Settings editor's, instead of a fixed blue
+- On/connected/done marks share feedback-success instead of the added-lines
+  green and testing.iconPassed
+- Info, warning and error boxes, including the notifications banners, go
+  opaque on the feedback triads; error text takes the editor error color
+- Dividers take divider-base and card frames, including notification cards,
+  border-raised; the nav rail's edge follows sideBar.border, so it disappears
+  in Dark+/Light+ like VS Code's own
+- Quiet buttons get the toolbar hover outline, giving them hover feedback in
+  high contrast where they had none
+
+Brand, entitlement, chart, heat and the preview's depictions of VS Code
+surfaces are left as they were, as is the notifications unread dot, which
+shares its color with the Commit Graph's notification bell. Drops five
+declarations that never rendered and the unused per-step accent color.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+# Representative replacements from the diff:
+-				color: var(--color-foreground--65);
++				color: var(--vscode-descriptionForeground);
+-				color: var(--color-foreground--50);
++				color: var(--vscode-descriptionForeground);
+-				color: var(--gl-chip-filtered-text-color, var(--color-link-foreground));
++				color: var(--vscode-textPreformat-foreground);
+-				color: var(--color-foreground--65);
++				color: var(--vscode-descriptionForeground);
+-				color: var(--color-foreground--75);
++				color: var(--vscode-descriptionForeground);
+-				color: var(--color-foreground--75);
++				color: var(--vscode-descriptionForeground);

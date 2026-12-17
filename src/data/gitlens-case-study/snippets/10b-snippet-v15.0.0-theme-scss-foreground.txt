@@ -1,0 +1,12 @@
+# Shot 10 stage 2: foreground ladder as color-mix() in theme.scss
+# File:   src/webviews/apps/shared/styles/theme.scss
+# Rev:    v15.0.0 (20a8cf2a7)
+# Lines:  27-33
+# ----------------------------------------------------------------
+	--color-foreground: var(--vscode-editor-foreground, var(--vscode-foreground));
+	// Computed variants in code
+	--color-foreground--85: color-mix(in srgb, transparent 15%, var(--color-foreground));
+	--color-foreground--75: color-mix(in srgb, transparent 25%, var(--color-foreground));
+	--color-foreground--65: color-mix(in srgb, transparent 35%, var(--color-foreground));
+	--color-foreground--50: color-mix(in srgb, transparent 50%, var(--color-foreground));
+	--color-foreground--25: color-mix(in srgb, transparent 75%, var(--color-foreground));

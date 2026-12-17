@@ -1,0 +1,14 @@
+# Shot 13: DESIGN.md, Do's and Don'ts
+# File:   DESIGN.md
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  95-103
+# ----------------------------------------------------------------
+## Do's and Don'ts
+
+- Do look up what VS Code does before inventing something.
+- Do reuse a token or a component before adding one. If you need a new token or a new step on a scale, ask first.
+- Do check dark, light and high contrast themes, and the narrow side bar.
+- Don't hard-code a value that has a token: a color, text size, spacing value, radius or transition duration.
+- Don't copy an older pattern from the code around you because it is there.
+- Don't add a gradient or glow as decoration. Each one has a job; see Colors.
+- Don't use `--vscode-*` in `packages/components` or `packages/plus/commit-graph-ui`.

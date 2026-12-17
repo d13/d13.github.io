@@ -1,0 +1,20 @@
+# Shot 10 stage 3: governing rules for the color tokens (no passthroughs; use VS Code tokens directly)
+# File:   src/webviews/apps/shared/styles/colors.scss
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  9-23
+# ----------------------------------------------------------------
+// Governing rules this file is built on:
+//  1. Mint a token only where GitLens has a concept VS Code has no token for. A passthrough that
+//     decides nothing is forbidden — use the --vscode-* token directly instead.
+//  2. The name is the altitude. An unqualified VS Code name (`foreground`, `focusBorder`,
+//     `contrastBorder`) is general-purpose; a qualified one (`editorWidget.border`,
+//     `textSeparator.foreground`) is usable only when our thing genuinely IS that thing.
+//  3. Prefer opaque over transparency — in values we DERIVE. Theme tokens that carry alpha pass
+//     through as-is: CSS cannot composite a translucent custom property over an opaque one
+//     (there is no way to read `alpha` outside the color function that produced it), so the only
+//     alternative is re-deriving from the source color, which discards the theme's own override.
+//     Rule 3 says don't contort to avoid alpha, so we don't.
+//  4. Stay consistent with VS Code. Where a theme collapses a distinction, let it collapse.
+//  5. Derive perceptually — oklab/oklch, never srgb. srgb interpolation drags colors through grey.
+//  6. Hover escalates toward the more assertive neighbour the theme already provides, rather than
+//     lightening/darkening with a direction that has to flip per theme kind.
