@@ -6,6 +6,7 @@
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import CsCodicon from '../../components/case-study/CsCodicon.astro';
 import CsBeat from '../../components/case-study/CsBeat.astro';
+import CsShot from '../../components/case-study/CsShot.astro';
 import CsSpine from '../../components/case-study/CsSpine.astro';
 import {
   chapters,
@@ -74,17 +75,17 @@ const paletteConfig = JSON.stringify({
       title="Go to section (⌘P) · Show and run commands (⌘⇧P)"
     >
       <CsCodicon name="search" />
-      Search sections
+      <span class="cs-header__label">Search sections</span>
     </button>
     <button
       type="button"
-      class="cs-header-button"
+      class="cs-header-button cs-header__theme"
       data-cs-command="theme"
       aria-haspopup="dialog"
       title="Select Color Theme"
     >
       <CsCodicon name="color-mode" />
-      <span data-cs-theme-name>{getTheme(defaultThemeId)?.name}</span>
+      <span class="cs-header__label" data-cs-theme-name>{getTheme(defaultThemeId)?.name}</span>
     </button>
   </div>
 
@@ -169,9 +170,12 @@ const paletteConfig = JSON.stringify({
             ))
           }
         </dl>
-        <div class="cs-placeholder" role="note">
-          <p class="cs-placeholder__title">{outcome.placeholder.title}</p>
-          <p class="cs-placeholder__note">{outcome.placeholder.note}</p>
+        <div class="cs-outcome__shot">
+          <CsShot shot={outcome.shot} sizes="(min-width: 900px) 70vw, 100vw" />
+          <button type="button" class="cs-header-button cs-outcome__theme" data-cs-command="theme" aria-haspopup="dialog">
+            <CsCodicon name="color-mode" />
+            Try another theme
+          </button>
         </div>
       </div>
     </section>

@@ -31,10 +31,17 @@ export class CsFlip extends LitElement {
 
     button[aria-pressed='true'] {
       color: var(--gl-actions-primary-fg);
+      outline: var(--gl-ed-pressed-outline, none);
+      outline-offset: -3px;
       background: var(--gl-actions-primary-bg);
     }
 
-    button:focus-visible {
+    button:hover:not([aria-pressed='true'], :focus-visible) {
+      outline: var(--gl-ed-hover-outline, none);
+      outline-offset: -3px;
+    }
+
+    button[aria-pressed]:focus-visible {
       outline: 1px solid var(--gl-border-focus);
       outline-offset: -3px;
     }
@@ -58,6 +65,7 @@ export class CsFlip extends LitElement {
   }
 
   override render(): TemplateResult {
+    if (this.labels.length < 2) return html`<slot></slot>`;
     return html`
       <div class="toggle" role="group" aria-label=${`${this.label}: compare versions`} @keydown=${this.onKeydown}>
         ${this.labels.map(

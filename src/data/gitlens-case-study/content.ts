@@ -73,9 +73,32 @@ export interface Spine {
   end?: boolean;
 }
 
+/** A snippet from the kit's snippets folder. `lines` picks body line ranges (1-based, inclusive). */
+export interface Snippet {
+  file: string;
+  lines?: [number, number][];
+  /** Wrap long lines: Markdown and commit messages, not code. */
+  prose?: boolean;
+}
+
+export type FlipOption = { label: string } & ({ shot: ShotRef } | { snippet: Snippet });
+
 export interface Flip {
   label: string;
-  options: { label: string; shot: ShotRef }[];
+  options: FlipOption[];
+  /** Which option shows first. Before-and-after pairs open on the after. */
+  start?: 'first' | 'last';
+}
+
+/** A component replaced in the in-house move, shown as a before-and-after flip or, when nothing changed visually, once. */
+export interface Swap {
+  name: string;
+  change: string;
+  before: ShotRef;
+  after: ShotRef;
+  identical?: boolean;
+  /** A wide, short capture that takes a full row. */
+  wide?: boolean;
 }
 
 export interface Beat {
@@ -90,13 +113,13 @@ export interface Beat {
   title: string;
   /** Which side the cards sit on. The capture takes the other side. */
   side: 'left' | 'right';
-  /** The beat's main capture. Omitted for the numbers beat and 2026 placeholders. */
+  /** The beat's main capture or snippet. Omitted for the numbers beat and the in-house beat. */
   capture?: Flip | ShotRef;
   cards: Card[];
   /** Stats for the numbers beat. */
   stats?: { value: string; label: string }[];
-  /** A 2026 set piece still to design. */
-  placeholder?: { title: string; note: string };
+  /** Component swaps, for the in-house beat. */
+  swaps?: { items: Swap[]; stat: { value: string; label: string } };
   closing?: string;
   spine: Spine;
 }
@@ -155,6 +178,15 @@ const copilotMcp = shot(
   'Copilot Chat finding the same component by calling the Web Component AI Tools MCP server',
   '19.8',
 );
+
+const settings195 = shot('captures/11-settings-v19.5.0', 'Settings, Commit Graph page, before the color-token migration', '19.5');
+const settings198 = shot('captures/11-settings-v19.8.0', 'Settings, Commit Graph page, after the color-token migration', '19.8');
+const graph198 = shot('captures/14-graph-v19.8.0', 'The Commit Graph today', '19.8');
+
+const swapShot = (part: string, version: '19.7' | '19.8', view: string) =>
+  shot(`captures/12-${part}-v${version}.0`, view, version);
+
+const snip = (file: string, extra: Omit<Snippet, 'file'> = {}): Snippet => ({ file, ...extra });
 
 // ---------------------------------------------------------------------------
 // Chapters
@@ -407,9 +439,15 @@ export const chapters: Chapter[] = [
         track: 'tokens',
         title: 'Scales first',
         side: 'left',
-        placeholder: {
-          title: 'Scales',
-          note: 'Set piece to design: the spacing, type, radius and motion scales from tokens.scss (snippets 9a–9d).',
+        capture: {
+          label: 'tokens.scss scales',
+          start: 'first',
+          options: [
+            { label: 'Spacing', snippet: snip('09c-snippet-v19.8.0-spacing-scale.txt') },
+            { label: 'Type', snippet: snip('09a-snippet-v19.8.0-type-scale.txt') },
+            { label: 'Radius', snippet: snip('09b-snippet-v19.8.0-radius-scale.txt') },
+            { label: 'Motion', snippet: snip('09d-snippet-v19.8.0-motion-scale.txt') },
+          ],
         },
         cards: [
           {
@@ -452,6 +490,10 @@ export const chapters: Chapter[] = [
         track: 'tokens',
         title: 'The rules',
         side: 'left',
+        capture: {
+          label: 'colors.scss rules',
+          options: [{ label: 'colors.scss', snippet: snip('10c-snippet-v19.8.0-colors-scss-rules.txt') }],
+        },
         cards: [
           {
             lede: 'Every token had to pass a short set of principles I wrote for the system.',
@@ -470,9 +512,22 @@ export const chapters: Chapter[] = [
         track: 'tokens',
         title: 'The foreground ladder',
         side: 'right',
-        placeholder: {
-          title: 'Foreground ladder',
-          note: 'Set piece to design: the same text level in three stages, theme.ts v12.1 → color-mix() v15.0 → the a38d84b5a mapping to descriptionForeground (snippets 10a, 10b, 10d).',
+        capture: {
+          label: 'Foreground ladder',
+          options: [
+            { label: 'v12.1 · theme.ts', snippet: snip('10a-snippet-v12.1.0-theme-ts-foreground.txt') },
+            { label: 'v15.0 · color-mix()', snippet: snip('10b-snippet-v15.0.0-theme-scss-foreground.txt') },
+            {
+              label: 'v19.8 · oklab() and contrast-color()',
+              snippet: snip('10e-snippet-v19.8.0-derived-success-fg.txt', {
+                lines: [
+                  [1, 2],
+                  [4, 7],
+                  [9, 13],
+                ],
+              }),
+            },
+          ],
         },
         cards: [
           {
@@ -492,9 +547,12 @@ export const chapters: Chapter[] = [
         track: 'tokens',
         title: 'Piloting on Settings',
         side: 'left',
-        placeholder: {
-          title: 'Settings pilot',
-          note: 'Set piece to design: Settings v19.5 vs v19.8 in all four theme kinds, with the divider as a moment inside the pilot.',
+        capture: {
+          label: 'Settings',
+          options: [
+            { label: 'v19.5 · before', shot: settings195 },
+            { label: 'v19.8 · after', shot: settings198 },
+          ],
         },
         cards: [
           {
@@ -514,9 +572,38 @@ export const chapters: Chapter[] = [
         track: 'components',
         title: 'Bringing the components in-house',
         side: 'right',
-        placeholder: {
-          title: 'Web Awesome removal',
-          note: 'Set piece to design: the popup, slider and Graph flips (v19.7 vs v19.8), and the select and switch as “0 pixels changed” beside the DOM change and the 198 KB.',
+        swaps: {
+          items: [
+            {
+              name: 'Popup',
+              change: 'Web Awesome popup → GitLens popup engine',
+              before: swapShot('popup', '19.7', 'Commit Graph Fetch popover on the Web Awesome popup'),
+              after: swapShot('popup', '19.8', 'Commit Graph Fetch popover on the GitLens popup engine'),
+            },
+            {
+              name: 'Select',
+              change: '<wa-select> shadow tree → native <select>',
+              before: swapShot('select', '19.7', 'Rebase editor action selects on the Web Awesome select'),
+              after: swapShot('select', '19.8', 'Rebase editor action selects on a native select'),
+              identical: true,
+            },
+            {
+              name: 'Slider',
+              change: 'Web Awesome slider → native range input',
+              before: swapShot('slider', '19.7', 'Visual History timeline slider on the Web Awesome slider'),
+              after: swapShot('slider', '19.8', 'Visual History timeline slider on a native range input'),
+              wide: true,
+            },
+            {
+              name: 'Switch',
+              change: 'Web Awesome switch → native input',
+              before: swapShot('switch', '19.7', 'Inline Blame master switch on the Web Awesome switch'),
+              after: swapShot('switch', '19.8', 'Inline Blame master switch on a native input'),
+              identical: true,
+              wide: true,
+            },
+          ],
+          stat: { value: '198 KB', label: 'smaller Commit Graph bundle' },
         },
         cards: [
           {
@@ -541,9 +628,16 @@ export const chapters: Chapter[] = [
         track: 'tokens',
         title: 'Written down for agents',
         side: 'left',
-        placeholder: {
-          title: 'DESIGN.md and the manifest',
-          note: 'Set piece to design: DESIGN.md rules, one custom-elements.json entry, and the agent skills (snippets 13a–13e).',
+        capture: {
+          label: 'Written down for agents',
+          start: 'first',
+          options: [
+            { label: 'DESIGN.md', snippet: snip('13a-snippet-v19.8.0-design-md-overview.txt', { prose: true }) },
+            { label: 'Colors', snippet: snip('13b-snippet-v19.8.0-design-md-colors.txt', { prose: true }) },
+            { label: 'Do’s and don’ts', snippet: snip('13c-snippet-v19.8.0-design-md-dos-donts.txt', { prose: true }) },
+            { label: 'custom-elements.json', snippet: snip('13d-snippet-v19.8.0-custom-elements-gl-progress-ring.txt') },
+            { label: 'Agent skills', snippet: snip('13e-snippet-v19.8.0-agent-skills.txt', { prose: true }) },
+          ],
         },
         cards: [
           {
@@ -578,10 +672,7 @@ export const outcome = {
       text: 'The Custom Elements Manifest shows agents which components exist, and DESIGN.md shows them how to use the system. My team’s agents now reuse components instead of rebuilding them.',
     },
   ],
-  placeholder: {
-    title: 'The Graph, in every theme',
-    note: 'Set piece to design: the current Graph (shot 14) following every theme, with the single blue line arriving.',
-  },
+  shot: graph198,
   spine: { lines: [L('components')], node: 'components', end: true } satisfies Spine,
 };
 
