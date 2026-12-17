@@ -67,6 +67,7 @@ Keith Daulton's personal site. Engineering-leader positioning. After the Astro p
 | Lint (JS/TS)               | `pnpm lint`                                            |
 | Lint (CSS, incl. astro/ts) | `pnpm lint:css` / `pnpm lint:css:fix`                  |
 | Format                     | `pnpm format`                                          |
+| Custom elements manifest   | `pnpm cem` / `pnpm cem:watch` → `custom-elements.json` |
 
 ## VS Code Run & Debug
 
