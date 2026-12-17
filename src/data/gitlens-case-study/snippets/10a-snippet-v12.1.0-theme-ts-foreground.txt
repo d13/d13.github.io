@@ -1,0 +1,14 @@
+# Shot 10 stage 1: foreground ladder computed in JS (theme.ts)
+# File:   src/webviews/apps/shared/theme.ts
+# Rev:    v12.1.0 (2670f2169)
+# Lines:  55-63
+# ----------------------------------------------------------------
+		let foregroundColor = computedStyle.getPropertyValue('--vscode-editor-foreground').trim();
+		if (!foregroundColor) {
+			foregroundColor = computedStyle.getPropertyValue('--vscode-foreground').trim();
+		}
+		bodyStyle.setProperty('--color-foreground', foregroundColor);
+		bodyStyle.setProperty('--color-foreground--85', opacity(foregroundColor, 85));
+		bodyStyle.setProperty('--color-foreground--75', opacity(foregroundColor, 75));
+		bodyStyle.setProperty('--color-foreground--65', opacity(foregroundColor, 65));
+		bodyStyle.setProperty('--color-foreground--50', opacity(foregroundColor, 50));

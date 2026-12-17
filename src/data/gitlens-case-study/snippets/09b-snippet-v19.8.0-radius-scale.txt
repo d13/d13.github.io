@@ -1,0 +1,13 @@
+# Shot 9: radius scale
+# File:   src/webviews/apps/shared/styles/tokens.scss
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  28-35
+# ----------------------------------------------------------------
+	// Radius scale — bridges to VS Code's cornerRadius tokens (1.110+), falls back to rem.
+	// sm (4px) is the control radius (buttons, inputs, diffs) — re-synced from a stale 3px to match VS Code.
+	--gl-radius-xs: var(--vscode-cornerRadius-xSmall, 0.2rem); // 2px
+	--gl-radius-sm: var(--vscode-cornerRadius-small, 0.4rem); // 4px — controls
+	--gl-radius-md: var(--vscode-cornerRadius-medium, 0.6rem); // 6px
+	--gl-radius-lg: var(--vscode-cornerRadius-large, 0.8rem); // 8px
+	--gl-radius-xl: var(--vscode-cornerRadius-xLarge, 1.2rem); // 12px
+	--gl-radius-circle: var(--vscode-cornerRadius-circle, 9999px);

@@ -1,0 +1,20 @@
+# Shot 9: spacing scale
+# File:   src/webviews/apps/shared/styles/tokens.scss
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  47-61
+# ----------------------------------------------------------------
+	// Spacing ramp — bridges to VS Code's spacing tokens (1.110+), falls back to rem.
+	// Named by px (1rem = 10px); maps to VS Code's spacing.size{px * 10}.
+	--gl-space-2: var(--vscode-spacing-size20, 0.2rem);
+	--gl-space-4: var(--vscode-spacing-size40, 0.4rem);
+	--gl-space-6: var(--vscode-spacing-size60, 0.6rem);
+	--gl-space-8: var(--vscode-spacing-size80, 0.8rem);
+	--gl-space-10: var(--vscode-spacing-size100, 1rem);
+	--gl-space-12: var(--vscode-spacing-size120, 1.2rem);
+	--gl-space-16: var(--vscode-spacing-size160, 1.6rem);
+	--gl-space-20: var(--vscode-spacing-size200, 2rem);
+	--gl-space-24: var(--vscode-spacing-size240, 2.4rem);
+	--gl-space-28: var(--vscode-spacing-size280, 2.8rem);
+	--gl-space-32: var(--vscode-spacing-size320, 3.2rem);
+	--gl-space-36: var(--vscode-spacing-size360, 3.6rem);
+	--gl-space-40: var(--vscode-spacing-size400, 4rem);

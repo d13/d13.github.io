@@ -1,0 +1,165 @@
+---
+/**
+ * GitLens design-language case study. One-off page on an unlinked path, noindex.
+ * Build spec: the case-study kit's spec.md. Story wording: its story.md.
+ */
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import CsBeat from '../../components/case-study/CsBeat.astro';
+import CsSpine from '../../components/case-study/CsSpine.astro';
+import {
+  chapters,
+  opening,
+  outcome,
+  reflection,
+  sourceUrl,
+  trackLabels,
+  trackX,
+  type Track,
+} from '../../data/gitlens-case-study/content';
+import {
+  defaultThemeId,
+  getTheme,
+  modeStorageKey,
+  themeStorageKey,
+  themes,
+} from '../../data/gitlens-case-study/themes';
+
+const legend: Track[] = ['tokens', 'components', 'shared', 'third-party'];
+
+// The chapter heading row carries the lines that continue from the beat above into the next beat.
+const carried = (chapterIndex: number) => {
+  const first = chapters[chapterIndex]?.beats[0];
+  return first ? { lines: first.spine.lines.filter(l => l.from !== 'node') } : undefined;
+};
+
+const paletteConfig = JSON.stringify({
+  themes: themes.map(({ id, name, group }) => ({ id, name, group })),
+  themeStorageKey,
+  modeStorageKey,
+  sourceUrl,
+});
+---
+
+<CaseStudyLayout
+  title="GitLens design language"
+  description="How GitLens went from a product with no design language to one that both people and agents build with."
+  heading="GitLens design language"
+  defaultTheme={defaultThemeId}
+  lightTheme="light-plus"
+  themeIds={themes.map(t => t.id)}
+  themeStorageKey={themeStorageKey}
+  modeStorageKey={modeStorageKey}
+>
+  <button slot="header-end" type="button" class="cs-theme-button" data-cs-command="theme" aria-haspopup="dialog">
+    <span data-cs-theme-name>{getTheme(defaultThemeId)?.name}</span>
+    <kbd class="cs-theme-button__keys">⌘K ⌘T</kbd>
+  </button>
+
+  <div slot="bar" class="cs-bar">
+    <div class="cs-bar__inner">
+      <p class="cs-bar__hint">
+        <kbd>⌘P</kbd> sections · <kbd>⌘⇧P</kbd> commands
+      </p>
+      <cs-mode-toggle storage-key={modeStorageKey}>
+        <div class="cs-segmented" role="group" aria-label="Reading mode">
+          <button type="button" class="cs-segmented__option" data-mode="read" aria-pressed="true">Read</button>
+          <button type="button" class="cs-segmented__option" data-mode="skim" aria-pressed="false">Skim</button>
+        </div>
+      </cs-mode-toggle>
+    </div>
+  </div>
+
+  <article class="cs-article">
+    <header id="opening" class="cs-opening" data-cs-section data-cs-label="Opening">
+      <p class="cs-opening__kicker">{opening.kicker}</p>
+      <h1 class="cs-opening__title">{opening.title}</h1>
+      {opening.lede.map(p => <p class="cs-opening__lede">{p}</p>)}
+      <dl class="cs-summary">
+        {
+          opening.summary.map(item => (
+            <div class="cs-summary__item">
+              <dt class="cs-summary__term">{item.term}</dt>
+              <dd class="cs-summary__text">{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <ul class="cs-legend" aria-label="Timeline tracks">
+        {
+          legend.map(track => (
+            <li class="cs-legend__item" data-track={track}>
+              <span class="cs-legend__swatch" aria-hidden="true" />
+              {trackLabels[track]}
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    {
+      chapters.map((chapter, index) => (
+        <>
+          <div class="cs-row cs-chapter" id={chapter.id} data-cs-section data-cs-label={chapter.title}>
+            <CsSpine spine={carried(index)} />
+            <h2 class="cs-chapter__title">{chapter.title}</h2>
+          </div>
+          {chapter.beats.map(beat => (
+            <CsBeat beat={beat} />
+          ))}
+        </>
+      ))
+    }
+
+    <section
+      id={outcome.id}
+      class="cs-row cs-outcome"
+      data-cs-section
+      data-cs-label={outcome.title}
+      aria-labelledby="outcome-title"
+      style={`--cs-node-x: ${trackX.components}px`}
+    >
+      <CsSpine spine={outcome.spine} />
+      <div class="cs-outcome__body">
+        <h2 id="outcome-title" class="cs-chapter__title">{outcome.title}</h2>
+        {outcome.intro.map(p => <p class="cs-prose">{p}</p>)}
+        <dl class="cs-points">
+          {
+            outcome.points.map(point => (
+              <div class="cs-points__item">
+                <dt class="cs-points__term">{point.term}</dt>
+                <dd class="cs-points__text">{point.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="cs-placeholder" role="note">
+          <p class="cs-placeholder__title">{outcome.placeholder.title}</p>
+          <p class="cs-placeholder__note">{outcome.placeholder.note}</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id={reflection.id}
+      class="cs-reflection"
+      data-cs-section
+      data-cs-label={reflection.title}
+      aria-labelledby="reflection-title"
+    >
+      <h2 id="reflection-title" class="cs-chapter__title">{reflection.title}</h2>
+      {reflection.paragraphs.map(p => <p class="cs-prose">{p}</p>)}
+    </section>
+  </article>
+
+  <footer slot="footer" class="cs-footer">
+    <p>
+      Captures are from public GitLens releases. Source: <a href={sourceUrl}>gitkraken/vscode-gitlens</a>.
+    </p>
+  </footer>
+
+  <cs-palette slot="footer" data-config={paletteConfig}></cs-palette>
+
+  <script>
+    import '../../scripts/case-study/entry';
+  </script>
+</CaseStudyLayout>

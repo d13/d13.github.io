@@ -1,0 +1,103 @@
+import { css, html, LitElement, type TemplateResult } from 'lit';
+import { customElement, property, state } from 'lit/decorators.js';
+
+/**
+ * A pair (or more) that flips in place: one frame, a small segmented toggle above
+ * it. ←/→ flip while the toggle has focus. Children carry `data-label`.
+ */
+@customElement('cs-flip')
+export class CsFlip extends LitElement {
+  static override styles = css`
+    :host {
+      display: block;
+    }
+
+    .toggle {
+      display: inline-flex;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background: var(--gl-surface-base);
+      border: 1px solid var(--gl-border-raised);
+      border-radius: var(--gl-ed-radius-sm);
+    }
+
+    button {
+      min-height: 2rem;
+      padding: 0 0.875rem;
+      font: inherit;
+      font-family: var(--gl-mono-font);
+      font-size: var(--gl-ed-micro);
+      color: var(--gl-fg);
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+    }
+
+    button[aria-pressed='true'] {
+      color: var(--gl-actions-primary-fg);
+      background: var(--gl-actions-primary-bg);
+    }
+
+    button:focus-visible {
+      outline: 1px solid var(--gl-border-focus);
+      outline-offset: -3px;
+    }
+  `;
+
+  @property() label = '';
+  @state() private index = 0;
+  @state() private labels: string[] = [];
+
+  private get frames(): HTMLElement[] {
+    return [...this.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el.dataset.label != null);
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.labels = this.frames.map(f => f.dataset.label ?? '');
+  }
+
+  override render(): TemplateResult {
+    return html`
+      <div class="toggle" role="group" aria-label=${`${this.label}: compare versions`} @keydown=${this.onKeydown}>
+        ${this.labels.map(
+          (label, i) =>
+            html`<button
+              type="button"
+              aria-pressed=${i === this.index ? 'true' : 'false'}
+              @click=${() => {
+                this.select(i);
+              }}
+            >
+              ${label}
+            </button>`,
+        )}
+      </div>
+      <slot></slot>
+    `;
+  }
+
+  private select(index: number, focus = false): void {
+    const count = this.labels.length;
+    this.index = (index + count) % count;
+    this.frames.forEach((frame, i) => (frame.hidden = i !== this.index));
+    if (focus) {
+      void this.updateComplete.then(() => {
+        this.renderRoot.querySelectorAll<HTMLButtonElement>('button')[this.index].focus();
+      });
+    }
+  }
+
+  private readonly onKeydown = (e: KeyboardEvent): void => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.select(this.index + (e.key === 'ArrowRight' ? 1 : -1), true);
+    }
+  };
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'cs-flip': CsFlip;
+  }
+}

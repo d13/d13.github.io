@@ -1,0 +1,18 @@
+# Shot 13: DESIGN.md, the register split and the token-first order
+# File:   DESIGN.md
+# Rev:    v19.8.0 (eaf82107e)
+# Lines:  12-24
+# ----------------------------------------------------------------
+GitLens lives inside VS Code. It strives to look like VS Code as much as possible, in the user's own theme. The bar is **cohesive**: nothing should look like it came from a different app. The failure to avoid is a website inside an editor.
+
+GitLens has two registers. **Working UI** is everything people use to get Git work done: the Commit Graph, Inspect, the rebase editor, views, quick picks. It follows VS Code strictly. **Marketing-like areas** are banners, plan gates, and welcome, setup and account content. They carry the GitKraken brand, with restraint. If you are unsure which you are in, you are in working UI.
+
+GitLens's interpretations of, deviations from, and derivations of the VS Code theme are recorded as design tokens: contributed theme colors (`contributes.colors` in `package.json`) and `--gl-*` CSS custom properties. Outside of those, the target is how VS Code itself uses color, type and spacing. So, in order:
+
+1. **A GitLens token exists:** use it.
+2. **No token:** do what VS Code does.
+3. **You don't know what VS Code does:** find out. VS Code documents this poorly, so read the VS Code source or inspect the running workbench (`/live-inspect`). Never guess a value.
+
+A difference from VS Code that isn't in a token doesn't belong in a component. If something has to differ, add or extend a token, and say so.
+
+**This system is newer than much of the code.** Where existing code hard-codes a value, that is debt, not precedent: don't copy it. In code you add or change, follow this brief. Don't migrate code you aren't otherwise touching.

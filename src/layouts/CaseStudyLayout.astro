@@ -1,0 +1,90 @@
+---
+/**
+ * Layout for one-off, long-form case studies. Unlike BaseLayout it carries none
+ * of the site chrome or theme modes: the page brings its own header, theme set
+ * and tokens. It is noindex by default: case studies live on unlinked paths.
+ */
+import { site } from '../data/site.ts';
+import '../styles/case-study/case-study.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Left side of the header, after the author's name. */
+  heading: string;
+  /** Initial `data-cs-theme`; the inline script swaps in the stored choice before paint. */
+  defaultTheme: string;
+  /** Theme to start in when nothing is stored and the OS prefers light. */
+  lightTheme?: string;
+  /** All theme ids the page supports, so a stale stored value is ignored. */
+  themeIds: string[];
+  themeStorageKey: string;
+  modeStorageKey: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  heading,
+  defaultTheme,
+  lightTheme,
+  themeIds,
+  themeStorageKey,
+  modeStorageKey,
+  noindex = true,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const boot = { themeIds, themeStorageKey, modeStorageKey, lightTheme: lightTheme ?? null };
+---
+
+<!doctype html>
+<html lang="en" data-cs-theme={defaultTheme} data-cs-mode="read">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} · Keith Daulton</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/meta/favicon-32x32.png" />
+
+    <script is:inline define:vars={{ boot }}>
+      // Re-apply the stored theme and reading mode before first paint.
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem(boot.themeStorageKey);
+          if (theme && boot.themeIds.indexOf(theme) !== -1) {
+            root.setAttribute('data-cs-theme', theme);
+          } else if (boot.lightTheme && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            root.setAttribute('data-cs-theme', boot.lightTheme);
+          }
+          var mode = localStorage.getItem(boot.modeStorageKey);
+          if (mode === 'read' || mode === 'skim') root.setAttribute('data-cs-mode', mode);
+        } catch (e) {
+          /* storage unavailable */
+        }
+      })();
+    </script>
+  </head>
+  <body class="cs-page">
+    <a class="cs-skip" href="#cs-main">Skip to content</a>
+    <header class="cs-header">
+      <p class="cs-header__title">
+        <a class="cs-header__home" href="/">Keith Daulton</a>
+        <span aria-hidden="true">·</span>
+        {heading}
+      </p>
+      <slot name="header-end" />
+    </header>
+    <slot name="bar" />
+    <main id="cs-main" class="cs-main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

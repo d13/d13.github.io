@@ -1,0 +1,99 @@
+---
+/**
+ * A theme-matched capture. Renders one <img> per distinct capture file, tagged with
+ * the page themes it serves; CSS shows the one matching <html data-cs-theme>.
+ * Hidden lazy images are never fetched, so only the active theme's file loads.
+ *
+ * Where a shot has no capture for a theme, it falls back to Dark+ or Light+ and
+ * says so: pre-2026 builds had no high-contrast support, and that gap is part
+ * of the story.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { ShotRef } from '../../data/gitlens-case-study/content';
+import { themes, type ThemeId } from '../../data/gitlens-case-study/themes';
+
+interface Props {
+  shot: ShotRef;
+  sizes?: string;
+  eager?: boolean;
+  /** Show the "captured in Dark+" notes for themes this shot has no capture for. */
+  notes?: boolean;
+  class?: string;
+}
+
+const { shot, sizes = '(min-width: 900px) 60vw, 100vw', eager = false, notes = true, class: className } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/gitlens-case-study/**/*.png', {
+  eager: true,
+});
+const find = (variant: string) => files[`/src/assets/gitlens-case-study/${shot.src}-${variant}.png`]?.default;
+
+if (!find('dark-plus') || !find('light-plus')) {
+  throw new Error(`CsShot: missing Dark+ or Light+ capture for ${shot.src}`);
+}
+
+// Group page themes by the file that serves them.
+const byFile = new Map<string, { image: ImageMetadata; variant: string; themes: ThemeId[] }>();
+const fallbacks: { theme: ThemeId; note: string }[] = [];
+const major = Number.parseInt(shot.version, 10);
+
+for (const theme of themes) {
+  const own = find(theme.id);
+  const variant = own ? theme.id : theme.fallback;
+  const image = own ?? find(theme.fallback)!;
+  const entry = byFile.get(variant) ?? { image, variant, themes: [] };
+  entry.themes.push(theme.id);
+  byFile.set(variant, entry);
+
+  if (!own) {
+    const name = theme.fallback === 'dark-plus' ? 'Dark+' : 'Light+';
+    const isHc = theme.kind === 'hc-dark' || theme.kind === 'hc-light';
+    fallbacks.push({
+      theme: theme.id,
+      note:
+        isHc && major < 19
+          ? `This version had no high-contrast support, so this is the ${name} capture.`
+          : `Captured in ${name}.`,
+    });
+  }
+}
+
+const variantNames: Record<string, string> = Object.fromEntries(themes.map(t => [t.id, t.name]));
+const targetWidths = [640, 1280, 1920];
+---
+
+<figure class:list={['cs-shot', className]}>
+  <div class="cs-shot__frame">
+    {
+      [...byFile.values()].map(({ image, variant, themes: served }) => {
+        const widths = targetWidths.filter(w => w < image.width).concat(image.width);
+        return (
+          <Image
+            class="cs-shot__img"
+            src={image}
+            widths={widths}
+            sizes={sizes}
+            format="webp"
+            quality={82}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            data-themes={served.join(' ')}
+            alt={`${shot.view}, GitLens ${shot.version}, ${variantNames[variant]}`}
+          />
+        );
+      })
+    }
+  </div>
+  {
+    notes && fallbacks.length > 0 && (
+      <figcaption class="cs-shot__notes">
+        {fallbacks.map(f => (
+          <span class="cs-shot__note" data-themes={f.theme}>
+            {f.note}
+          </span>
+        ))}
+      </figcaption>
+    )
+  }
+</figure>

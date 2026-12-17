@@ -1,0 +1,59 @@
+---
+/**
+ * One section's segment of the timeline spine: the track lines in the left
+ * gutter, plus any merges into the GitLens components track. Sections are
+ * contiguous, so the segments read as one continuous line. Decorative only.
+ */
+import { trackX, type Spine } from '../../data/gitlens-case-study/content';
+
+interface Props {
+  spine?: Spine;
+}
+
+const { spine } = Astro.props;
+const lines = spine?.lines ?? [];
+---
+
+<div class="cs-spine" aria-hidden="true">
+  <div class="cs-spine__draw">
+    {
+      lines.map(line => (
+        <span
+          class:list={[
+            'cs-spine__line',
+            {
+              'cs-spine__line--from-node': line.from === 'node',
+              'cs-spine__line--to-node': line.to === 'merge' || spine?.end,
+              'cs-spine__line--to-merge': line.to === 'merge',
+              'cs-spine__line--dashed': line.dashed,
+              'cs-spine__line--thin': line.thin,
+            },
+          ]}
+          data-track={line.track}
+          style={`--cs-x: ${trackX[line.track]}px`}
+        />
+      ))
+    }
+    {
+      lines
+        .filter(line => line.to === 'merge')
+        .map(line => (
+          <svg
+            class="cs-spine__merge"
+            data-track={line.track}
+            width="88"
+            height="56"
+            viewBox="0 0 88 56"
+            focusable="false"
+          >
+            <path
+              d={`M ${trackX[line.track]} 0 C ${trackX[line.track]} 30, ${trackX.components} 26, ${trackX.components} 56`}
+              stroke-width={line.thin ? 1.5 : 2}
+            />
+          </svg>
+        ))
+    }
+    {spine?.ghost && <span class="cs-spine__ghost" data-track={spine.ghost} style={`--cs-x: ${trackX[spine.ghost]}px`} />}
+    {spine?.end && <span class="cs-spine__end" data-track={spine.node} style={`--cs-x: ${trackX[spine.node ?? 'components']}px`} />}
+  </div>
+</div>

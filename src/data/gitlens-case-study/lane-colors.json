@@ -1,0 +1,72 @@
+{
+  "source": "gitlens package.json contributes.colors @ v19.8.0",
+  "lanes": {
+    "gitlens.graphLane1Color": {
+      "light": "#15a0bf",
+      "highContrastLight": "#07596c",
+      "dark": "#18D1D1",
+      "highContrast": "#18D1D1"
+    },
+    "gitlens.graphLane2Color": {
+      "light": "#0669f7",
+      "highContrastLight": "#0347ac",
+      "dark": "#45C6FE",
+      "highContrast": "#45C6FE"
+    },
+    "gitlens.graphLane3Color": {
+      "light": "#8e00c2",
+      "highContrastLight": "#7600a2",
+      "dark": "#98B5FE",
+      "highContrast": "#98B5FE"
+    },
+    "gitlens.graphLane4Color": {
+      "light": "#c517b6",
+      "highContrastLight": "#850c7a",
+      "dark": "#C9A1FE",
+      "highContrast": "#C9A1FE"
+    },
+    "gitlens.graphLane5Color": {
+      "light": "#d90171",
+      "highContrastLight": "#93004b",
+      "dark": "#F58FD7",
+      "highContrast": "#F58FD7"
+    },
+    "gitlens.graphLane6Color": {
+      "light": "#cd0101",
+      "highContrastLight": "#990101",
+      "dark": "#FE949D",
+      "highContrast": "#FE949D"
+    },
+    "gitlens.graphLane7Color": {
+      "light": "#f25d2e",
+      "highContrastLight": "#863015",
+      "dark": "#FE9B5E",
+      "highContrast": "#FE9B5E"
+    },
+    "gitlens.graphLane8Color": {
+      "light": "#f2ca33",
+      "highContrastLight": "#5f4e0e",
+      "dark": "#E0B027",
+      "highContrast": "#E0B027"
+    },
+    "gitlens.graphLane9Color": {
+      "light": "#7bd938",
+      "highContrastLight": "#315d12",
+      "dark": "#A6C750",
+      "highContrast": "#A6C750"
+    },
+    "gitlens.graphLane10Color": {
+      "light": "#2ece9d",
+      "highContrastLight": "#0f5e46",
+      "dark": "#4DD494",
+      "highContrast": "#4DD494"
+    }
+  },
+  "tracks": {
+    "tokens": "gitlens.graphLane7Color",
+    "gitlensComponents": "gitlens.graphLane2Color",
+    "sharedComponents": "gitlens.graphLane4Color",
+    "thirdPartyOptional": "gitlens.graphLane1Color"
+  },
+  "notes": "Lanes 8-10 fail 3:1 as lines in Light+. Merged line keeps the GitLens components lane (2)."
+}
