@@ -52,14 +52,14 @@ export class CsPalette extends LitElement {
       padding: 0;
       margin: 0 auto;
       overflow: hidden;
-      font-family: var(--gl-ui-font);
-      font-size: 13px;
+      font-family: var(--vscode-font-family);
+      font-size: var(--vscode-font-size);
       line-height: 1.4;
-      color: var(--qi-fg);
-      background: var(--qi-bg);
-      border: 1px solid var(--qi-border);
-      border-radius: 12px;
-      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
+      color: var(--vscode-quickInput-foreground);
+      background: var(--vscode-quickInput-background);
+      border: 1px solid var(--vscode-widget-border, transparent);
+      border-radius: var(--vscode-cornerRadius-xLarge);
+      box-shadow: var(--vscode-shadow-xl);
     }
 
     dialog[open] {
@@ -81,18 +81,18 @@ export class CsPalette extends LitElement {
       height: 25px;
       padding: 4px 6px;
       font: inherit;
-      color: var(--qi-input-fg);
-      background: var(--qi-input-bg);
-      border: 1px solid var(--qi-input-border);
-      border-radius: 6px;
+      color: var(--vscode-input-foreground);
+      background: var(--vscode-input-background);
+      border: 1px solid var(--vscode-input-border, transparent);
+      border-radius: var(--vscode-cornerRadius-medium);
     }
 
     input::placeholder {
-      color: var(--qi-placeholder);
+      color: var(--vscode-input-placeholderForeground);
     }
 
     input:focus {
-      outline: 1px solid var(--qi-focus-border);
+      outline: 1px solid var(--vscode-focusBorder);
       outline-offset: -1px;
     }
 
@@ -107,7 +107,7 @@ export class CsPalette extends LitElement {
     .separator {
       height: 0;
       margin: 0.75px 0;
-      border-top: 1px solid var(--qi-group-border);
+      border-top: 1px solid var(--vscode-pickerGroup-border);
     }
 
     [role='option'] {
@@ -122,44 +122,44 @@ export class CsPalette extends LitElement {
     }
 
     [role='option']:hover {
-      outline: var(--qi-hover-outline);
+      outline: 1px dashed var(--vscode-contrastActiveBorder);
       outline-offset: -1px;
-      background: var(--qi-hover-bg);
+      background: var(--vscode-list-hoverBackground);
     }
 
     [role='option'][aria-selected='true'] {
-      color: var(--qi-focus-fg);
-      outline: var(--qi-focus-outline);
+      color: var(--vscode-quickInputList-focusForeground);
+      outline: 1px dotted var(--vscode-contrastActiveBorder);
       outline-offset: -1px;
-      background: var(--qi-focus-bg);
+      background: var(--vscode-quickInputList-focusBackground);
     }
 
     .icon {
       flex: none;
       width: 16px;
       margin-right: 6px;
-      font-family: var(--gl-mono-font);
+      font-family: var(--vscode-editor-font-family);
       font-size: 9px;
       font-weight: 700;
-      color: var(--level, var(--qi-icon));
+      color: var(--level, var(--vscode-icon-foreground));
       text-align: center;
       letter-spacing: -0.04em;
     }
 
     .icon[data-level='H1'] {
-      --level: var(--qi-h1);
+      --level: var(--vscode-symbolIcon-classForeground);
     }
 
     .icon[data-level='H2'] {
-      --level: var(--qi-h2);
+      --level: var(--vscode-symbolIcon-methodForeground);
     }
 
     .icon[data-level='H3'] {
-      --level: var(--qi-h3);
+      --level: var(--vscode-symbolIcon-variableForeground);
     }
 
     [aria-selected='true'] .icon {
-      color: var(--qi-focus-icon, var(--level));
+      color: var(--vscode-quickInputList-focusIconForeground, var(--level));
     }
 
     .label {
@@ -172,13 +172,13 @@ export class CsPalette extends LitElement {
     .description {
       margin-left: 0.5em;
       font-size: 0.9em;
-      opacity: var(--qi-desc-opacity);
+      opacity: 0.7;
     }
 
     .group {
       margin-left: 1rem;
       font-size: 11px;
-      color: var(--qi-group-fg);
+      color: var(--vscode-descriptionForeground);
     }
 
     [aria-selected='true'] .group {
@@ -201,18 +201,18 @@ export class CsPalette extends LitElement {
       font: inherit;
       font-size: 11px;
       line-height: 10px;
-      color: var(--qi-key-fg);
-      background: var(--qi-key-bg);
-      border: 1px solid var(--qi-key-border);
-      border-bottom-color: var(--qi-key-bottom);
+      color: var(--vscode-keybindingLabel-foreground);
+      background: var(--vscode-keybindingLabel-background);
+      border: 1px solid var(--vscode-keybindingLabel-border);
+      border-bottom-color: var(--vscode-keybindingLabel-bottomBorder);
       border-radius: 3px;
-      box-shadow: inset 0 -1px 0 var(--qi-key-shadow);
+      box-shadow: inset 0 -1px 0 var(--vscode-widget-shadow);
     }
 
     [aria-selected='true'] kbd {
       color: inherit;
       background: transparent;
-      border-color: var(--qi-focus-key-border);
+      border-color: var(--vscode-widget-shadow, var(--vscode-keybindingLabel-border));
     }
 
     .empty {
@@ -225,13 +225,13 @@ export class CsPalette extends LitElement {
       bottom: 1.5rem;
       left: 50%;
       padding: 0.5rem 0.875rem;
-      font-family: var(--gl-ui-font);
-      font-size: 13px;
-      color: var(--qi-fg);
-      background: var(--qi-bg);
-      border: 1px solid var(--qi-border);
-      border-radius: 6px;
-      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
+      font-family: var(--vscode-font-family);
+      font-size: var(--vscode-font-size);
+      color: var(--vscode-quickInput-foreground);
+      background: var(--vscode-quickInput-background);
+      border: 1px solid var(--vscode-widget-border, transparent);
+      border-radius: var(--vscode-cornerRadius-medium);
+      box-shadow: var(--vscode-shadow-xl);
       transform: translateX(-50%);
     }
 

@@ -29,6 +29,6 @@
       "^([a-z][a-z0-9]*)(-[a-z0-9]+)*(__([a-z][a-z0-9]*)(-[a-z0-9]+)*)?(--([a-z][a-z0-9]*)(-[a-z0-9]+)*)?$",
       { "message": "Expected BEM-style class selector (block__element--modifier)" }
     ],
-    "custom-property-pattern": "^([a-z][a-z0-9]*)(-[a-z0-9]+)*(--[0-9]+)?$"
+    "custom-property-pattern": "^(vscode-[a-zA-Z0-9-]+|_?([a-z][a-z0-9]*)(-[a-z0-9]+)*(--[0-9]+)?)$"
   }
 }

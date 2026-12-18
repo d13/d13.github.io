@@ -12,37 +12,37 @@ export class CsFlip extends LitElement {
       display: inline-flex;
       margin-bottom: 0.75rem;
       overflow: hidden;
-      background: var(--gl-surface-base);
-      border: 1px solid var(--gl-border-raised);
-      border-radius: var(--gl-ed-radius-sm);
+      background: var(--gl-color-surface-base);
+      border: 1px solid var(--gl-color-border-raised);
+      border-radius: var(--gl-radius-sm);
     }
 
     button {
       min-height: 2rem;
       padding: 0 0.875rem;
       font: inherit;
-      font-family: var(--gl-mono-font);
+      font-family: var(--vscode-editor-font-family);
       font-size: var(--gl-ed-micro);
-      color: var(--gl-fg);
+      color: var(--vscode-foreground);
       cursor: pointer;
       background: transparent;
       border: 0;
     }
 
     button[aria-pressed='true'] {
-      color: var(--gl-actions-primary-fg);
-      outline: var(--gl-ed-pressed-outline, none);
+      color: var(--gl-color-action-primary-fg);
+      outline: 1px dotted var(--vscode-contrastActiveBorder);
       outline-offset: -3px;
-      background: var(--gl-actions-primary-bg);
+      background: var(--gl-color-action-primary-bg);
     }
 
     button:hover:not([aria-pressed='true'], :focus-visible) {
-      outline: var(--gl-ed-hover-outline, none);
+      outline: 1px dashed var(--gl-color-action-quiet-outline-hover);
       outline-offset: -3px;
     }
 
     button[aria-pressed]:focus-visible {
-      outline: 1px solid var(--gl-border-focus);
+      outline: 1px solid var(--gl-color-border-focus);
       outline-offset: -3px;
     }
   `;

@@ -1,0 +1,242 @@
+/* SEE: the --vscode-* variables VS Code 1.118.1 gives a webview in each theme, read from the running app;
+   lane colors are GitLens v19.8.0's contributed gitlens.graphLane*Color defaults. */
+@layer cs.props {
+  :root {
+    --vscode-button-foreground: #fff;
+    --vscode-cornerRadius-medium: 6px;
+    --vscode-cornerRadius-small: 4px;
+    --vscode-cornerRadius-xLarge: 12px;
+    --vscode-editor-font-family: menlo, monaco, consolas, 'Droid Sans Mono', 'Courier New', monospace;
+    --vscode-font-family: -apple-system, blinkmacsystemfont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+    --vscode-font-size: 13px;
+    --vscode-shadow-xl: 0 0 20px rgb(0 0 0 / .15);
+    --vscode-strokeThickness: 1px;
+  }
+
+  [data-cs-theme='dark-plus'] {
+    --vscode-button-background: #0e639c;
+    --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-editor-background: #1e1e1e;
+    --vscode-editorWidget-background: #252526;
+    --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
+    --vscode-focusBorder: #007fd4;
+    --vscode-foreground: #ccc;
+    --vscode-gitlens-graphLane1Color: #18d1d1;
+    --vscode-gitlens-graphLane2Color: #45c6fe;
+    --vscode-gitlens-graphLane4Color: #c9a1fe;
+    --vscode-gitlens-graphLane7Color: #fe9b5e;
+    --vscode-icon-foreground: #c5c5c5;
+    --vscode-input-background: #3c3c3c;
+    --vscode-input-foreground: #ccc;
+    --vscode-input-placeholderForeground: #a6a6a6;
+    --vscode-keybindingLabel-background: rgb(128 128 128 / 0.17);
+    --vscode-keybindingLabel-border: rgb(51 51 51 / 0.6);
+    --vscode-keybindingLabel-bottomBorder: rgb(68 68 68 / 0.6);
+    --vscode-keybindingLabel-foreground: #ccc;
+    --vscode-list-hoverBackground: #2a2d2e;
+    --vscode-pickerGroup-border: #3f3f46;
+    --vscode-quickInput-background: #252526;
+    --vscode-quickInput-foreground: #ccc;
+    --vscode-quickInputList-focusBackground: #04395e;
+    --vscode-quickInputList-focusForeground: #fff;
+    --vscode-quickInputList-focusIconForeground: #fff;
+    --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-methodForeground: #b180d7;
+    --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-textLink-foreground: #3794ff;
+    --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
+    --vscode-textPreformat-foreground: #d7ba7d;
+    --vscode-textSeparator-foreground: rgb(255 255 255 / 0.18);
+    --vscode-toolbar-hoverBackground: rgb(90 93 94 / 0.31);
+    --vscode-widget-border: #303031;
+    --vscode-widget-shadow: rgb(0 0 0 / 0.36);
+  }
+
+  [data-cs-theme='monokai'] {
+    --vscode-button-background: #75715e;
+    --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-editor-background: #272822;
+    --vscode-editorWidget-background: #1e1f1c;
+    --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
+    --vscode-focusBorder: #99947c;
+    --vscode-foreground: #ccc;
+    --vscode-gitlens-graphLane1Color: #18d1d1;
+    --vscode-gitlens-graphLane2Color: #45c6fe;
+    --vscode-gitlens-graphLane4Color: #c9a1fe;
+    --vscode-gitlens-graphLane7Color: #fe9b5e;
+    --vscode-icon-foreground: #c5c5c5;
+    --vscode-input-background: #414339;
+    --vscode-input-foreground: #ccc;
+    --vscode-input-placeholderForeground: rgb(204 204 204 / 0.5);
+    --vscode-keybindingLabel-background: rgb(128 128 128 / 0.17);
+    --vscode-keybindingLabel-border: rgb(51 51 51 / 0.6);
+    --vscode-keybindingLabel-bottomBorder: rgb(68 68 68 / 0.6);
+    --vscode-keybindingLabel-foreground: #ccc;
+    --vscode-list-hoverBackground: #3e3d32;
+    --vscode-pickerGroup-border: #3f3f46;
+    --vscode-quickInput-background: #1e1f1c;
+    --vscode-quickInput-foreground: #ccc;
+    --vscode-quickInputList-focusBackground: #414339;
+    --vscode-quickInputList-focusForeground: #fff;
+    --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-methodForeground: #b180d7;
+    --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-textLink-foreground: #3794ff;
+    --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
+    --vscode-textPreformat-foreground: #d7ba7d;
+    --vscode-textSeparator-foreground: rgb(255 255 255 / 0.18);
+    --vscode-toolbar-hoverBackground: rgb(90 93 94 / 0.31);
+    --vscode-widget-shadow: rgb(0 0 0 / 0.6);
+  }
+
+  [data-cs-theme='solarized-dark'] {
+    --vscode-button-background: rgb(42 161 152 / 0.6);
+    --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-editor-background: #002b36;
+    --vscode-editorWidget-background: #00212b;
+    --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
+    --vscode-focusBorder: rgb(42 161 152 / 0.6);
+    --vscode-foreground: #ccc;
+    --vscode-gitlens-graphLane1Color: #18d1d1;
+    --vscode-gitlens-graphLane2Color: #45c6fe;
+    --vscode-gitlens-graphLane4Color: #c9a1fe;
+    --vscode-gitlens-graphLane7Color: #fe9b5e;
+    --vscode-icon-foreground: #c5c5c5;
+    --vscode-input-background: #003847;
+    --vscode-input-foreground: #93a1a1;
+    --vscode-input-placeholderForeground: rgb(147 161 161 / 0.67);
+    --vscode-keybindingLabel-background: rgb(128 128 128 / 0.17);
+    --vscode-keybindingLabel-border: rgb(51 51 51 / 0.6);
+    --vscode-keybindingLabel-bottomBorder: rgb(68 68 68 / 0.6);
+    --vscode-keybindingLabel-foreground: #ccc;
+    --vscode-list-hoverBackground: rgb(0 68 84 / 0.67);
+    --vscode-pickerGroup-border: rgb(42 161 152 / 0.6);
+    --vscode-quickInput-background: #00212b;
+    --vscode-quickInput-foreground: #ccc;
+    --vscode-quickInputList-focusBackground: #005a6f;
+    --vscode-quickInputList-focusForeground: #fff;
+    --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-methodForeground: #b180d7;
+    --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-textLink-foreground: #3794ff;
+    --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
+    --vscode-textPreformat-foreground: #d7ba7d;
+    --vscode-textSeparator-foreground: rgb(255 255 255 / 0.18);
+    --vscode-toolbar-hoverBackground: rgb(90 93 94 / 0.31);
+    --vscode-widget-shadow: rgb(0 0 0 / 0.36);
+  }
+
+  [data-cs-theme='light-plus'] {
+    --vscode-button-background: #007acc;
+    --vscode-descriptionForeground: #717171;
+    --vscode-editor-background: #fff;
+    --vscode-editorWidget-background: #f3f3f3;
+    --vscode-editorWidget-border: rgb(97 97 97 / 0.2);
+    --vscode-focusBorder: #0090f1;
+    --vscode-foreground: #616161;
+    --vscode-gitlens-graphLane1Color: #15a0bf;
+    --vscode-gitlens-graphLane2Color: #0669f7;
+    --vscode-gitlens-graphLane4Color: #c517b6;
+    --vscode-gitlens-graphLane7Color: #f25d2e;
+    --vscode-icon-foreground: #424242;
+    --vscode-input-background: #fff;
+    --vscode-input-foreground: #616161;
+    --vscode-input-placeholderForeground: #767676;
+    --vscode-keybindingLabel-background: rgb(221 221 221 / 0.4);
+    --vscode-keybindingLabel-border: rgb(204 204 204 / 0.4);
+    --vscode-keybindingLabel-bottomBorder: rgb(187 187 187 / 0.4);
+    --vscode-keybindingLabel-foreground: #555;
+    --vscode-list-hoverBackground: #e8e8e8;
+    --vscode-pickerGroup-border: #cccedb;
+    --vscode-quickInput-background: #f3f3f3;
+    --vscode-quickInput-foreground: #616161;
+    --vscode-quickInputList-focusBackground: #0060c0;
+    --vscode-quickInputList-focusForeground: #fff;
+    --vscode-quickInputList-focusIconForeground: #fff;
+    --vscode-symbolIcon-classForeground: #d67e00;
+    --vscode-symbolIcon-methodForeground: #652d90;
+    --vscode-symbolIcon-variableForeground: #007acc;
+    --vscode-textLink-foreground: #006ab1;
+    --vscode-textPreformat-background: rgb(0 0 0 / 0.1);
+    --vscode-textPreformat-foreground: #a31515;
+    --vscode-textSeparator-foreground: rgb(0 0 0 / 0.18);
+    --vscode-toolbar-hoverBackground: rgb(184 184 184 / 0.31);
+    --vscode-widget-border: #d4d4d4;
+    --vscode-widget-shadow: rgb(0 0 0 / 0.16);
+  }
+
+  [data-cs-theme='hc-dark'] {
+    --vscode-button-background: #000;
+    --vscode-contrastActiveBorder: #f38518;
+    --vscode-contrastBorder: #6fc3df;
+    --vscode-descriptionForeground: rgb(255 255 255 / 0.7);
+    --vscode-editor-background: #000;
+    --vscode-editorWidget-background: #0c141f;
+    --vscode-editorWidget-border: #6fc3df;
+    --vscode-focusBorder: #f38518;
+    --vscode-foreground: #fff;
+    --vscode-gitlens-graphLane1Color: #18d1d1;
+    --vscode-gitlens-graphLane2Color: #45c6fe;
+    --vscode-gitlens-graphLane4Color: #c9a1fe;
+    --vscode-gitlens-graphLane7Color: #fe9b5e;
+    --vscode-icon-foreground: #fff;
+    --vscode-input-background: #000;
+    --vscode-input-border: #6fc3df;
+    --vscode-input-foreground: #fff;
+    --vscode-input-placeholderForeground: rgb(255 255 255 / 0.7);
+    --vscode-keybindingLabel-background: rgb(0 0 0 / 0);
+    --vscode-keybindingLabel-border: #6fc3df;
+    --vscode-keybindingLabel-bottomBorder: #6fc3df;
+    --vscode-keybindingLabel-foreground: #fff;
+    --vscode-list-hoverBackground: rgb(255 255 255 / 0.1);
+    --vscode-pickerGroup-border: #fff;
+    --vscode-quickInput-background: #0c141f;
+    --vscode-quickInput-foreground: #fff;
+    --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-methodForeground: #b180d7;
+    --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-textLink-foreground: #21a6ff;
+    --vscode-textPreformat-foreground: #fff;
+    --vscode-textSeparator-foreground: #000;
+    --vscode-toolbar-hoverOutline: #f38518;
+    --vscode-widget-border: #6fc3df;
+  }
+
+  [data-cs-theme='hc-light'] {
+    --vscode-button-background: #0f4a85;
+    --vscode-contrastActiveBorder: #006bbd;
+    --vscode-contrastBorder: #0f4a85;
+    --vscode-descriptionForeground: rgb(41 41 41 / 0.7);
+    --vscode-editor-background: #fff;
+    --vscode-editorWidget-background: #fff;
+    --vscode-editorWidget-border: #0f4a85;
+    --vscode-focusBorder: #006bbd;
+    --vscode-foreground: #292929;
+    --vscode-gitlens-graphLane1Color: #07596c;
+    --vscode-gitlens-graphLane2Color: #0347ac;
+    --vscode-gitlens-graphLane4Color: #850c7a;
+    --vscode-gitlens-graphLane7Color: #863015;
+    --vscode-icon-foreground: #292929;
+    --vscode-input-background: #fff;
+    --vscode-input-border: #0f4a85;
+    --vscode-input-foreground: #292929;
+    --vscode-input-placeholderForeground: rgb(41 41 41 / 0.7);
+    --vscode-keybindingLabel-background: rgb(0 0 0 / 0);
+    --vscode-keybindingLabel-border: #0f4a85;
+    --vscode-keybindingLabel-bottomBorder: #292929;
+    --vscode-keybindingLabel-foreground: #292929;
+    --vscode-list-hoverBackground: rgb(15 74 133 / 0.1);
+    --vscode-pickerGroup-border: #0f4a85;
+    --vscode-quickInput-background: #fff;
+    --vscode-quickInput-foreground: #292929;
+    --vscode-symbolIcon-classForeground: #d67e00;
+    --vscode-symbolIcon-methodForeground: #652d90;
+    --vscode-symbolIcon-variableForeground: #007acc;
+    --vscode-textLink-foreground: #0f4a85;
+    --vscode-textPreformat-background: #09345f;
+    --vscode-textPreformat-foreground: #fff;
+    --vscode-textSeparator-foreground: #292929;
+    --vscode-toolbar-hoverOutline: #006bbd;
+    --vscode-widget-border: #0f4a85;
+  }
+}

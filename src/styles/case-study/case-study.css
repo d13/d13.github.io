@@ -1,12 +1,3 @@
-/*
- * GitLens case study. Standalone: none of the site's layers or tokens apply here.
- *
- * Every color comes from the --gl-* tokens below, mapped per VS Code theme, so the
- * theme switch restyles the whole page. Lane colors are GitLens's own Commit Graph
- * lane defaults (gitlens.graphLane{2,4,7,1}Color, v19.8.0), picked by theme kind.
- * --gl-ed-* are the editorial tokens (names and values are placeholders per spec).
- */
-
 @layer cs.props, cs.base, cs.layout, cs.parts, cs.motion, cs.narrow;
 
 /* ------------------------------------------------------------------------ */
@@ -15,8 +6,6 @@
 
 @layer cs.props {
   :root {
-    --gl-ui-font: -apple-system, blinkmacsystemfont, 'Segoe WPC', 'Segoe UI', system-ui, sans-serif;
-    --gl-mono-font: 'SF Mono', menlo, monaco, consolas, 'Courier New', monospace;
     --gl-ed-title: clamp(2.5rem, 1.6rem + 3vw, 4rem);
     --gl-ed-chapter: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
     --gl-ed-card-title: 1.5rem;
@@ -28,8 +17,6 @@
     --gl-ed-beat-gap: 7rem;
     --gl-ed-card-gap: 1.25rem;
     --gl-ed-pinned-card-gap: 18rem;
-    --gl-ed-radius: 12px;
-    --gl-ed-radius-sm: 4px;
 
     /* Geometry */
     --cs-header-h: 3.5rem;
@@ -41,315 +28,38 @@
     --cs-card-meta-y: calc(1px + 1.5rem + 0.6rem);
     --cs-card-text-y: calc(1px + 1.5rem + var(--gl-ed-body) * 1.7 / 2);
     --cs-stick-y: calc(var(--cs-header-h) + var(--cs-bar-h) + 1.5rem);
-  }
 
-  [data-cs-theme='dark-plus'] {
-    --gl-surface-base: #1e1e1e;
-    --gl-surface-raised: #252526;
-    --gl-surface-overlay: #252526;
-    --gl-border-raised: #454545;
-    --gl-border-focus: #007fd4;
-    --gl-divider-base: #3c3c3c;
-    --gl-fg: #ccc;
-    --gl-fg-secondary: #9d9d9d;
-    --gl-fg-link: #3794ff;
-    --gl-fg-code: #d7ba7d;
-    --gl-actions-primary-bg: #0e639c;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #04395e;
-    --gl-shadow: rgb(0 0 0 / 0.45);
-    --qi-bg: #252526;
-    --qi-fg: #ccc;
-    --qi-border: #303031;
-    --qi-input-bg: #3c3c3c;
-    --qi-input-fg: #ccc;
-    --qi-input-border: transparent;
-    --qi-placeholder: #a6a6a6;
-    --qi-focus-border: #007fd4;
-    --qi-focus-bg: #04395e;
-    --qi-focus-fg: #fff;
-    --qi-focus-outline: none;
-    --qi-hover-bg: #2a2d2e;
-    --qi-hover-outline: none;
-    --qi-group-border: #3f3f46;
-    --qi-group-fg: rgb(204 204 204 / 0.7);
-    --qi-desc-opacity: 0.7;
-    --qi-key-bg: rgb(128 128 128 / 0.17);
-    --qi-key-fg: #ccc;
-    --qi-key-border: rgb(51 51 51 / 0.6);
-    --qi-key-bottom: rgb(68 68 68 / 0.6);
-    --qi-key-shadow: rgb(0 0 0 / 0.36);
-    --qi-icon: #c5c5c5;
-    --qi-h1: #ee9d28;
-    --qi-h2: #b180d7;
-    --qi-h3: #75beff;
-    --qi-focus-icon: #fff;
-    --qi-focus-key-border: rgb(0 0 0 / 0.36);
-  }
-
-  [data-cs-theme='monokai'] {
-    --gl-surface-base: #272822;
-    --gl-surface-raised: #1e1f1c;
-    --gl-surface-overlay: #1e1f1c;
-    --gl-border-raised: #414339;
-    --gl-border-focus: #99947c;
-    --gl-divider-base: #414339;
-    --gl-fg: #f8f8f2;
-    --gl-fg-secondary: #b4b4a8;
-    --gl-fg-link: #66d9ef;
-    --gl-fg-code: #e6db74;
-    --gl-actions-primary-bg: #75715e;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #414339;
-    --gl-shadow: rgb(0 0 0 / 0.5);
-    --qi-bg: #1e1f1c;
-    --qi-fg: #ccc;
-    --qi-border: transparent;
-    --qi-input-bg: #414339;
-    --qi-input-fg: #ccc;
-    --qi-input-border: transparent;
-    --qi-placeholder: rgb(204 204 204 / 0.5);
-    --qi-focus-border: #99947c;
-    --qi-focus-bg: #414339;
-    --qi-focus-fg: #fff;
-    --qi-focus-outline: none;
-    --qi-hover-bg: #3e3d32;
-    --qi-hover-outline: none;
-    --qi-group-border: #3f3f46;
-    --qi-group-fg: rgb(204 204 204 / 0.7);
-    --qi-desc-opacity: 0.7;
-    --qi-key-bg: rgb(128 128 128 / 0.17);
-    --qi-key-fg: #ccc;
-    --qi-key-border: rgb(51 51 51 / 0.6);
-    --qi-key-bottom: rgb(68 68 68 / 0.6);
-    --qi-key-shadow: rgb(0 0 0 / 0.6);
-    --qi-icon: #c5c5c5;
-    --qi-h1: #ee9d28;
-    --qi-h2: #b180d7;
-    --qi-h3: #75beff;
-    --qi-focus-key-border: rgb(0 0 0 / 0.6);
-  }
-
-  [data-cs-theme='solarized-dark'] {
-    --gl-surface-base: #002b36;
-    --gl-surface-raised: #00212b;
-    --gl-surface-overlay: #00212b;
-    --gl-border-raised: #1d6a68;
-    --gl-border-focus: #2aa198;
-    --gl-divider-base: #0a4352;
-    --gl-fg: #93a1a1;
-    --gl-fg-secondary: #839496;
-    --gl-fg-link: #2aa198;
-    --gl-fg-code: #b58900;
-    --gl-actions-primary-bg: #1f7a76;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #005a6f;
-    --gl-shadow: rgb(0 0 0 / 0.5);
-    --qi-bg: #00212b;
-    --qi-fg: #ccc;
-    --qi-border: transparent;
-    --qi-input-bg: #003847;
-    --qi-input-fg: #93a1a1;
-    --qi-input-border: transparent;
-    --qi-placeholder: rgb(147 161 161 / 0.67);
-    --qi-focus-border: rgb(42 161 152 / 0.6);
-    --qi-focus-bg: #005a6f;
-    --qi-focus-fg: #fff;
-    --qi-focus-outline: none;
-    --qi-hover-bg: rgb(0 68 84 / 0.67);
-    --qi-hover-outline: none;
-    --qi-group-border: rgb(42 161 152 / 0.6);
-    --qi-group-fg: rgb(204 204 204 / 0.7);
-    --qi-desc-opacity: 0.7;
-    --qi-key-bg: rgb(128 128 128 / 0.17);
-    --qi-key-fg: #ccc;
-    --qi-key-border: rgb(51 51 51 / 0.6);
-    --qi-key-bottom: rgb(68 68 68 / 0.6);
-    --qi-key-shadow: rgb(0 0 0 / 0.36);
-    --qi-icon: #c5c5c5;
-    --qi-h1: #ee9d28;
-    --qi-h2: #b180d7;
-    --qi-h3: #75beff;
-    --qi-focus-key-border: rgb(0 0 0 / 0.36);
-  }
-
-  [data-cs-theme='light-plus'] {
-    --gl-surface-base: #fff;
-    --gl-surface-raised: #f3f3f3;
-    --gl-surface-overlay: #f3f3f3;
-    --gl-border-raised: #c8c8c8;
-    --gl-border-focus: #0090f1;
-    --gl-divider-base: #e0e0e0;
-    --gl-fg: #3b3b3b;
-    --gl-fg-secondary: #616161;
-    --gl-fg-link: #006ab1;
-    --gl-fg-code: #a31515;
-    --gl-actions-primary-bg: #007acc;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #0060c0;
-    --gl-shadow: rgb(0 0 0 / 0.18);
-    --qi-bg: #f3f3f3;
-    --qi-fg: #616161;
-    --qi-border: #d4d4d4;
-    --qi-input-bg: #fff;
-    --qi-input-fg: #616161;
-    --qi-input-border: transparent;
-    --qi-placeholder: #767676;
-    --qi-focus-border: #0090f1;
-    --qi-focus-bg: #0060c0;
-    --qi-focus-fg: #fff;
-    --qi-focus-outline: none;
-    --qi-hover-bg: #e8e8e8;
-    --qi-hover-outline: none;
-    --qi-group-border: #cccedb;
-    --qi-group-fg: #717171;
-    --qi-desc-opacity: 0.95;
-    --qi-key-bg: rgb(221 221 221 / 0.4);
-    --qi-key-fg: #555;
-    --qi-key-border: rgb(204 204 204 / 0.4);
-    --qi-key-bottom: rgb(187 187 187 / 0.4);
-    --qi-key-shadow: rgb(0 0 0 / 0.16);
-    --qi-icon: #424242;
-    --qi-h1: #d67e00;
-    --qi-h2: #652d90;
-    --qi-h3: #007acc;
-    --qi-focus-icon: #fff;
-    --qi-focus-key-border: rgb(0 0 0 / 0.16);
-  }
-
-  [data-cs-theme='hc-dark'] {
-    --gl-surface-base: #000;
-    --gl-surface-raised: #0c141f;
-    --gl-surface-overlay: #0c141f;
-    --gl-border-raised: #6fc3df;
-    --gl-border-focus: #f38518;
-    --gl-divider-base: #6fc3df;
-    --gl-fg: #fff;
-    --gl-fg-secondary: #d0d0d0;
-    --gl-fg-link: #21a6ff;
-    --gl-fg-code: #d7ba7d;
-    --gl-actions-primary-bg: #000;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #000;
-    --gl-shadow: transparent;
-    --qi-bg: #0c141f;
-    --qi-fg: #fff;
-    --qi-border: #6fc3df;
-    --qi-input-bg: #000;
-    --qi-input-fg: #fff;
-    --qi-input-border: #6fc3df;
-    --qi-placeholder: rgb(255 255 255 / 0.7);
-    --qi-focus-border: #f38518;
-    --qi-focus-bg: transparent;
-    --qi-focus-fg: #fff;
-    --qi-focus-outline: 1px dotted #f38518;
-    --qi-hover-bg: rgb(255 255 255 / 0.1);
-    --qi-hover-outline: 1px dashed #f38518;
-    --qi-group-border: #fff;
-    --qi-group-fg: rgb(255 255 255 / 0.7);
-    --qi-desc-opacity: 0.7;
-    --qi-key-bg: transparent;
-    --qi-key-fg: #fff;
-    --qi-key-border: #6fc3df;
-    --qi-key-bottom: #6fc3df;
-    --qi-key-shadow: transparent;
-    --qi-icon: #fff;
-    --qi-h1: #ee9d28;
-    --qi-h2: #b180d7;
-    --qi-h3: #75beff;
-    --qi-focus-key-border: #6fc3df;
-  }
-
-  [data-cs-theme='hc-light'] {
-    --gl-surface-base: #fff;
-    --gl-surface-raised: #fff;
-    --gl-surface-overlay: #fff;
-    --gl-border-raised: #0f4a85;
-    --gl-border-focus: #006bbd;
-    --gl-divider-base: #0f4a85;
-    --gl-fg: #292929;
-    --gl-fg-secondary: #4b4b4b;
-    --gl-fg-link: #0f4a85;
-    --gl-fg-code: #292929;
-    --gl-actions-primary-bg: #0f4a85;
-    --gl-actions-primary-fg: #fff;
-    --gl-list-active-bg: #fff;
-    --gl-shadow: transparent;
-    --qi-bg: #fff;
-    --qi-fg: #292929;
-    --qi-border: #0f4a85;
-    --qi-input-bg: #fff;
-    --qi-input-fg: #292929;
-    --qi-input-border: #0f4a85;
-    --qi-placeholder: rgb(41 41 41 / 0.7);
-    --qi-focus-border: #006bbd;
-    --qi-focus-bg: transparent;
-    --qi-focus-fg: #292929;
-    --qi-focus-outline: 1px dotted #006bbd;
-    --qi-hover-bg: rgb(15 74 133 / 0.1);
-    --qi-hover-outline: 1px dashed #006bbd;
-    --qi-group-border: #0f4a85;
-    --qi-group-fg: rgb(41 41 41 / 0.7);
-    --qi-desc-opacity: 0.7;
-    --qi-key-bg: transparent;
-    --qi-key-fg: #292929;
-    --qi-key-border: #0f4a85;
-    --qi-key-bottom: #292929;
-    --qi-key-shadow: transparent;
-    --qi-icon: #292929;
-    --qi-h1: #d67e00;
-    --qi-h2: #652d90;
-    --qi-h3: #007acc;
-    --qi-focus-key-border: #0f4a85;
-  }
-
-  /* Lanes by theme kind (dark + HC dark share the dark defaults). */
-  :root:is(
-    [data-cs-theme='dark-plus'],
-    [data-cs-theme='monokai'],
-    [data-cs-theme='solarized-dark'],
-    [data-cs-theme='hc-dark']
-  ) {
-    --gl-lane-tokens: #fe9b5e;
-    --gl-lane-components: #45c6fe;
-    --gl-lane-shared: #c9a1fe;
-    --gl-lane-third-party: #18d1d1;
-  }
-
-  :root[data-cs-theme='light-plus'] {
-    --gl-lane-tokens: #f25d2e;
-    --gl-lane-components: #0669f7;
-    --gl-lane-shared: #c517b6;
-    --gl-lane-third-party: #15a0bf;
-  }
-
-  :root[data-cs-theme='hc-light'] {
-    --gl-lane-tokens: #863015;
-    --gl-lane-components: #0347ac;
-    --gl-lane-shared: #850c7a;
-    --gl-lane-third-party: #07596c;
-  }
-
-  [data-cs-theme^='hc-'] {
-    --gl-ed-card-border-w: 1px;
-    --gl-ed-pressed-outline: 1px dotted var(--gl-border-focus);
-    --gl-ed-hover-outline: 1px dashed var(--gl-border-focus);
+    /* SEE: GitLens v19.8.0, src/webviews/apps/shared/styles/colors.scss and tokens.scss */
+    --gl-color-surface-base: var(--vscode-editor-background);
+    --gl-color-border-raised: var(--vscode-editorWidget-border);
+    --gl-color-border-focus: var(--vscode-focusBorder);
+    --_gl-divider-hc: var(--vscode-contrastBorder);
+    --gl-color-divider-base: var(--_gl-divider-hc, var(--vscode-textSeparator-foreground));
+    --gl-color-action-primary-bg: var(--vscode-button-background);
+    --gl-color-action-primary-fg: var(--vscode-button-foreground);
+    --gl-color-action-quiet-bg-hover: var(--vscode-toolbar-hoverBackground);
+    --gl-color-action-quiet-outline-hover: var(--vscode-toolbar-hoverOutline);
+    --gl-color-action-link-fg: var(--vscode-textLink-foreground);
+    --gl-radius-sm: var(--vscode-cornerRadius-small, 0.4rem);
+    --gl-radius-xl: var(--vscode-cornerRadius-xLarge, 1.2rem);
+    --gl-border-width: var(--vscode-strokeThickness, 0.1rem);
+    --gl-shadow-color: var(--vscode-widget-shadow);
   }
 
   [data-track='tokens'] {
-    --cs-lane: var(--gl-lane-tokens);
+    --cs-lane: var(--vscode-gitlens-graphLane7Color);
   }
 
   [data-track='components'] {
-    --cs-lane: var(--gl-lane-components);
+    --cs-lane: var(--vscode-gitlens-graphLane2Color);
   }
 
   [data-track='shared'] {
-    --cs-lane: var(--gl-lane-shared);
+    --cs-lane: var(--vscode-gitlens-graphLane4Color);
   }
 
   [data-track='third-party'] {
-    --cs-lane: var(--gl-lane-third-party);
+    --cs-lane: var(--vscode-gitlens-graphLane1Color);
   }
 }
 
@@ -367,7 +77,7 @@
   html {
     color-scheme: dark;
     scroll-padding-top: calc(var(--cs-header-h) + var(--cs-bar-h) + 1rem);
-    background: var(--gl-surface-base);
+    background: var(--gl-color-surface-base);
     text-size-adjust: 100%;
   }
 
@@ -378,11 +88,11 @@
 
   body {
     margin: 0;
-    font-family: var(--gl-ui-font);
+    font-family: var(--vscode-font-family);
     font-size: var(--gl-ed-body);
     line-height: 1.6;
-    color: var(--gl-fg);
-    background: var(--gl-surface-base);
+    color: var(--vscode-foreground);
+    background: var(--gl-color-surface-base);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -396,24 +106,18 @@
   }
 
   a {
-    color: var(--gl-fg-link);
+    color: var(--gl-color-action-link-fg);
     text-underline-offset: 0.2em;
   }
 
-  code,
-  kbd {
-    font-family: var(--gl-mono-font);
-    font-size: 0.88em;
-  }
-
   code {
-    color: var(--gl-fg-code);
+    padding: 1px 3px;
+    font-family: var(--vscode-editor-font-family);
+    font-size: 0.88em;
+    color: var(--vscode-textPreformat-foreground);
     overflow-wrap: anywhere;
-  }
-
-  kbd {
-    font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
+    background-color: var(--vscode-textPreformat-background);
+    border-radius: var(--gl-radius-sm);
   }
 
   img {
@@ -423,7 +127,7 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--gl-border-focus);
+    outline: 1px solid var(--gl-color-border-focus);
     outline-offset: 2px;
   }
 
@@ -447,8 +151,8 @@
     left: 0.5rem;
     z-index: 30;
     padding: 0.5rem 0.75rem;
-    color: var(--gl-actions-primary-fg);
-    background: var(--gl-actions-primary-bg);
+    color: var(--gl-color-action-primary-fg);
+    background: var(--gl-color-action-primary-bg);
     transform: translateY(-200%);
   }
 
@@ -467,8 +171,8 @@
     height: var(--cs-header-h);
     padding: 0 var(--cs-pad);
     container: cs-header / inline-size;
-    background: var(--gl-surface-base);
-    border-bottom: 1px solid var(--gl-divider-base);
+    background: var(--gl-color-surface-base);
+    border-bottom: 1px solid var(--gl-color-divider-base);
   }
 
   /* KEEP: each width is the title, gaps and labelled buttons measured with the group's longest theme name.
@@ -553,7 +257,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: var(--gl-ed-small);
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
     white-space: nowrap;
   }
 
@@ -581,7 +285,7 @@
 
   .cs-header__home {
     font-weight: 600;
-    color: var(--gl-fg);
+    color: var(--vscode-foreground);
     text-decoration: none;
   }
 
@@ -598,11 +302,11 @@
     padding: 0 0.75rem;
     font: inherit;
     font-size: var(--gl-ed-small);
-    color: var(--gl-fg);
+    color: var(--vscode-foreground);
     cursor: pointer;
     background: transparent;
-    border: 1px solid var(--gl-border-raised);
-    border-radius: var(--gl-ed-radius-sm);
+    border: 1px solid var(--gl-color-border-raised);
+    border-radius: var(--gl-radius-sm);
   }
 
   .cs-codicon {
@@ -610,9 +314,9 @@
   }
 
   .cs-header-button:hover {
-    outline: var(--gl-ed-hover-outline, none);
+    outline: 1px dashed var(--gl-color-action-quiet-outline-hover);
     outline-offset: 1px;
-    background: var(--gl-surface-raised);
+    background: var(--gl-color-action-quiet-bg-hover);
   }
 
   .cs-header__end {
@@ -623,7 +327,7 @@
   }
 
   .cs-header-button:focus-visible {
-    outline: 1px solid var(--gl-border-focus);
+    outline: 1px solid var(--gl-color-border-focus);
     outline-offset: 1px;
   }
 
@@ -653,7 +357,7 @@
     z-index: -1;
     pointer-events: none;
     content: '';
-    background: linear-gradient(var(--gl-surface-base) 65%, transparent);
+    background: linear-gradient(var(--gl-color-surface-base) 65%, transparent);
   }
 
   @supports (container-type: scroll-state) {
@@ -685,9 +389,9 @@
     display: inline-flex;
     overflow: hidden;
     pointer-events: auto;
-    background: var(--gl-surface-base);
-    border: 1px solid var(--gl-border-raised);
-    border-radius: var(--gl-ed-radius-sm);
+    background: var(--gl-color-surface-base);
+    border: 1px solid var(--gl-color-border-raised);
+    border-radius: var(--gl-radius-sm);
   }
 
   .cs-segmented__option {
@@ -696,26 +400,26 @@
     padding: 0 0.875rem;
     font: inherit;
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg);
+    color: var(--vscode-foreground);
     cursor: pointer;
     background: transparent;
     border: 0;
   }
 
   .cs-segmented__option[aria-pressed='true'] {
-    color: var(--gl-actions-primary-fg);
-    outline: var(--gl-ed-pressed-outline, none);
+    color: var(--gl-color-action-primary-fg);
+    outline: 1px dotted var(--vscode-contrastActiveBorder);
     outline-offset: -3px;
-    background: var(--gl-actions-primary-bg);
+    background: var(--gl-color-action-primary-bg);
   }
 
   .cs-segmented__option:hover:not([aria-pressed='true'], :focus-visible) {
-    outline: var(--gl-ed-hover-outline, none);
+    outline: 1px dashed var(--gl-color-action-quiet-outline-hover);
     outline-offset: -3px;
   }
 
   .cs-segmented__option[aria-pressed]:focus-visible {
-    outline: 1px solid var(--gl-border-focus);
+    outline: 1px solid var(--gl-color-border-focus);
     outline-offset: -3px;
   }
 
@@ -734,8 +438,8 @@
     padding: 2rem var(--cs-pad) 4rem;
     margin: 0 auto;
     font-size: var(--gl-ed-small);
-    color: var(--gl-fg-secondary);
-    border-top: 1px solid var(--gl-divider-base);
+    color: var(--vscode-descriptionForeground);
+    border-top: 1px solid var(--gl-color-divider-base);
   }
 }
 
@@ -751,9 +455,9 @@
 
   .cs-opening__kicker {
     margin-bottom: 1rem;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-opening__title {
@@ -777,7 +481,7 @@
     max-width: var(--gl-ed-measure);
     padding-top: 1.5rem;
     margin-top: 2rem;
-    border-top: 1px solid var(--gl-divider-base);
+    border-top: 1px solid var(--gl-color-divider-base);
   }
 
   .cs-summary__term,
@@ -787,7 +491,7 @@
 
   .cs-summary__text,
   .cs-points__text {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-legend {
@@ -796,10 +500,10 @@
     gap: 0.25rem 1.5rem;
     padding: 0;
     margin: 0;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
     line-height: 1.4;
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
     list-style: none;
   }
 
@@ -896,9 +600,9 @@
 
   .cs-outcome__shot .cs-shot__frame {
     overflow: hidden;
-    border: 1px solid var(--gl-border-raised);
+    border: 1px solid var(--gl-color-border-raised);
     border-radius: 10px;
-    box-shadow: 0 30px 80px var(--gl-shadow);
+    box-shadow: 0 30px 80px var(--gl-shadow-color);
   }
 }
 
@@ -988,13 +692,13 @@
   }
 
   .cs-spine__ghost {
-    background: var(--gl-surface-base);
+    background: var(--gl-color-surface-base);
     border: 2px solid var(--cs-lane);
   }
 
   .cs-spine__end {
     background: var(--cs-lane);
-    box-shadow: 0 0 0 3px var(--gl-surface-base);
+    box-shadow: 0 0 0 3px var(--gl-color-surface-base);
   }
 }
 
@@ -1027,7 +731,7 @@
     height: 12px;
     background: var(--cs-lane);
     border-radius: 50%;
-    box-shadow: 0 0 0 3px var(--gl-surface-base);
+    box-shadow: 0 0 0 3px var(--gl-color-surface-base);
   }
 
   .cs-beat__branch {
@@ -1079,7 +783,7 @@
       content: '';
       background: var(--cs-lane);
       border-radius: 50%;
-      box-shadow: 0 0 0 3px var(--gl-surface-base);
+      box-shadow: 0 0 0 3px var(--gl-color-surface-base);
     }
 
     [data-cs-mode='skim'] .cs-card-node {
@@ -1105,7 +809,7 @@
     font-size: clamp(7rem, 4rem + 12vw, 13rem);
     font-weight: 700;
     line-height: 1;
-    color: color-mix(in srgb, var(--gl-fg) 6%, transparent);
+    color: color-mix(in srgb, var(--vscode-foreground) 6%, transparent);
     letter-spacing: -0.04em;
     pointer-events: none;
     user-select: none;
@@ -1179,11 +883,11 @@
   .cs-card {
     padding: 1.5rem 1.75rem;
     pointer-events: auto;
-    background: var(--gl-surface-base);
-    border: var(--gl-ed-card-border-w, 1px) solid var(--gl-border-raised);
+    background: var(--gl-color-surface-base);
+    border: var(--gl-border-width) solid var(--gl-color-border-raised);
     border-left: 4px solid var(--cs-lane);
-    border-radius: var(--gl-ed-radius);
-    box-shadow: 0 20px 60px var(--gl-shadow);
+    border-radius: var(--gl-radius-xl);
+    box-shadow: 0 20px 60px var(--gl-shadow-color);
   }
 
   .cs-card__meta {
@@ -1192,9 +896,9 @@
     gap: 0 0.5rem;
     align-items: center;
     margin-bottom: 0.5rem;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-card__title {
@@ -1209,11 +913,11 @@
   }
 
   .cs-card__rest {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-card:first-child .cs-card__lede {
-    color: var(--gl-fg);
+    color: var(--vscode-foreground);
   }
 
   /* Skim: each beat collapses to its first card's title and first sentence. */
@@ -1253,7 +957,7 @@
   .cs-shot__notes {
     margin-top: 0.75rem;
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-stage {
@@ -1264,10 +968,10 @@
   .cs-stage__frame {
     position: relative;
     overflow: hidden;
-    background: var(--gl-surface-raised);
-    border: 1px solid var(--gl-border-raised);
+    background: var(--vscode-editorWidget-background);
+    border: 1px solid var(--gl-color-border-raised);
     border-radius: 10px;
-    box-shadow: 0 30px 80px var(--gl-shadow);
+    box-shadow: 0 30px 80px var(--gl-shadow-color);
     transform: rotateY(-9deg);
     transform-origin: left center;
   }
@@ -1298,8 +1002,8 @@
   .cs-stage__notes .cs-shot__notes {
     padding: 0.375rem 0.75rem;
     margin: 0;
-    background: color-mix(in srgb, var(--gl-surface-base) 88%, transparent);
-    border-top: 1px solid var(--gl-divider-base);
+    background: color-mix(in srgb, var(--gl-color-surface-base) 88%, transparent);
+    border-top: 1px solid var(--gl-color-divider-base);
   }
 
   .cs-stage--flip .cs-stage__frame[hidden] {
@@ -1307,7 +1011,7 @@
   }
 
   .cs-stage__frame--code {
-    background: var(--gl-surface-base);
+    background: var(--gl-color-surface-base);
   }
 
   .cs-code {
@@ -1316,11 +1020,11 @@
 
   .cs-code__source {
     padding: 0.625rem 1rem;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
-    background: var(--gl-surface-raised);
-    border-bottom: 1px solid var(--gl-divider-base);
+    color: var(--vscode-descriptionForeground);
+    background: var(--vscode-editorWidget-background);
+    border-bottom: 1px solid var(--gl-color-divider-base);
   }
 
   .cs-code__body {
@@ -1328,10 +1032,10 @@
     padding: 1rem 1.25rem 1.25rem;
     margin: 0;
     overflow: auto;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
     line-height: 1.6;
-    color: var(--gl-fg);
+    color: var(--vscode-foreground);
     overflow-wrap: anywhere;
     tab-size: 2;
     white-space: pre-wrap;
@@ -1355,17 +1059,17 @@
   }
 
   .cs-code--prose .cs-code__body {
-    font-family: var(--gl-ui-font);
+    font-family: var(--vscode-font-family);
     font-size: var(--gl-ed-small);
   }
 
   .cs-code__line--del {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
     text-decoration: line-through;
   }
 
   .cs-code__gap {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-swaps {
@@ -1373,9 +1077,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     padding: 1.5rem;
-    background: var(--gl-surface-raised);
-    border: 1px solid var(--gl-border-raised);
-    border-radius: var(--gl-ed-radius);
+    background: var(--vscode-editorWidget-background);
+    border: 1px solid var(--gl-color-border-raised);
+    border-radius: var(--gl-radius-xl);
   }
 
   .cs-beat--cards-left .cs-swaps {
@@ -1411,23 +1115,23 @@
 
   .cs-swap__badge {
     padding: 0.125rem 0.5rem;
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
-    border: 1px solid var(--gl-border-raised);
+    color: var(--vscode-descriptionForeground);
+    border: 1px solid var(--gl-color-border-raised);
     border-radius: 999px;
   }
 
   .cs-swap__shot .cs-shot__frame {
     overflow: hidden;
-    border: 1px solid var(--gl-border-raised);
-    border-radius: var(--gl-ed-radius-sm);
+    border: 1px solid var(--gl-color-border-raised);
+    border-radius: var(--gl-radius-sm);
   }
 
   .cs-swap__change {
-    font-family: var(--gl-mono-font);
+    font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-ed-micro);
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-swaps__stat {
@@ -1436,7 +1140,7 @@
     gap: 1rem;
     align-items: baseline;
     padding-top: 1rem;
-    border-top: 1px solid var(--gl-divider-base);
+    border-top: 1px solid var(--gl-color-divider-base);
   }
 
   .cs-swaps__value {
@@ -1446,7 +1150,7 @@
   }
 
   .cs-swaps__label {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-stats {
@@ -1454,9 +1158,9 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1rem;
     padding: 2rem;
-    background: var(--gl-surface-raised);
-    border: 1px solid var(--gl-border-raised);
-    border-radius: var(--gl-ed-radius);
+    background: var(--vscode-editorWidget-background);
+    border: 1px solid var(--gl-color-border-raised);
+    border-radius: var(--gl-radius-xl);
   }
 
   .cs-stats__item {
@@ -1466,7 +1170,7 @@
     gap: 1.25rem;
     align-items: baseline;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--gl-divider-base);
+    border-bottom: 1px solid var(--gl-color-divider-base);
   }
 
   .cs-stats__item:last-child {
@@ -1483,7 +1187,7 @@
   }
 
   .cs-stats__label {
-    color: var(--gl-fg-secondary);
+    color: var(--vscode-descriptionForeground);
   }
 }
 
@@ -1573,23 +1277,23 @@
     }
 
     .cs-outcome {
-      --cs-row-lane: var(--gl-lane-components);
+      --cs-row-lane: var(--vscode-gitlens-graphLane2Color);
     }
 
     .cs-chapter:has(+ [data-track='tokens']) {
-      --cs-row-lane: var(--gl-lane-tokens);
+      --cs-row-lane: var(--vscode-gitlens-graphLane7Color);
     }
 
     .cs-chapter:has(+ [data-track='components']) {
-      --cs-row-lane: var(--gl-lane-components);
+      --cs-row-lane: var(--vscode-gitlens-graphLane2Color);
     }
 
     .cs-chapter:has(+ [data-track='shared']) {
-      --cs-row-lane: var(--gl-lane-shared);
+      --cs-row-lane: var(--vscode-gitlens-graphLane4Color);
     }
 
     .cs-chapter:has(+ [data-track='third-party']) {
-      --cs-row-lane: var(--gl-lane-third-party);
+      --cs-row-lane: var(--vscode-gitlens-graphLane1Color);
     }
 
     .cs-spine__line,
@@ -1640,11 +1344,11 @@
       align-self: stretch;
       padding: 1.5rem 1.25rem;
       pointer-events: auto;
-      background: var(--gl-surface-base);
-      border: var(--gl-ed-card-border-w, 1px) solid var(--gl-border-raised);
+      background: var(--gl-color-surface-base);
+      border: var(--gl-border-width) solid var(--gl-color-border-raised);
       border-left: 4px solid var(--cs-lane);
-      border-radius: var(--gl-ed-radius);
-      box-shadow: 0 20px 60px var(--gl-shadow);
+      border-radius: var(--gl-radius-xl);
+      box-shadow: 0 20px 60px var(--gl-shadow-color);
     }
 
     .cs-beat:not(.cs-beat--no-media) {
