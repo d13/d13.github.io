@@ -1,4 +1,4 @@
-/* SEE: the --vscode-* variables VS Code 1.118.1 gives a webview in each theme, read from the running app;
+/* SEE: the --vscode-* variables VS Code 1.152.0 gives a webview in each theme (colors and sizes from its source);
    lane colors are GitLens v19.8.0's contributed gitlens.graphLane*Color defaults. */
 @layer cs.props {
   :root {
@@ -8,8 +8,23 @@
     --vscode-cornerRadius-xLarge: 12px;
     --vscode-editor-font-family: menlo, monaco, consolas, 'Droid Sans Mono', 'Courier New', monospace;
     --vscode-font-family: -apple-system, blinkmacsystemfont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
-    --vscode-font-size: 13px;
-    --vscode-shadow-xl: 0 0 20px rgb(0 0 0 / .15);
+    --vscode-fontSize-body1: 13px;
+    --vscode-fontSize-body2: 11px;
+    --vscode-fontSize-label1: 12px;
+    --vscode-fontWeight-semiBold: 600;
+    --vscode-spacing-size100: 10px;
+    --vscode-spacing-size120: 12px;
+    --vscode-spacing-size160: 16px;
+    --vscode-spacing-size20: 2px;
+    --vscode-spacing-size200: 20px;
+    --vscode-spacing-size240: 24px;
+    --vscode-spacing-size280: 28px;
+    --vscode-spacing-size320: 32px;
+    --vscode-spacing-size360: 36px;
+    --vscode-spacing-size40: 4px;
+    --vscode-spacing-size400: 40px;
+    --vscode-spacing-size60: 6px;
+    --vscode-spacing-size80: 8px;
     --vscode-strokeThickness: 1px;
   }
 

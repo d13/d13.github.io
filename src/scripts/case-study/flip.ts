@@ -8,9 +8,20 @@ export class CsFlip extends LitElement {
       display: block;
     }
 
+    .bar {
+      display: flex;
+      justify-content: var(--cs-flip-align, start);
+      margin-bottom: var(--gl-space-12);
+    }
+
     .toggle {
+      box-sizing: border-box;
       display: inline-flex;
-      margin-bottom: 0.75rem;
+      flex: none;
+      flex-wrap: wrap;
+      width: max-content;
+      max-width: var(--cs-flip-max, 100%);
+      margin-inline-end: auto;
       overflow: hidden;
       background: var(--gl-color-surface-base);
       border: 1px solid var(--gl-color-border-raised);
@@ -22,8 +33,9 @@ export class CsFlip extends LitElement {
       padding: 0 0.875rem;
       font: inherit;
       font-family: var(--vscode-editor-font-family);
-      font-size: var(--gl-ed-micro);
+      font-size: var(--gl-font-md);
       color: var(--vscode-foreground);
+      white-space: nowrap;
       cursor: pointer;
       background: transparent;
       border: 0;
@@ -67,19 +79,21 @@ export class CsFlip extends LitElement {
   override render(): TemplateResult {
     if (this.labels.length < 2) return html`<slot></slot>`;
     return html`
-      <div class="toggle" role="group" aria-label=${`${this.label}: compare versions`} @keydown=${this.onKeydown}>
-        ${this.labels.map(
-          (label, i) =>
-            html`<button
-              type="button"
-              aria-pressed=${i === this.index ? 'true' : 'false'}
-              @click=${() => {
-                this.select(i);
-              }}
-            >
-              ${label}
-            </button>`,
-        )}
+      <div class="bar">
+        <div class="toggle" role="group" aria-label=${`${this.label}: compare versions`} @keydown=${this.onKeydown}>
+          ${this.labels.map(
+            (label, i) =>
+              html`<button
+                type="button"
+                aria-pressed=${i === this.index ? 'true' : 'false'}
+                @click=${() => {
+                  this.select(i);
+                }}
+              >
+                ${label}
+              </button>`,
+          )}
+        </div>
       </div>
       <slot></slot>
     `;
