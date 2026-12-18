@@ -1060,46 +1060,198 @@
 
   .cs-code {
     margin: 0;
+    font-family: var(--vscode-editor-font-family);
+    color: var(--vscode-editor-foreground);
+    background: var(--vscode-editor-background);
   }
 
-  .cs-code__source {
-    padding: var(--gl-space-10) var(--gl-space-16);
-    font-family: var(--vscode-editor-font-family);
+  .cs-code__head {
+    display: flex;
+    gap: var(--gl-space-12);
+    align-items: stretch;
+    justify-content: space-between;
+    min-height: 2.1875rem;
+    padding-right: var(--gl-space-12);
+    font-family: var(--vscode-font-family);
     font-size: var(--gl-font-md);
+    background: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background));
+    box-shadow: inset 0 -1px 0 var(--vscode-editorGroupHeader-tabsBorder, transparent);
+  }
+
+  .cs-code__tab {
+    display: inline-flex;
+    gap: var(--gl-space-6);
+    align-items: center;
+    min-width: 0;
+    padding: 0 var(--gl-space-12) 0 var(--gl-space-10);
+    color: var(--vscode-tab-activeForeground);
+    white-space: nowrap;
+    background: var(--vscode-tab-activeBackground);
+    border-right: 1px solid var(--vscode-tab-border, transparent);
+    box-shadow: inset 0 1px 0 var(--vscode-tab-activeBorderTop, transparent);
+  }
+
+  .cs-code__tab .cs-codicon {
+    flex: none;
+    color: var(--vscode-symbolIcon-fileForeground, var(--vscode-icon-foreground));
+  }
+
+  .cs-code__rev {
+    display: inline-flex;
+    gap: var(--gl-space-4);
+    align-items: center;
+    min-width: 0;
     color: var(--vscode-descriptionForeground);
+    white-space: nowrap;
+  }
+
+  .cs-code__rev .cs-codicon {
+    flex: none;
+  }
+
+  a.cs-code__rev:any-link {
+    text-decoration: none;
+  }
+
+  a.cs-code__rev:any-link:hover {
+    color: var(--gl-color-action-link-fg);
+    text-decoration: underline;
+  }
+
+  .cs-beat--cards-left .cs-stage__frame--code .cs-code__head {
+    /* HACK: measured run-off of the tilted, bled frame past the viewport edge between 900px and 1320px */
+    padding-right: calc(var(--gl-space-12) + max(0px, min((100vw - 850px) * 0.08, 660px - 50vw)));
+  }
+
+  .cs-code__tab[data-cs-tip],
+  .cs-code__rev[data-cs-tip]:not([href]) {
+    cursor: default;
+  }
+
+  .cs-code__tab:focus-visible,
+  .cs-code__rev:focus-visible {
+    outline: 1px solid var(--gl-color-border-focus);
+    outline-offset: -1px;
+  }
+
+  .cs-tip {
+    position: fixed;
+    inset: auto;
+    display: none;
+    max-width: min(32rem, calc(100vw - 1rem));
+    padding: var(--gl-space-4) var(--gl-space-8);
+    margin: 0;
+    font-family: var(--vscode-font-family);
+    font-size: var(--gl-font-md);
+    line-height: 1.5;
+    color: var(--vscode-foreground);
     background: var(--vscode-editorWidget-background);
-    border-bottom: 1px solid var(--gl-color-divider-base);
+    border: 1px solid var(--vscode-editorWidget-border, var(--vscode-contrastBorder));
+    border-radius: var(--gl-radius-sm);
+    box-shadow: 0 2px 8px var(--gl-shadow-color);
+  }
+
+  .cs-tip:popover-open {
+    display: grid;
+    gap: var(--gl-space-2);
+  }
+
+  .cs-tip__path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--gl-space-2);
+    align-items: center;
+    color: var(--vscode-breadcrumb-foreground);
+  }
+
+  .cs-tip__crumb {
+    display: inline-flex;
+    gap: var(--gl-space-2);
+    align-items: center;
+  }
+
+  .cs-tip__crumb:last-child {
+    color: var(--vscode-breadcrumb-focusForeground);
+  }
+
+  .cs-tip__crumb .cs-codicon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .cs-tip__meta {
+    color: var(--vscode-descriptionForeground);
   }
 
   .cs-code__body {
     max-height: 26rem;
-    padding: var(--gl-space-16) var(--gl-space-20) var(--gl-space-20);
+    padding: var(--gl-space-8) var(--gl-space-20) var(--gl-space-20);
     margin: 0;
     overflow: auto;
     font-family: var(--vscode-editor-font-family);
     font-size: var(--gl-font-md);
     line-height: 1.6;
-    color: var(--vscode-foreground);
-    overflow-wrap: anywhere;
+    color: inherit;
     tab-size: 2;
     white-space: pre-wrap;
+    scrollbar-color: var(--vscode-scrollbarSlider-background) transparent;
   }
 
   .cs-code__body code {
+    display: grid;
     padding: 0;
     font: inherit;
     color: inherit;
     background: none;
   }
 
-  .cs-beat--cards-left .cs-stage__frame--code .cs-code > * {
-    padding-right: var(--gl-space-40);
-    padding-left: 15%;
+  .cs-code__row {
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr);
   }
 
-  .cs-beat--cards-right .cs-stage__frame--code .cs-code > * {
+  .cs-code--gutter .cs-code__row {
+    grid-template-columns: var(--cs-code-ln, 2ch) minmax(0, 1fr);
+    column-gap: var(--gl-space-12);
+  }
+
+  .cs-code__ln {
+    overflow: hidden;
+    color: var(--vscode-editorLineNumber-foreground);
+    text-align: right;
+    user-select: none;
+  }
+
+  .cs-code__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cs-code__row--gap .cs-code__ln {
+    color: var(--vscode-editorGutter-foldingControlForeground);
+  }
+
+  .cs-code__row--del {
+    background: var(--vscode-diffEditor-removedLineBackground);
+  }
+
+  .cs-code__row--add {
+    background: var(--vscode-diffEditor-insertedLineBackground);
+  }
+
+  .cs-code__row--del .cs-code__ln,
+  .cs-code__row--add .cs-code__ln {
+    color: var(--vscode-editorLineNumber-activeForeground);
+  }
+
+  .cs-beat--cards-left .cs-stage__frame--code .cs-code__body {
+    padding-right: var(--gl-space-40);
+    padding-left: calc(12% + var(--gl-space-16));
+  }
+
+  .cs-beat--cards-right .cs-stage__frame--code .cs-code__body {
     padding-right: 15%;
-    padding-left: var(--gl-space-40);
+    padding-left: var(--gl-space-12);
   }
 
   .cs-code--prose .cs-code__body {
@@ -1107,13 +1259,42 @@
     font-size: var(--gl-font-base);
   }
 
-  .cs-code__line--del {
-    color: var(--vscode-descriptionForeground);
-    text-decoration: line-through;
+  .cs-tok-comment {
+    color: oklch(from color-mix(in oklab, var(--vscode-charts-green) 20%, var(--vscode-descriptionForeground)) l calc(c * 3) h);
   }
 
-  .cs-code__gap {
-    color: var(--vscode-descriptionForeground);
+  .cs-tok-keyword,
+  .cs-tok-heading {
+    color: var(--vscode-symbolIcon-keywordForeground);
+  }
+
+  .cs-tok-heading,
+  .cs-tok-strong {
+    font-weight: var(--gl-font-weight-semibold);
+  }
+
+  .cs-tok-property {
+    color: var(--vscode-debugTokenExpression-name);
+  }
+
+  .cs-tok-string {
+    color: var(--vscode-debugTokenExpression-string);
+  }
+
+  .cs-tok-number {
+    color: var(--vscode-debugTokenExpression-number);
+  }
+
+  .cs-tok-literal {
+    color: var(--vscode-debugTokenExpression-boolean);
+  }
+
+  .cs-tok-function {
+    color: var(--vscode-symbolIcon-functionForeground);
+  }
+
+  .cs-tok-type {
+    color: var(--vscode-debugTokenExpression-type);
   }
 
   .cs-swaps {
@@ -1429,7 +1610,11 @@
       padding: var(--gl-space-24) var(--gl-space-20) calc(var(--gl-space-24) + var(--cs-overlap));
     }
 
-    .cs-stage__frame--code .cs-code > * {
+    .cs-beat--cards-left .cs-stage__frame--code .cs-code__head {
+      padding-right: var(--gl-space-12);
+    }
+
+    .cs-stage__frame--code .cs-code__body {
       padding-inline: var(--gl-space-16);
     }
 

@@ -1,5 +1,6 @@
 ---
 import type { Snippet } from '../../data/gitlens-case-study/content';
+import CsCodicon, { type CodiconName } from './CsCodicon.astro';
 
 interface Props {
   snippet: Snippet;
@@ -20,6 +21,7 @@ const all = raw.replace(/\r\n/g, '\n').split('\n');
 const rule = all.findIndex(line => /^# -{8,}/.test(line));
 const header = all.slice(0, rule);
 const body = all.slice(rule + 1);
+while (body.length && !body[body.length - 1].trim()) body.pop();
 
 const meta = Object.fromEntries(
   header
@@ -28,53 +30,214 @@ const meta = Object.fromEntries(
     .map(m => [m[1], m[2].trim()]),
 );
 
+const path = meta.File?.split(/\s{2,}/)[0];
+const segments = path?.split('/') ?? [];
+const name = snippet.tab ?? segments.at(-1) ?? (meta.Commit ? `commit ${meta.Commit}` : snippet.file);
+const ext = /\.(\w+)$/.exec(name)?.[1] ?? '';
+const icon: CodiconName =
+  ext === 'md' ? 'markdown' : ext === 'json' ? 'json' : snippet.tab ? 'list-unordered' : 'file-code';
+
+const sourceLines = (meta.Lines ?? '').split(/,\s*/).flatMap(part => {
+  const m = /^(\d+)(?:-(\d+))?$/.exec(part.trim());
+  if (!m) return [];
+  const from = Number(m[1]);
+  const to = Number(m[2] ?? m[1]);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+});
+const filled = body.flatMap((line, i) => (line.trim() ? [i] : []));
+const lineNumbers = new Map<number, number>(
+  sourceLines.length === body.length
+    ? body.map((_, i) => [i, sourceLines[i]])
+    : sourceLines.length === filled.length
+      ? filled.map((index, i) => [index, sourceLines[i]])
+      : [],
+);
+const numbered = lineNumbers.size > 0;
+
 interface Line {
   text: string;
+  number?: number;
   mark?: '-' | '+';
   gap?: boolean;
 }
 
-const dedent = (lines: string[]): Line[] => {
-  const split = lines.map(line => {
+const pick = (from: number, to: number): Line[] => {
+  let start = from - 1;
+  let end = Math.min(to, body.length);
+  while (start < end && !body[start].trim()) start++;
+  while (end > start && !body[end - 1].trim()) end--;
+  const lines = body.slice(start, end).map((line, i) => {
     const m = /^([-+])\t/.exec(line);
-    return { mark: m?.[1] as Line['mark'], text: (m ? line.slice(1) : line).replace(/\t/g, '  ') };
+    return {
+      mark: m?.[1] as Line['mark'],
+      text: (m ? line.slice(1) : line).replace(/\t/g, '  '),
+      number: lineNumbers.get(start + i),
+    };
   });
-  const indents = split.filter(l => l.text.trim()).map(l => /^ */.exec(l.text)?.[0].length ?? 0);
+  const indents = lines.filter(l => l.text.trim()).map(l => /^ */.exec(l.text)?.[0].length ?? 0);
   const cut = indents.length ? Math.min(...indents) : 0;
-  return split.map(l => ({ mark: l.mark, text: l.text.slice(cut) }));
-};
-
-const trim = (lines: string[]) => {
-  let start = 0;
-  let end = lines.length;
-  while (start < end && !lines[start].trim()) start++;
-  while (end > start && !lines[end - 1].trim()) end--;
-  return lines.slice(start, end);
+  return lines.map(l => ({ ...l, text: l.text.slice(cut) }));
 };
 
 const ranges = snippet.lines ?? [[1, body.length]];
 const rows: Line[] = ranges.flatMap(([from, to], i) => [
   ...(i > 0 ? [{ text: '⋯', gap: true }] : []),
-  ...dedent(trim(body.slice(from - 1, to))),
+  ...pick(from, to),
 ]);
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const span = (kind: string, text: string) => `<span class="cs-tok-${kind}">${escape(text)}</span>`;
+
+const keywords = new Set([
+  'const',
+  'let',
+  'var',
+  'return',
+  'export',
+  'import',
+  'from',
+  'function',
+  'if',
+  'else',
+  'new',
+  'class',
+  'extends',
+  'this',
+  'typeof',
+  'as',
+  'interface',
+  'type',
+  'default',
+  'case',
+  'switch',
+  'for',
+  'of',
+  'in',
+  'await',
+  'async',
+]);
+const literals = new Set(['true', 'false', 'null', 'undefined']);
+
+const codeRule =
+  /(\/\/.*$|\/\*.*?(?:\*\/|$))|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?|`(?:[^`\\]|\\.)*`?)|(--[\w-]+|\$[\w-]+)|(@[\w-]+)|(#[0-9a-fA-F]{3,8}\b|-?\b\d+(?:\.\d+)?(?:px|rem|em|ms|s|%|deg)?\b)|([A-Za-z_][\w-]*)(?=\()|([A-Za-z_]\w*)/g;
+
+const highlightCode = (text: string, json: boolean) => {
+  let out = '';
+  let last = 0;
+  for (const m of text.matchAll(codeRule)) {
+    out += escape(text.slice(last, m.index));
+    last = m.index + m[0].length;
+    const [match, comment, string, variable, at, number, fn, word] = m;
+    if (comment) out += span('comment', match);
+    else if (string) out += span(json && /^\s*:/.test(text.slice(last)) ? 'property' : 'string', match);
+    else if (variable) out += span('property', match);
+    else if (at) out += span('keyword', match);
+    else if (number) out += span('number', match);
+    else if (fn) out += span('function', match);
+    else if (literals.has(word)) out += span('literal', match);
+    else if (!json && keywords.has(word)) out += span('keyword', match);
+    else if (!json && /^[A-Z]/.test(word)) out += span('type', match);
+    else out += escape(match);
+  }
+  return out + escape(text.slice(last));
+};
+
+const highlightMarkdown = (text: string) => {
+  if (/^#{1,6}\s/.test(text)) return span('heading', text);
+  return escape(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<span class="cs-tok-strong">**$1**</span>')
+    .replace(/`([^`]+)`/g, '<span class="cs-tok-string">`$1`</span>');
+};
+
+const highlightText = (text: string) => {
+  const term = /^([\w.-]+)( — )/.exec(text);
+  return term ? span('strong', term[1]) + escape(text.slice(term[1].length)) : escape(text);
+};
+
+const lang = ext === 'md' ? 'md' : ext === 'json' ? 'json' : snippet.prose ? 'text' : 'code';
+const highlight = (text: string) =>
+  lang === 'md' ? highlightMarkdown(text) : lang === 'text' ? highlightText(text) : highlightCode(text, lang === 'json');
+
 const rowClass = (row: Line) =>
-  row.gap ? 'cs-code__gap' : row.mark === '-' ? 'cs-code__line--del' : row.mark === '+' ? 'cs-code__line--add' : '';
+  [
+    'cs-code__row',
+    row.gap && 'cs-code__row--gap',
+    row.mark === '-' && 'cs-code__row--del',
+    row.mark === '+' && 'cs-code__row--add',
+  ]
+    .filter(Boolean)
+    .join(' ');
 const html = rows
   .map(row => {
-    const text = escape(`${row.mark ? `${row.mark} ` : ''}${row.text}`);
-    const cls = rowClass(row);
-    return cls ? `<span class="${cls}">${text}</span>` : text;
+    const gutter = row.gap ? '⋯' : (row.mark ?? row.number ?? '');
+    const text = row.gap ? '' : highlight(row.text);
+    return `<span class="${rowClass(row)}"><span class="cs-code__ln" aria-hidden="true">${gutter}</span><span class="cs-code__text">${text}</span></span>`;
   })
-  .join('\n');
+  .join('');
 
-const source = [meta.File ?? (meta.Commit ? `commit ${meta.Commit}` : undefined), meta.Rev, meta.Lines && `lines ${meta.Lines}`]
-  .filter(Boolean)
-  .join(' · ');
+const location = meta.Lines && (numbered ? `Lines ${meta.Lines}` : meta.Lines);
+const gutter = numbered || rows.some(row => row.mark);
+const gutterWidth = `${String(Math.max(1, ...rows.map(row => String(row.number ?? '').length)))}ch`;
+const version = meta.Rev && (/\bv\d+(?:\.\d+)+/.exec(meta.Rev)?.[0] ?? /[0-9a-f]{7,}/.exec(meta.Rev)?.[0] ?? meta.Rev);
+const id = `cs-code-${snippet.file.replace(/\W+/g, '-')}-${Math.random().toString(36).slice(2, 7)}`;
+const pathTip = segments.length > 1 || location ? `${id}-path` : undefined;
+const commit = meta.Rev && /\(([0-9a-f]{7,})\)/.exec(meta.Rev)?.[1];
+const firstLine = sourceLines.at(0);
+const lastLine = sourceLines.at(-1);
+const href =
+  numbered && commit && path && firstLine != null && lastLine != null
+    ? `https://github.com/gitkraken/vscode-gitlens/blob/${commit}/${path}${ext === 'md' ? '?plain=1' : ''}#L${String(firstLine)}-L${String(lastLine)}`
+    : undefined;
+const revTip = meta.Rev && (href || meta.Rev !== version) ? `${id}-rev` : undefined;
 ---
 
-<figure class:list={['cs-code', { 'cs-code--prose': snippet.prose }, className]}>
-  {source && <figcaption class="cs-code__source">{source}</figcaption>}
-  <pre class="cs-code__body" tabindex="0"><code set:html={html} /></pre>
+<figure class:list={['cs-code', { 'cs-code--prose': snippet.prose, 'cs-code--gutter': gutter }, className]}>
+  <figcaption class="cs-code__head">
+    <span class="cs-code__tab" tabindex={pathTip && 0} aria-describedby={pathTip} data-cs-tip={pathTip}>
+      <CsCodicon name={icon} />
+      {name}
+    </span>
+    {
+      pathTip && (
+        <span class="cs-tip" id={pathTip} popover="manual" role="tooltip">
+          {segments.length > 1 && (
+            <span class="cs-tip__path">
+              {segments.map((segment, i) => (
+                <span class="cs-tip__crumb">
+                  {segment}
+                  {i < segments.length - 1 && <CsCodicon name="chevron-right" />}
+                </span>
+              ))}
+            </span>
+          )}
+          {location && <span class="cs-tip__meta">{location}</span>}
+        </span>
+      )
+    }
+    {
+      version && (
+        <a
+          class="cs-code__rev"
+          href={href}
+          target={href && '_blank'}
+          rel={href && 'noopener'}
+          tabindex={!href && revTip ? 0 : undefined}
+          aria-describedby={revTip}
+          data-cs-tip={revTip}
+        >
+          <CsCodicon name="git-commit" />
+          {version}
+        </a>
+      )
+    }
+    {
+      revTip && (
+        <span class="cs-tip" id={revTip} popover="manual" role="tooltip">
+          <span>{meta.Rev}</span>
+          {href && <span class="cs-tip__meta">Open {name} at this commit on GitHub</span>}
+        </span>
+      )
+    }
+  </figcaption>
+  <pre class="cs-code__body" tabindex="0" style={gutter ? `--cs-code-ln: ${gutterWidth}` : undefined}><code set:html={html} /></pre>
 </figure>

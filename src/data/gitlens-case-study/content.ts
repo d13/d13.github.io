@@ -79,6 +79,8 @@ export interface Snippet {
   lines?: [number, number][];
   /** Wrap long lines: Markdown and commit messages, not code. */
   prose?: boolean;
+  /** Editor tab title for a snippet that isn't one file. */
+  tab?: string;
 }
 
 export type FlipOption = { label: string } & ({ shot: ShotRef } | { snippet: Snippet });
@@ -636,7 +638,7 @@ export const chapters: Chapter[] = [
             { label: 'Colors', snippet: snip('13b-snippet-v19.8.0-design-md-colors.txt', { prose: true }) },
             { label: 'Do’s and don’ts', snippet: snip('13c-snippet-v19.8.0-design-md-dos-donts.txt', { prose: true }) },
             { label: 'custom-elements.json', snippet: snip('13d-snippet-v19.8.0-custom-elements-gl-progress-ring.txt') },
-            { label: 'Agent skills', snippet: snip('13e-snippet-v19.8.0-agent-skills.txt', { prose: true }) },
+            { label: 'Agent skills', snippet: snip('13e-snippet-v19.8.0-agent-skills.txt', { prose: true, tab: '.claude/skills' }) },
           ],
         },
         cards: [
@@ -687,3 +689,4 @@ export const reflection = {
 };
 
 export const sourceUrl = 'https://github.com/gitkraken/vscode-gitlens';
+export const pageSourceUrl = 'https://github.com/d13/d13.github.io/blob/feature/case-study-page/src/pages/case-studies/gitlens.astro';
