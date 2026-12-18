@@ -118,6 +118,8 @@ export interface Beat {
   /** The beat's main capture or snippet. Omitted for the numbers beat and the in-house beat. */
   capture?: Flip | ShotRef;
   cards: Card[];
+  /** Links shown at the foot of the beat's cards. */
+  links?: { label: string; href: string }[];
   /** Stats for the numbers beat. */
   stats?: { value: string; label: string }[];
   /** Component swaps, for the in-house beat. */
@@ -396,6 +398,13 @@ export const chapters: Chapter[] = [
             lede: 'It worked for components.',
             rest: 'It did nothing for tokens: there was still no language for an agent to find.',
           },
+        ],
+        links: [
+          {
+            label: 'Visual Studio Marketplace',
+            href: 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai',
+          },
+          { label: 'Open VSX', href: 'https://open-vsx.org/extension/d13/vscode-web-components-ai' },
         ],
         spine: {
           lines: [L('tokens', { dashed: true }), L('components'), L('shared'), L('third-party', { thin: true })],

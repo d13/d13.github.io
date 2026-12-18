@@ -952,6 +952,35 @@
     text-wrap: balance;
   }
 
+  .cs-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gl-space-8) var(--gl-space-20);
+    padding: var(--gl-space-16) 0 0;
+    margin: 0;
+    font-size: var(--gl-font-base);
+    pointer-events: auto;
+    list-style: none;
+    border-top: 1px solid var(--gl-color-divider-base);
+  }
+
+  .cs-card__links a {
+    display: inline-flex;
+    gap: var(--gl-space-4);
+    align-items: center;
+    color: var(--gl-color-action-link-fg);
+    text-decoration: none;
+  }
+
+  .cs-card__links a:hover {
+    text-decoration: underline;
+  }
+
+  .cs-card__links .cs-codicon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
   .cs-card__text {
     line-height: 1.7;
   }
@@ -1393,7 +1422,7 @@
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
     gap: var(--gl-space-20);
-    align-items: baseline;
+    align-items: center;
     padding-bottom: var(--gl-space-16);
     border-bottom: 1px solid var(--gl-color-divider-base);
   }
@@ -1616,6 +1645,10 @@
 
     .cs-stage__frame--code .cs-code__body {
       padding-inline: var(--gl-space-16);
+    }
+
+    .cs-code__body {
+      max-height: min(16rem, 40svh);
     }
 
     .cs-beat__pin {

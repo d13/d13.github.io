@@ -1,6 +1,7 @@
 ---
 import { cardAnchor, trackLabels, trackX, type Beat, type ShotRef, type Flip } from '../../data/gitlens-case-study/content';
 import CsCode from './CsCode.astro';
+import CsCodicon from './CsCodicon.astro';
 import CsShot from './CsShot.astro';
 import CsSpine from './CsSpine.astro';
 import { planStage } from './stage';
@@ -97,6 +98,20 @@ const stage = baseShot ? planStage(beat.id, baseShot, beat.cards) : undefined;
             </p>
           </article>
         ))
+      }
+      {
+        beat.links && (
+          <ul class="cs-card__links">
+            {beat.links.map(link => (
+              <li>
+                <a href={link.href} target="_blank" rel="noopener">
+                  {link.label}
+                  <CsCodicon name="link-external" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
       }
     </div>
 
