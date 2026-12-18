@@ -15,6 +15,7 @@ interface Config {
   themeStorageKey: string;
   modeStorageKey: string;
   sourceUrl: string;
+  pageSourceUrl: string;
 }
 
 interface Item {
@@ -410,6 +411,15 @@ export class CsPalette extends LitElement {
             run: () => {
               this.close();
               window.open(this.config.sourceUrl, '_blank', 'noopener');
+            },
+          },
+          {
+            id: 'page-source',
+            label: 'Open Page Source on GitHub',
+            description: 'd13/d13.github.io',
+            run: () => {
+              this.close();
+              window.open(this.config.pageSourceUrl, '_blank', 'noopener');
             },
           },
         ];

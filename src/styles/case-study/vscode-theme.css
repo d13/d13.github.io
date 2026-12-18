@@ -29,9 +29,25 @@
   }
 
   [data-cs-theme='dark-plus'] {
+    --vscode-breadcrumb-focusForeground: #e0e0e0;
+    --vscode-breadcrumb-foreground: rgb(204 204 204 / 0.8);
     --vscode-button-background: #0e639c;
+    --vscode-charts-green: #89d185;
+    --vscode-debugTokenExpression-boolean: #4e94ce;
+    --vscode-debugTokenExpression-name: #c586c0;
+    --vscode-debugTokenExpression-number: #b5cea8;
+    --vscode-debugTokenExpression-string: #ce9178;
+    --vscode-debugTokenExpression-type: #4a90e2;
     --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-diffEditor-insertedLineBackground: rgb(155 185 85 / 0.2);
+    --vscode-diffEditor-removedLineBackground: rgb(255 0 0 / 0.2);
     --vscode-editor-background: #1e1e1e;
+    --vscode-editor-foreground: #d4d4d4;
+    --vscode-editorGroupHeader-tabsBackground: #252526;
+    --vscode-editorGroupHeader-tabsBorder: #303031;
+    --vscode-editorGutter-foldingControlForeground: #c5c5c5;
+    --vscode-editorLineNumber-activeForeground: #c6c6c6;
+    --vscode-editorLineNumber-foreground: #858585;
     --vscode-editorWidget-background: #252526;
     --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
     --vscode-focusBorder: #007fd4;
@@ -55,9 +71,16 @@
     --vscode-quickInputList-focusBackground: #04395e;
     --vscode-quickInputList-focusForeground: #fff;
     --vscode-quickInputList-focusIconForeground: #fff;
+    --vscode-scrollbarSlider-background: rgb(121 121 121 / 0.4);
     --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-fileForeground: #ccc;
+    --vscode-symbolIcon-functionForeground: #b180d7;
+    --vscode-symbolIcon-keywordForeground: #ccc;
     --vscode-symbolIcon-methodForeground: #b180d7;
     --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-tab-activeBackground: #1e1e1e;
+    --vscode-tab-activeForeground: #fff;
+    --vscode-tab-border: #252526;
     --vscode-textLink-foreground: #3794ff;
     --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
     --vscode-textPreformat-foreground: #d7ba7d;
@@ -68,9 +91,25 @@
   }
 
   [data-cs-theme='monokai'] {
+    --vscode-breadcrumb-focusForeground: #e0e0e0;
+    --vscode-breadcrumb-foreground: rgb(204 204 204 / 0.8);
     --vscode-button-background: #75715e;
+    --vscode-charts-green: #89d185;
+    --vscode-debugTokenExpression-boolean: #4e94ce;
+    --vscode-debugTokenExpression-name: #c586c0;
+    --vscode-debugTokenExpression-number: #b5cea8;
+    --vscode-debugTokenExpression-string: #ce9178;
+    --vscode-debugTokenExpression-type: #4a90e2;
     --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-diffEditor-insertedLineBackground: rgb(155 185 85 / 0.2);
+    --vscode-diffEditor-removedLineBackground: rgb(255 0 0 / 0.2);
     --vscode-editor-background: #272822;
+    --vscode-editor-foreground: #f8f8f2;
+    --vscode-editorGroupHeader-tabsBackground: #1e1f1c;
+    --vscode-editorGroupHeader-tabsBorder: #414339;
+    --vscode-editorGutter-foldingControlForeground: #c5c5c5;
+    --vscode-editorLineNumber-activeForeground: #c2c2bf;
+    --vscode-editorLineNumber-foreground: #90908a;
     --vscode-editorWidget-background: #1e1f1c;
     --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
     --vscode-focusBorder: #99947c;
@@ -93,9 +132,16 @@
     --vscode-quickInput-foreground: #ccc;
     --vscode-quickInputList-focusBackground: #414339;
     --vscode-quickInputList-focusForeground: #fff;
+    --vscode-scrollbarSlider-background: rgb(121 121 121 / 0.4);
     --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-fileForeground: #ccc;
+    --vscode-symbolIcon-functionForeground: #b180d7;
+    --vscode-symbolIcon-keywordForeground: #ccc;
     --vscode-symbolIcon-methodForeground: #b180d7;
     --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-tab-activeBackground: #272822;
+    --vscode-tab-activeForeground: #fff;
+    --vscode-tab-border: #1e1f1c;
     --vscode-textLink-foreground: #3794ff;
     --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
     --vscode-textPreformat-foreground: #d7ba7d;
@@ -105,9 +151,24 @@
   }
 
   [data-cs-theme='solarized-dark'] {
+    --vscode-breadcrumb-focusForeground: #e0e0e0;
+    --vscode-breadcrumb-foreground: rgb(204 204 204 / 0.8);
     --vscode-button-background: rgb(42 161 152 / 0.6);
+    --vscode-charts-green: #89d185;
+    --vscode-debugTokenExpression-boolean: #4e94ce;
+    --vscode-debugTokenExpression-name: #c586c0;
+    --vscode-debugTokenExpression-number: #b5cea8;
+    --vscode-debugTokenExpression-string: #ce9178;
+    --vscode-debugTokenExpression-type: #4a90e2;
     --vscode-descriptionForeground: rgb(204 204 204 / 0.7);
+    --vscode-diffEditor-insertedLineBackground: rgb(155 185 85 / 0.2);
+    --vscode-diffEditor-removedLineBackground: rgb(255 0 0 / 0.2);
     --vscode-editor-background: #002b36;
+    --vscode-editor-foreground: #839496;
+    --vscode-editorGroupHeader-tabsBackground: #004052;
+    --vscode-editorGutter-foldingControlForeground: #c5c5c5;
+    --vscode-editorLineNumber-activeForeground: #949494;
+    --vscode-editorLineNumber-foreground: #858585;
     --vscode-editorWidget-background: #00212b;
     --vscode-editorWidget-border: rgb(204 204 204 / 0.2);
     --vscode-focusBorder: rgb(42 161 152 / 0.6);
@@ -130,9 +191,16 @@
     --vscode-quickInput-foreground: #ccc;
     --vscode-quickInputList-focusBackground: #005a6f;
     --vscode-quickInputList-focusForeground: #fff;
+    --vscode-scrollbarSlider-background: rgb(121 121 121 / 0.4);
     --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-fileForeground: #ccc;
+    --vscode-symbolIcon-functionForeground: #b180d7;
+    --vscode-symbolIcon-keywordForeground: #ccc;
     --vscode-symbolIcon-methodForeground: #b180d7;
     --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-tab-activeBackground: #002b37;
+    --vscode-tab-activeForeground: #d6dbdb;
+    --vscode-tab-border: #003847;
     --vscode-textLink-foreground: #3794ff;
     --vscode-textPreformat-background: rgb(255 255 255 / 0.1);
     --vscode-textPreformat-foreground: #d7ba7d;
@@ -142,9 +210,25 @@
   }
 
   [data-cs-theme='light-plus'] {
+    --vscode-breadcrumb-focusForeground: #4e4e4e;
+    --vscode-breadcrumb-foreground: rgb(97 97 97 / 0.8);
     --vscode-button-background: #007acc;
+    --vscode-charts-green: #388a34;
+    --vscode-debugTokenExpression-boolean: #00f;
+    --vscode-debugTokenExpression-name: #9b46b0;
+    --vscode-debugTokenExpression-number: #098658;
+    --vscode-debugTokenExpression-string: #a31515;
+    --vscode-debugTokenExpression-type: #4a90e2;
     --vscode-descriptionForeground: #717171;
+    --vscode-diffEditor-insertedLineBackground: rgb(155 185 85 / 0.2);
+    --vscode-diffEditor-removedLineBackground: rgb(255 0 0 / 0.2);
     --vscode-editor-background: #fff;
+    --vscode-editor-foreground: #000;
+    --vscode-editorGroupHeader-tabsBackground: #f3f3f3;
+    --vscode-editorGroupHeader-tabsBorder: #d8d8d8;
+    --vscode-editorGutter-foldingControlForeground: #424242;
+    --vscode-editorLineNumber-activeForeground: #0b216f;
+    --vscode-editorLineNumber-foreground: #237893;
     --vscode-editorWidget-background: #f3f3f3;
     --vscode-editorWidget-border: rgb(97 97 97 / 0.2);
     --vscode-focusBorder: #0090f1;
@@ -168,9 +252,16 @@
     --vscode-quickInputList-focusBackground: #0060c0;
     --vscode-quickInputList-focusForeground: #fff;
     --vscode-quickInputList-focusIconForeground: #fff;
+    --vscode-scrollbarSlider-background: rgb(100 100 100 / 0.4);
     --vscode-symbolIcon-classForeground: #d67e00;
+    --vscode-symbolIcon-fileForeground: #616161;
+    --vscode-symbolIcon-functionForeground: #652d90;
+    --vscode-symbolIcon-keywordForeground: #616161;
     --vscode-symbolIcon-methodForeground: #652d90;
     --vscode-symbolIcon-variableForeground: #007acc;
+    --vscode-tab-activeBackground: #fff;
+    --vscode-tab-activeForeground: #333;
+    --vscode-tab-border: #f3f3f3;
     --vscode-textLink-foreground: #006ab1;
     --vscode-textPreformat-background: rgb(0 0 0 / 0.1);
     --vscode-textPreformat-foreground: #a31515;
@@ -181,11 +272,23 @@
   }
 
   [data-cs-theme='hc-dark'] {
+    --vscode-breadcrumb-focusForeground: #fff;
+    --vscode-breadcrumb-foreground: rgb(255 255 255 / 0.8);
     --vscode-button-background: #000;
+    --vscode-charts-green: #89d185;
     --vscode-contrastActiveBorder: #f38518;
     --vscode-contrastBorder: #6fc3df;
+    --vscode-debugTokenExpression-boolean: #75bdfe;
+    --vscode-debugTokenExpression-name: #fff;
+    --vscode-debugTokenExpression-number: #89d185;
+    --vscode-debugTokenExpression-string: #f48771;
+    --vscode-debugTokenExpression-type: #fff;
     --vscode-descriptionForeground: rgb(255 255 255 / 0.7);
     --vscode-editor-background: #000;
+    --vscode-editor-foreground: #fff;
+    --vscode-editorGutter-foldingControlForeground: #fff;
+    --vscode-editorLineNumber-activeForeground: #f38518;
+    --vscode-editorLineNumber-foreground: #fff;
     --vscode-editorWidget-background: #0c141f;
     --vscode-editorWidget-border: #6fc3df;
     --vscode-focusBorder: #f38518;
@@ -207,9 +310,16 @@
     --vscode-pickerGroup-border: #fff;
     --vscode-quickInput-background: #0c141f;
     --vscode-quickInput-foreground: #fff;
+    --vscode-scrollbarSlider-background: rgb(111 195 223 / 0.6);
     --vscode-symbolIcon-classForeground: #ee9d28;
+    --vscode-symbolIcon-fileForeground: #fff;
+    --vscode-symbolIcon-functionForeground: #b180d7;
+    --vscode-symbolIcon-keywordForeground: #fff;
     --vscode-symbolIcon-methodForeground: #b180d7;
     --vscode-symbolIcon-variableForeground: #75beff;
+    --vscode-tab-activeBackground: #000;
+    --vscode-tab-activeForeground: #fff;
+    --vscode-tab-border: #6fc3df;
     --vscode-textLink-foreground: #21a6ff;
     --vscode-textPreformat-foreground: #fff;
     --vscode-textSeparator-foreground: #000;
@@ -218,11 +328,23 @@
   }
 
   [data-cs-theme='hc-light'] {
+    --vscode-breadcrumb-focusForeground: #2d2d2d;
+    --vscode-breadcrumb-foreground: rgb(41 41 41 / 0.8);
     --vscode-button-background: #0f4a85;
+    --vscode-charts-green: #374e06;
     --vscode-contrastActiveBorder: #006bbd;
     --vscode-contrastBorder: #0f4a85;
+    --vscode-debugTokenExpression-boolean: #00f;
+    --vscode-debugTokenExpression-name: #292929;
+    --vscode-debugTokenExpression-number: #098658;
+    --vscode-debugTokenExpression-string: #a31515;
+    --vscode-debugTokenExpression-type: #292929;
     --vscode-descriptionForeground: rgb(41 41 41 / 0.7);
     --vscode-editor-background: #fff;
+    --vscode-editor-foreground: #292929;
+    --vscode-editorGutter-foldingControlForeground: #292929;
+    --vscode-editorLineNumber-activeForeground: #006bbd;
+    --vscode-editorLineNumber-foreground: #292929;
     --vscode-editorWidget-background: #fff;
     --vscode-editorWidget-border: #0f4a85;
     --vscode-focusBorder: #006bbd;
@@ -244,9 +366,17 @@
     --vscode-pickerGroup-border: #0f4a85;
     --vscode-quickInput-background: #fff;
     --vscode-quickInput-foreground: #292929;
+    --vscode-scrollbarSlider-background: rgb(15 74 133 / 0.4);
     --vscode-symbolIcon-classForeground: #d67e00;
+    --vscode-symbolIcon-fileForeground: #292929;
+    --vscode-symbolIcon-functionForeground: #652d90;
+    --vscode-symbolIcon-keywordForeground: #292929;
     --vscode-symbolIcon-methodForeground: #652d90;
     --vscode-symbolIcon-variableForeground: #007acc;
+    --vscode-tab-activeBackground: #fff;
+    --vscode-tab-activeBorderTop: #b5200d;
+    --vscode-tab-activeForeground: #292929;
+    --vscode-tab-border: #0f4a85;
     --vscode-textLink-foreground: #0f4a85;
     --vscode-textPreformat-background: #09345f;
     --vscode-textPreformat-foreground: #fff;
