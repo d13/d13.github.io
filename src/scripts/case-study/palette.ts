@@ -53,13 +53,13 @@ export class CsPalette extends LitElement {
       margin: 0 auto;
       overflow: hidden;
       font-family: var(--vscode-font-family);
-      font-size: var(--vscode-font-size);
+      font-size: var(--gl-font-base);
       line-height: 1.4;
       color: var(--vscode-quickInput-foreground);
       background: var(--vscode-quickInput-background);
       border: 1px solid var(--vscode-widget-border, transparent);
       border-radius: var(--vscode-cornerRadius-xLarge);
-      box-shadow: var(--vscode-shadow-xl);
+      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
     }
 
     dialog[open] {
@@ -72,14 +72,14 @@ export class CsPalette extends LitElement {
     }
 
     .input {
-      padding: 6px 6px 4px;
+      padding: var(--gl-space-6) var(--gl-space-6) var(--gl-space-4);
     }
 
     input {
       box-sizing: border-box;
       width: 100%;
       height: 25px;
-      padding: 4px 6px;
+      padding: var(--gl-space-4) var(--gl-space-6);
       font: inherit;
       color: var(--vscode-input-foreground);
       background: var(--vscode-input-background);
@@ -98,7 +98,7 @@ export class CsPalette extends LitElement {
 
     ul {
       flex: 1;
-      padding: 0 6px 7px;
+      padding: 0 var(--gl-space-6) 7px;
       margin: 0;
       overflow-y: auto;
       list-style: none;
@@ -114,7 +114,7 @@ export class CsPalette extends LitElement {
       display: flex;
       align-items: center;
       height: 22px;
-      padding: 0 6px 0 11px;
+      padding: 0 var(--gl-space-6) 0 11px;
       line-height: 22px;
       white-space: nowrap;
       cursor: pointer;
@@ -137,7 +137,7 @@ export class CsPalette extends LitElement {
     .icon {
       flex: none;
       width: 16px;
-      margin-right: 6px;
+      margin-right: var(--gl-space-6);
       font-family: var(--vscode-editor-font-family);
       font-size: 9px;
       font-weight: 700;
@@ -176,8 +176,8 @@ export class CsPalette extends LitElement {
     }
 
     .group {
-      margin-left: 1rem;
-      font-size: 11px;
+      margin-left: var(--gl-space-16);
+      font-size: var(--gl-font-sm);
       color: var(--vscode-descriptionForeground);
     }
 
@@ -187,8 +187,8 @@ export class CsPalette extends LitElement {
 
     .keys {
       display: flex;
-      gap: 2px;
-      margin-left: 1rem;
+      gap: var(--gl-space-2);
+      margin-left: var(--gl-space-16);
     }
 
     kbd {
@@ -199,7 +199,7 @@ export class CsPalette extends LitElement {
       height: 10px;
       padding: 3px 5px;
       font: inherit;
-      font-size: 11px;
+      font-size: var(--gl-font-sm);
       line-height: 10px;
       color: var(--vscode-keybindingLabel-foreground);
       background: var(--vscode-keybindingLabel-background);
@@ -224,14 +224,14 @@ export class CsPalette extends LitElement {
       position: fixed;
       bottom: 1.5rem;
       left: 50%;
-      padding: 0.5rem 0.875rem;
+      padding: var(--gl-space-8) 0.875rem;
       font-family: var(--vscode-font-family);
-      font-size: var(--vscode-font-size);
+      font-size: var(--gl-font-base);
       color: var(--vscode-quickInput-foreground);
       background: var(--vscode-quickInput-background);
       border: 1px solid var(--vscode-widget-border, transparent);
       border-radius: var(--vscode-cornerRadius-medium);
-      box-shadow: var(--vscode-shadow-xl);
+      box-shadow: 0 0 20px rgb(0 0 0 / 0.15);
       transform: translateX(-50%);
     }
 
