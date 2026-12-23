@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style } = Astro.props;
+---
+
+<svg class:list={['mark', className]} style={style} viewBox="0 0 749 899" aria-hidden="true">
+  <path class="mark__red" fill="var(--mark-red)" d="M299.6 0H0L449.4 449.5L0 899H299.6L749 449.5Z"></path>
+  <path class="mark__blue" fill="var(--mark-blue)" d="M374.5 0H674.1L224.7 449.5L674.1 899H374.5L74.9 599.333V299.667Z"></path>
+  <path class="mark__red" fill="var(--mark-red)" d="M187.7 712.2L337.5 562.4L487.3 712.2L337.5 862Z"></path>
+</svg>

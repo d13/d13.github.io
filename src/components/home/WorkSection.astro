@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  tone: 'theme' | 'night' | 'black' | 'red' | 'blue' | 'light';
+  picture: 'start' | 'end';
+  style?: string;
+}
+
+const { id, heading, tone, picture, style } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={['work', `work--${tone}`, `work--picture-${picture}`]}
+  style={style}
+  aria-labelledby={`${id}-heading`}
+>
+  <div class="work__copy">
+    <div class="work__story">
+      <h2 class="work__headline" id={`${id}-heading`}>{heading}</h2>
+      <slot />
+    </div>
+    <slot name="end" />
+  </div>
+  <slot name="picture" />
+</section>

@@ -42,6 +42,8 @@
     --color-raw-neutral-80: rgb(189 199 213);
     --color-raw-neutral-90: rgb(222 227 234);
     --color-raw-neutral-95: rgb(239 241 244);
+    --color-raw-mark-blue: rgb(45 138 240);
+    --color-raw-mark-red: rgb(211 36 41);
     --color-static-accent-01: #fff;
     --color-static-accent-02: #0d1017;
     --color-static-accent-03: #622fb4;
@@ -74,6 +76,29 @@
 }
 
 @layer props.color {
+  :root {
+    --color-section-night-background: var(--color-raw-neutral-10);
+    --color-section-night-foreground: var(--color-raw-neutral-90);
+    --color-section-black-background: #000;
+    --color-section-black-foreground: var(--color-raw-neutral-90);
+    --color-section-red-background: var(--color-raw-red-40);
+    --color-section-red-foreground: #fff;
+    --color-section-blue-background: var(--color-raw-blue-40);
+    --color-section-blue-foreground: #fff;
+    --color-section-light-background: var(--color-raw-neutral-95);
+    --color-section-light-foreground: var(--color-raw-neutral-10);
+    --color-section-quiet-foreground: var(--color-raw-neutral-80);
+    --color-section-placeholder-background: var(--color-raw-neutral-20);
+    --color-section-session-background: #252525;
+    --color-section-page-background: #fff;
+    --color-button-primary-background: var(--color-raw-blue-50);
+    --color-button-primary-foreground: #fff;
+    --color-graph-line: var(--color-raw-neutral-70);
+    --color-graph-trunk: var(--color-raw-neutral-90);
+    --color-graph-branch: var(--color-raw-mark-blue);
+    --color-graph-agent: var(--color-raw-red-50);
+  }
+
   :where([data-scheme='auto'], [data-scheme='light']) {
     color-scheme: light;
 

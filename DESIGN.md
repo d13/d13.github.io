@@ -10,6 +10,7 @@ All visual decisions ladder up to tokens declared in the `props.*` layer files u
 - **Type** (`3-props-fonts.css`) — `--font-family-base/-heading` (Acumin Variable via Adobe Fonts) and `--font-family-mono` (Config Mono). Weight tokens (`--font-weight-base/-bold/-bolder/-heading`) are lightened in the dark scheme to offset halation. `--font-width-heading/-base` drive Acumin's `wdth` axis via `font-variation-settings` (the kit's `@font-face` clamps `font-stretch`).
 - **Sizing / spacing** (`2-props-sizing.css`, `3-props-spacing.css`) — raw size scale + spacing tokens.
 - **Elevation** (`3-props-elevation.css`) — z-index / shadow tokens.
+- **Landing** — section colors are `--color-section-*`, the logo's own colors are `--color-raw-mark-*`, type is `--type-landing-*` (sized from the window), and the frame is `--landing-*` in `3-props-spacing.css`.
 - **Motion** (`3-props-motion.css`) — `--motion-duration-1`…`--motion-duration-4`; `--motion-ease-out`, `--motion-ease-in-out`, `--motion-ease-spring`.
 
 The Adobe Fonts kit stylesheet (`use.typekit.net/dmv6mus.css`) is loaded via `<link>` in `BaseLayout`'s head — not `@import` — so the preload scanner finds it early.
@@ -33,7 +34,7 @@ Easing defaults:
 - `--motion-ease-in-out` for two-way state toggles (open/close, expand/collapse).
 - `--motion-ease-spring` sparingly for moments that should feel playful (e.g. focus bounce).
 
-Only transition compositor-friendly properties (`opacity`, `transform`, `translate`, `scale`, `color`, `background`, `box-shadow`). Avoid `width`/`height`/`top`/`left`/`margin` — they trigger layout. Skip transitions entirely when the change is instantaneous by design (theme swap, focus-trap entry, content swap).
+Only transition compositor-friendly properties (`opacity`, `transform`, `translate`, `scale`, `color`, `background`, `border-color`, `box-shadow`, `text-decoration-thickness`). Avoid `width`/`height`/`top`/`left`/`margin` — they trigger layout. Skip transitions entirely when the change is instantaneous by design (theme swap, focus-trap entry, content swap).
 
 Global guards already in place: `prefers-reduced-motion` is honoured via `7-overrides.css`, and `scroll-behavior: smooth` is gated on motion preference in `4-base.css`. New animations don't need their own reduced-motion wrappers — the global override collapses them.
 
@@ -48,8 +49,8 @@ One file per cascade-layer concern, imported in order by `BaseLayout`:
   - `patterns.content` — eyebrows, rules, meta strips, prose parts
   - `patterns.controls` — buttons, links, contact actions, modes popover
   - `patterns.nav` — header/footer nav, inline nav, TOC, big CTA nav
-  - `patterns.parts` — hero, sections, manifesto/stats, story tease, case cards, dialogs, contact, header/footer chrome
-  - `patterns.layout` — page-level grid / flow
+  - `patterns.parts` — meta strips and eyebrow rules
+  - `patterns.layout` — header/footer chrome, hero, story page, and the `LANDING ·` blocks
 - `6-utilities.css` — generic helpers (e.g. `.u-solo`). Unlayered class names with a `u-` prefix.
 - `7-overrides.css` — the `prefers-reduced-motion` guard. Deliberately top-level (not in a layer) so it wins everywhere.
 
@@ -57,48 +58,55 @@ Shared sheets also adopted from JS: `src/scripts/styles/shared.css.ts` defines L
 
 ## Page anatomy
 
-`/` is a single-page landing of numbered sections sharing one skeleton: `.section` → `.section__header` (eyebrow index `[ NN ] Label`, headline, lede) → `.section__body`.
+`/` runs hero → six `.work` sections → `.scenic` story → `.connect`. Each `.work` section (`WorkSection.astro`) is one large picture that runs off its side and the bottom, plus one narrow column with the story at the top and the thing to do or remember at the bottom. The picture side alternates. At 800px and below everything stacks.
 
-- **[ 00 ] Hero** — meta strip (availability/build/coords/index), eyebrow rule, headline, locked intro + sub-line, `<d-hero-image>`.
-- **[ 01 ] About** — manifesto quote, stat trio, detail paragraphs.
-- **[ 02 ] The Story** — tease lede + chapter list; CTA to `/story` currently disabled ("Full story soon").
-- **[ 03 ] Selected Projects** — `.cases` grid of four `.case-card`s. Two are external links (`<a target="_blank">`), two are `<button>`s that open native `<dialog class="dialog" closedby="any">` modals via invoker commands (`command="show-modal"` / `commandfor`) — no JS.
-- **[ 04 ] Connect** — contact headline + email/LinkedIn/GitHub action buttons.
+The bracket wipe happens exactly twice: hero into the work, and story into contact. `<d-brackets>` sets `data-staged` on `.landing`, which turns on the fixed and sticky layout. Without it (reduced motion, no JavaScript) the page is a normal scroll. `<d-brackets>` announces each phase with a `d-landing-phase` event, and `landing/header.ts` uses it to color, clear or hide the header.
 
-`/story` is the long-form story: a sticky chapter TOC (desktop), hero, and chaptered prose. `/404` reuses the home hero skeleton with `<d-error-image>`.
+The three talk cards in `#public` always show whole. A size container (`.public-frame`) picks the layout from the section's aspect ratio: three stacked below 7:6, one over two in between, one beside two above 12:5. The text column takes whatever width is left.
+
+`<d-theme-picker>` previews a theme on hover and keeps it on click. It sets `--section-background` / `--section-foreground` on `#language`, wipes in that theme's capture, and fires `d-landing-theme` so the header follows. Theme colors live in `src/data/home.ts`.
+
+Workflow steps jump to their final layout and animate back from the old one with `translate` and `scale`, so nothing animates row height or font size.
+
+Links and buttons on `/` share a few rules. Focus from the keyboard gets the hover effect plus the outline. Buttons, steps and talk cards dip while pressed (`--motion-press`, `--motion-press-large`). Movement sits inside `prefers-reduced-motion: no-preference`, so with reduced motion colors, borders and underlines still change but nothing moves. A talk's card and title share a `data-talk` number and light up together. Hovering a workflow step half-fills its diamond, which fills completely once the step is picked. The small brackets that slide in around a word belong to the contact links only.
+
+`/story` is the long-form story: a sticky chapter TOC (desktop), hero, and chaptered prose. `/404` uses the same `.hero` skeleton with `<d-error-image>`.
 
 ## Component inventory
 
 ### Astro UI components (`src/components/*.astro`)
 
-| Component    | Used on                       | Notes                                                                                             |
-| ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------- |
-| `SkipLinks`  | every page (via `BaseLayout`) | a11y skip-to-content / skip-to-nav                                                                |
-| `SiteHeader` | every page                    | brand, nav (About / Story / Work / Connect — anchors on home, routes elsewhere), `<d-modes-menu>` |
-| `SiteFooter` | every page                    | big mark, nav columns, colophon, copyright                                                        |
+| Component    | Used on                       | Notes                                                                                               |
+| ------------ | ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `SkipLinks`  | every page (via `BaseLayout`) | a11y skip-to-content / skip-to-nav                                                                  |
+| `SiteHeader` | all but `/`                   | brand, nav (Work / About / Connect, linking to the landing sections), `<d-modes-menu>`              |
+| `home/*`     | `/`                           | `HomeHeader` (replaces `SiteHeader` through the layout's `header` slot), `WorkSection`, `BrandMark` |
+| `SiteFooter` | every page                    | big mark, nav columns, colophon, copyright                                                          |
 
-The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` components were removed in the redesign — their markup now lives inline in `index.astro` as pattern classes.
+The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` components were removed in an earlier redesign.
 
 ### Layouts (`src/layouts/*.astro`)
 
-- `BaseLayout` — the only layout. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `bodyClass`, `mode` (initial `data-scheme`), `isHome` (switches header/footer nav between anchors and routes). The head carries meta/OG tags, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
+- `CaseStudyLayout` — one-off case studies, with their own header and tokens.
+- `BaseLayout` — everything else. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `bodyClass`, `mode` (initial `data-scheme`), `lockMode` (ignore the visitor's stored scheme), `isHome` (footer links as in-page anchors). The head carries meta/OG tags, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
 
 ### Web components (`src/scripts/components/`)
 
-| Element            | Source                                           | Purpose                                                                            |
-| ------------------ | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `<d-hero-image>`   | `heros/hero-image.ts` (extends `heros/base.ts`)  | Animated SVG hero on `/`. Preserved from the 11ty implementation.                  |
-| `<d-error-image>`  | `heros/error-image.ts` (extends `heros/base.ts`) | Animated SVG for `/404`.                                                           |
-| `<d-modes-menu>`   | `modes-menu.ts`                                  | Scheme/accent picker. Light-DOM Lit + native popover; persists to `localStorage`.  |
-| `<d-icon-library>` | `icons/icon-library.ts`                          | Named-icon renderer. **Currently unreferenced by any page** — kept for future use. |
+| Element              | Source                                           | Purpose                                                                            |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `<d-brackets>`       | `landing/brackets.ts`                            | The hero and closing brackets, and the scroll staging around them.                 |
+| `<d-theme-picker>`   | `landing/theme-picker.ts`                        | VS Code theme preview for the slotted buttons in `#language`.                      |
+| `<d-workflow-steps>` | `landing/workflow-steps.ts`                      | Commit graph and selection for the slotted workflow steps.                         |
+| `<d-error-image>`    | `heros/error-image.ts` (extends `heros/base.ts`) | Animated SVG for `/404`.                                                           |
+| `<d-modes-menu>`     | `modes-menu.ts`                                  | Scheme/accent picker. Light-DOM Lit + native popover; persists to `localStorage`.  |
+| `<d-icon-library>`   | `icons/icon-library.ts`                          | Named-icon renderer. **Currently unreferenced by any page** — kept for future use. |
 
-Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `home.ts` adds `<d-hero-image>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
+Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `home.ts` registers `<d-brackets>`, `<d-theme-picker>` and `<d-workflow-steps>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
 
 ## Accessibility conventions
 
 - Every page starts with `SkipLinks` and a labelled `<main id="main">`.
 - Decorative custom elements declare `aria-hidden="true"`; decorative `<img>`s use empty `alt`.
-- Case-study dialogs are native `<dialog closedby="any">` with `aria-labelledby`, opened/closed by invoker commands — focus and dismissal are platform behaviour, not JS.
 - `<d-modes-menu>` renders in light DOM, uses the popover API with `role="dialog"`, `aria-haspopup`, `aria-expanded`.
 - Reduced motion is honoured globally via `7-overrides.css`; new animations need no per-case wrappers.
 - Body class names (`page`, `page--story`) are for page-specific overrides, not accessibility decisions.
@@ -115,12 +123,9 @@ Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-mo
 
 ## Future-state hooks
 
-- **Story CTA.** The "[ 02 ] Story" tease CTA on `/` is a placeholder span ("Full story soon") with the real link to `/story` commented out beside it — flip it when the story page copy is final.
-- **Work index.** A `work.html` mock exists in `.work/design-2026/mock-site/` and a "See all case studies" CTA is commented out in `index.astro`. If a `/work` index returns, the orphaned `src/data/work.ts` is the starting data shape — and the header/footer off-home "Work" links (currently pointing at the dead `/work` route) get fixed for free.
+- **Work index.** A `work.html` mock exists in `.work/design-2026/mock-site/`. If a `/work` index returns, the orphaned `src/data/work.ts` is the starting data shape.
 - **Per-opportunity landings** (`/for/<slug>`) remain possible: add `src/pages/for/<slug>.astro`, reuse `BaseLayout`, link from outside.
 
-## Things deliberately not in this design
+## Not built yet
 
-- The hub-and-spoke `/work` index and per-case-study pages from the first Astro pass (case studies are now cards + dialogs/external links on `/`).
-- The `CaseStudyLayout`, tease/card Astro components, and icon usage that supported them.
-- Availability line in the hero meta strip (commented out pending dates).
+- **Workflow pictures.** Five placeholders in `#work` need real screenshots.

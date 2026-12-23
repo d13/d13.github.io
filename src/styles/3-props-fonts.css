@@ -74,5 +74,39 @@
     --type-body-xs-size: var(--size--2);
     --type-overline-size: var(--size--2);
     --type-small-size: 0.75em; /* based on --size--1 */
+
+    /* Landing page: sized from the window so each section fits one screen. */
+    --type-landing-hero-size: min(6.6vw, 10.4svh);
+    --type-landing-section-size: clamp(34px, min(3.3vw, 6.2svh), 56px);
+    --type-landing-story-size: 7.7vw;
+    --type-landing-story-copy-size: clamp(18px, min(2.05vw, 3.35svh), 38px);
+    --type-landing-connect-size: clamp(44px, min(6.2vw, 12svh), 104px);
+    --type-landing-connect-copy-size: clamp(17px, 1.4vw, 20px);
+    --type-landing-sub-size: clamp(17px, 1.6vw, 24px);
+    --type-landing-copy-size: 17px;
+    --type-landing-note-size: 15px;
+    --type-landing-label-size: 22px;
+    --type-landing-label-current-size: 30px;
+  }
+
+  @media (height <= 760px) and (width > 800px) {
+    :root {
+      --type-landing-copy-size: 15px;
+    }
+  }
+
+  @media (width <= 800px) {
+    :root {
+      --type-landing-story-size: 17.5vw;
+      --type-landing-story-copy-size: 20px;
+      --type-landing-connect-size: min(12vw, 64px);
+      --type-landing-label-size: 14px;
+    }
+  }
+
+  @media (width <= 700px) {
+    :root {
+      --type-landing-hero-size: min(12vw, 8svh);
+    }
   }
 }

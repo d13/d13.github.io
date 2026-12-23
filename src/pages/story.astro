@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -29,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <span class="meta__section m1">[ 02 ] The Story</span>
       <span class="meta__section m2">Long-form / 26-year arc</span>
       <span class="meta__section m3">~12 min read &centerdot; 6 chapters</span>
-      <span class="meta__section m4">v.2026.05</span>
+      <span class="meta__section m4">v.{site.build.version}</span>
     </div>
     <div class="hero__main">
       <div class="hero__content">
@@ -303,7 +304,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section section--end">
     <h2 class="section__headline">Thanks<br />for <em>reading.</em></h2>
     <nav class="nav-bigass section__actions">
-      <a class="nav-bigass__link" href="/work">See the work</a>
+      <a class="nav-bigass__link" href="/#language">See the work</a>
       <a class="nav-bigass__link" href="/#connect">Get in touch</a>
     </nav>
   </section>
