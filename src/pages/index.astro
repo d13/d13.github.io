@@ -164,7 +164,14 @@ const talks = [
                 {
                   workflowSteps.map(step => (
                     <div class="workflow__picture" data-current={step.id === defaultStepId ? '' : undefined}>
-                      Picture goes here: {step.label}
+                      <Image
+                        src={step.picture.src}
+                        alt={step.picture.alt}
+                        style={step.picture.portraitCrop && `--portrait-crop: ${step.picture.portraitCrop}`}
+                        widths={[800, 1200, 1800, 2400]}
+                        sizes="(width <= 800px) 110vw, (aspect-ratio < 1) 110vh, 72vw"
+                        loading={step.id === defaultStepId ? 'eager' : 'lazy'}
+                      />
                     </div>
                   ))
                 }

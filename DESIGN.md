@@ -66,6 +66,8 @@ The three talk cards in `#public` always show whole. A size container (`.public-
 
 `<d-theme-picker>` previews a theme on hover and keeps it on click. It sets `--section-background` / `--section-foreground` on `#language`, wipes in that theme's capture, and fires `d-landing-theme` so the header follows. Theme colors live in `src/data/home.ts`.
 
+The workflow pictures are GitLens 19.8 captures in Dark+, all 2400×2016, and crop from the right and bottom. Land it uses a merge queue test repository, and the rest use the GitLens repository. In portrait windows, `portraitCrop` in `home.ts` shifts the crop to keep the subject in view.
+
 Workflow steps jump to their final layout and animate back from the old one with `translate` and `scale`, so nothing animates row height or font size.
 
 Links and buttons on `/` share a few rules. Focus from the keyboard gets the hover effect plus the outline. Buttons, steps and talk cards dip while pressed (`--motion-press`, `--motion-press-large`). Movement sits inside `prefers-reduced-motion: no-preference`, so with reduced motion colors, borders and underlines still change but nothing moves. A talk's card and title share a `data-talk` number and light up together. Hovering a workflow step half-fills its diamond, which fills completely once the step is picked. The small brackets that slide in around a word belong to the contact links only.
@@ -125,7 +127,3 @@ Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-mo
 
 - **Work index.** A `work.html` mock exists in `.work/design-2026/mock-site/`. If a `/work` index returns, the orphaned `src/data/work.ts` is the starting data shape.
 - **Per-opportunity landings** (`/for/<slug>`) remain possible: add `src/pages/for/<slug>.astro`, reuse `BaseLayout`, link from outside.
-
-## Not built yet
-
-- **Workflow pictures.** Five placeholders in `#work` need real screenshots.

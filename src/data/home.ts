@@ -1,34 +1,65 @@
+import type { ImageMetadata } from 'astro';
+import focus from '../assets/home/workflow-focus.png';
+import landIt from '../assets/home/workflow-land-it.png';
+import seeYourAgents from '../assets/home/workflow-see-your-agents.png';
+import setUp from '../assets/home/workflow-set-up.png';
+import start from '../assets/home/workflow-start.png';
+
 export interface WorkflowStep {
   id: string;
   label: string;
   caption: string;
+  picture: { src: ImageMetadata; alt: string; portraitCrop?: string };
 }
 
 export const workflowSteps: WorkflowStep[] = [
   {
     id: 'set-up',
     label: 'Set up',
-    caption: 'Settings you can search and preview, and a guided fix when GitLens doesn’t recognize your remote.',
+    caption: 'A first-run screen that sets up your remote, AI, agents, and integrations.',
+    picture: {
+      src: setUp,
+      alt: 'The Commit Graph’s first-run screen, with cards to set up an unrecognized remote, AI, agents and integrations',
+      portraitCrop: '50%',
+    },
   },
   {
     id: 'start',
     label: 'Start',
-    caption: 'Pick an issue in Launchpad and hand it to the agent of your choice.',
+    caption: 'Start work on an issue and hand it to the agent of your choice.',
+    picture: {
+      src: start,
+      alt: 'A picker titled “Choose an Agent” over the Commit Graph, listing Copilot Chat, Claude Code and OpenCode',
+      portraitCrop: '38%',
+    },
   },
   {
     id: 'focus',
     label: 'Focus',
     caption: 'A Commit Graph header with one main action that changes with what you’re doing.',
+    picture: {
+      src: focus,
+      alt: 'The GitLens repository in the Commit Graph, with the header’s Pull menu open for a branch that is four commits behind',
+      portraitCrop: '50%',
+    },
   },
   {
     id: 'see-your-agents',
     label: 'See your agents',
     caption: 'Who’s working where, and which commits they wrote.',
+    picture: {
+      src: seeYourAgents,
+      alt: 'Two Claude sessions listed beside the Commit Graph, where Claude’s icon marks the commits it helped write',
+    },
   },
   {
     id: 'land-it',
     label: 'Land it',
     caption: 'Follow a PR through the merge queue, then clean up the branch once it’s in.',
+    picture: {
+      src: landIt,
+      alt: 'A pull request in GitLens marked “In merge queue”, first in line with its checks running',
+    },
   },
 ];
 

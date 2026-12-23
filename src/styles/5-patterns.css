@@ -1548,13 +1548,23 @@
   }
 
   .workflow__picture {
-    display: grid;
+    position: relative;
     grid-area: 1 / 1;
-    place-items: center;
-    padding: 16px;
-    color: var(--color-section-quiet-foreground);
-    text-align: center;
-    background: var(--color-section-placeholder-background);
+    min-block-size: 0;
+    overflow: hidden;
+
+    img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: 0 0;
+    }
+
+    @media (aspect-ratio < 1) {
+      img {
+        object-position: var(--portrait-crop, 0) 0;
+      }
+    }
   }
 
   @media (width > 800px) {
