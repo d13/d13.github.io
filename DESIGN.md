@@ -66,7 +66,7 @@ The three talk cards in `#public` always show whole. A size container (`.public-
 
 `<d-theme-picker>` previews a theme on hover and keeps it on click. It sets `--section-background` / `--section-foreground` on `#language`, wipes in that theme's capture, and fires `d-landing-theme` so the header follows. Theme colors live in `src/data/home.ts`.
 
-The workflow pictures are GitLens 19.8 captures in Dark+, all 2400×2016, and crop from the right and bottom. Land it uses a merge queue test repository, and the rest use the GitLens repository. In portrait windows, `portraitCrop` in `home.ts` shifts the crop to keep the subject in view.
+The workflow pictures are GitLens 19.8 captures in Dark+ and crop from the right and bottom. Each shows an 800×672 window, so text is the same size in every step: Land it is a 1600×1344 cut from a larger 2x capture, and the rest are 2400×2016 at 3x. Land it uses a merge queue test repository, and the rest use the GitLens repository. In portrait windows, `portraitCrop` in `home.ts` shifts the crop to keep the subject in view.
 
 Workflow steps jump to their final layout and animate back from the old one with `translate` and `scale`, so nothing animates row height or font size.
 

@@ -30,7 +30,7 @@ export const workflowSteps: WorkflowStep[] = [
     picture: {
       src: start,
       alt: 'A picker titled “Choose an Agent” over the Commit Graph, listing Copilot Chat, Claude Code and OpenCode',
-      portraitCrop: '38%',
+      portraitCrop: '29%',
     },
   },
   {
@@ -40,7 +40,7 @@ export const workflowSteps: WorkflowStep[] = [
     picture: {
       src: focus,
       alt: 'The GitLens repository in the Commit Graph, with the header’s Pull menu open for a branch that is four commits behind',
-      portraitCrop: '50%',
+      portraitCrop: '45%',
     },
   },
   {
@@ -49,7 +49,7 @@ export const workflowSteps: WorkflowStep[] = [
     caption: 'Who’s working where, and which commits they wrote.',
     picture: {
       src: seeYourAgents,
-      alt: 'Two Claude sessions listed beside the Commit Graph, where Claude’s icon marks the commits it helped write',
+      alt: 'The Commit Graph, where Claude’s icon marks the commits it helped write, above a details panel listing one working agent and one past session',
     },
   },
   {
