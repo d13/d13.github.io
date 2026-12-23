@@ -7,12 +7,7 @@ interface Props {
 
 const { isHome = false } = Astro.props;
 
-// Anchors on home, dedicated pages elsewhere.
-// About and Connect are exceptions — always home-page anchors.
-const hrefAbout = isHome ? '#about' : '/#about';
-const hrefStory = isHome ? '#story' : '/story';
-const hrefWork = isHome ? '#work' : '/work';
-const hrefConnect = isHome ? '#connect' : '/#connect';
+const base = isHome ? '' : '/';
 ---
 
 <footer class="footer">
@@ -23,10 +18,9 @@ const hrefConnect = isHome ? '#connect' : '/#connect';
     </hgroup>
     <div class="footer__nav">
       <h3 class="eyebrow footer__subhead">Here</h3>
-      <a href={hrefAbout}>About</a><br />
-      <a href={hrefStory}>Story</a><br />
-      <a href={hrefWork}>Work</a><br />
-      <a href={hrefConnect}>Connect</a>
+      <a href={`${base}#language`}>Work</a><br />
+      <a href={`${base}#story`}>About</a><br />
+      <a href={`${base}#connect`}>Connect</a>
     </div>
     <div class="footer__nav">
       <h3 class="eyebrow footer__subhead">Elsewhere</h3>

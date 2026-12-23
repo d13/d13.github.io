@@ -23,6 +23,7 @@ interface Props {
   ogImage?: string;
   bodyClass?: string;
   mode?: 'auto' | 'light' | 'dark';
+  lockMode?: boolean;
   isHome?: boolean;
 }
 
@@ -34,9 +35,11 @@ const {
   ogImage = site.og.defaultImage,
   bodyClass,
   mode,
+  lockMode = false,
   isHome = false,
 } = Astro.props;
 
+const themeColor = lockMode && mode === 'dark' ? site.themeColorDark : site.themeColor;
 const pageTitle = title === site.title ? title : `${title} · Keith Daulton`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
@@ -52,8 +55,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="keywords" content={site.keywords} />
     <meta name="author" content={site.author} />
 
-    <meta name="theme-color" content={site.themeColor} />
-    <meta name="msapplication-TileColor" content={site.themeColor} />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="msapplication-TileColor" content={themeColor} />
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/meta/favicon-32x32.png" />
@@ -71,25 +74,27 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="preconnect" href="https://use.typekit.net" />
     <link rel="stylesheet" href="https://use.typekit.net/dmv6mus.css" />
 
-    <script is:inline>
-      // Hydrate persisted theme prefs before paint so accent/scheme don't
-      // flash on load. Keys mirror the d-modes-menu component constants.
-      (function () {
-        try {
-          var root = document.documentElement;
-          var scheme = localStorage.getItem('d13:scheme');
-          var accent = localStorage.getItem('d13:accent');
-          if (scheme === 'light' || scheme === 'dark' || scheme === 'auto') {
-            root.setAttribute('data-scheme', scheme);
-          }
-          if (accent === 'blue' || accent === 'red' || accent === 'mix') {
-            root.setAttribute('data-accent', accent);
-          }
-        } catch (e) {
-          /* storage unavailable */
-        }
-      })();
-    </script>
+    {
+      !lockMode && (
+        <script is:inline>
+          (function () {
+            try {
+              var root = document.documentElement;
+              var scheme = localStorage.getItem('d13:scheme');
+              var accent = localStorage.getItem('d13:accent');
+              if (scheme === 'light' || scheme === 'dark' || scheme === 'auto') {
+                root.setAttribute('data-scheme', scheme);
+              }
+              if (accent === 'blue' || accent === 'red' || accent === 'mix') {
+                root.setAttribute('data-accent', accent);
+              }
+            } catch (e) {
+              /* storage unavailable */
+            }
+          })();
+        </script>
+      )
+    }
     <script is:inline>
       // Flip <html data-fonts> to "ready" once web fonts resolve, so CSS
       // entrance animations don't get eaten by FOUT. 1.2s timeout guarantees
@@ -114,7 +119,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   </head>
   <body class={bodyClass}>
     <SkipLinks />
-    <SiteHeader isHome={isHome} />
+    <slot name="header"><SiteHeader /></slot>
     <main id="main"><slot /></main>
     <SiteFooter isHome={isHome} />
   </body>

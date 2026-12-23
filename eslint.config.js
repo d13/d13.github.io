@@ -13,7 +13,7 @@ const __dirname = path.dirname(__filename);
 
 export default tseslint.config(
   {
-    ignores: ['docs/**', 'dist/**', 'node_modules/**', 'vite.config.ts'],
+    ignores: ['.astro/**', 'docs/**', 'dist/**', 'node_modules/**', 'vite.config.ts'],
   },
   {
     files: ['**/*.ts'],

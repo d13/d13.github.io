@@ -8,6 +8,20 @@
     --spacing-2xl: var(--size-4);
     --spacing-3xl: var(--size-8);
     --spacing-gutter: var(--spacing-lg);
+
+    /* Landing page */
+    --landing-gutter: clamp(16px, 3vw, 48px);
+    --landing-header-height: 72px;
+    --landing-section-start: 88px;
+    --landing-column: minmax(300px, 28vw);
+    --landing-column-gap: clamp(24px, 3vw, 56px);
+    --landing-target: 44px;
+  }
+
+  @media (width <= 800px) {
+    :root {
+      --landing-section-start: 76px;
+    }
   }
 
   @media (width >= 640px) {

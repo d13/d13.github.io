@@ -5,7 +5,8 @@
 }
 
 @layer base.normalize {
-  :not(:defined) {
+  /* KEEP: these wrap real copy, which must stay visible without JavaScript. */
+  :not(:defined, d-theme-picker, d-workflow-steps) {
     opacity: 0;
     transition: opacity var(--motion-duration-3) var(--motion-ease-in-out);
   }

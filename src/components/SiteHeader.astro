@@ -1,26 +1,16 @@
 ---
-interface Props {
-  isHome?: boolean;
-}
-
-const { isHome = false } = Astro.props;
-const brandHref = isHome ? '#top' : '/';
-
-// Nav items: anchors on home, dedicated pages elsewhere.
-// About and Connect are exceptions — always home-page anchors.
 const navItems = [
-  { sub: '01', label: 'About', href: isHome ? '#about' : '/#about' },
-  { sub: '02', label: 'Story', href: isHome ? '#story' : '/story' },
-  { sub: '03', label: 'Work', href: isHome ? '#work' : '/work' },
-  { sub: '04', label: 'Connect', href: isHome ? '#connect' : '/#connect' },
+  { sub: '01', label: 'Work', href: '/#language' },
+  { sub: '02', label: 'About', href: '/#story' },
+  { sub: '03', label: 'Connect', href: '/#connect' },
 ];
 ---
 
 <header class="header header--pinned" role="banner">
   <div class="header__row">
     <div class="header__group">
-      <a href={brandHref} class="brand" aria-label="Keith Daulton home">
-        <img src="media/branding/logo.svg" width="38" height="45" alt="" class="brand__mark" />
+      <a href="/" class="brand" aria-label="Keith Daulton home">
+        <img src="/media/branding/logo.svg" width="38" height="45" alt="" class="brand__mark" />
         <span>
           <span class="brand__name">Keith Daulton</span>
           <span class="brand__role">D13 // EST. 2000</span>

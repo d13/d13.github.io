@@ -1,327 +1,352 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site.ts';
+import BrandMark from '../components/home/BrandMark.astro';
+import HomeHeader from '../components/home/HomeHeader.astro';
+import WorkSection from '../components/home/WorkSection.astro';
+import { defaultStepId, previewThemes, workflowSteps } from '../data/home.ts';
+import aiTools from '../assets/home/web-component-ai-tools.webp';
+import checkout from '../assets/home/chewy-checkout.png';
+import rowSettings from '../assets/home/ion-row-settings.png';
+import talkEssentials from '../assets/home/talk-git-essentials.png';
+import talkCapsule from '../assets/home/talk-time-capsule.jpg';
+import talkRepo from '../assets/home/talk-whose-repo.jpg';
+
+const graphCaptures = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/gitlens-case-study/captures/14-graph-v19.8.0-*.png',
+  { eager: true },
+);
+
+function graphCapture(themeId: string): ImageMetadata {
+  const capture = graphCaptures[`/src/assets/gitlens-case-study/captures/14-graph-v19.8.0-${themeId}.png`];
+  if (!capture) {
+    throw new Error(`Missing Commit Graph capture for ${themeId}`);
+  }
+  return capture.default;
+}
+
+const pictureSizes = '(width <= 800px) 100vw, 72vw';
+const [initialTheme] = previewThemes;
+const initialThemeStyle = `--section-background: ${initialTheme.background}; --section-foreground: ${initialTheme.foreground}`;
+
+const talks = [
+  {
+    href: 'https://www.youtube.com/watch?v=UYoteySeh9Y',
+    title: 'Git Essentials: Building Better Workflows with GitLens 16',
+    year: 2024,
+    image: talkEssentials,
+    sizes: pictureSizes,
+  },
+  {
+    href: 'https://www.youtube.com/watch?v=qzYJfJtB81U&t=6179s',
+    title: 'The Time Capsule: Code History Deciphered with GitLens',
+    year: 2023,
+    image: talkCapsule,
+    sizes: '(width <= 800px) 50vw, (aspect-ratio < 7 / 6) 60vw, 36vw',
+  },
+  {
+    href: 'https://www.youtube.com/watch?v=kkzpCHJdHls&t=5954s',
+    title: 'Whose Repo is it Anyway? Dueling Developer Perspectives on Mono v Multi-Repo',
+    year: 2023,
+    image: talkRepo,
+    sizes: '(width <= 800px) 50vw, (aspect-ratio < 7 / 6) 60vw, 36vw',
+  },
+];
 ---
 
-<BaseLayout bodyClass="page" isHome>
+<BaseLayout bodyClass="page page--home" isHome mode="dark" lockMode>
+  <HomeHeader slot="header" />
   <script>
     import '../scripts/home.ts';
   </script>
-  <!-- HERO -->
-  <section class="hero hero--connected">
-    <div class="meta hero__meta">
-      <span class="meta__section m1"><span class="dot"></span> <!--Available &mdash; Q3 / Q4 2026--></span>
-      <span class="meta__section m2">v.{site.build.version} // build {site.build.number}</span>
-      <span class="meta__section m3">Lat 26.12° N &mdash; Long 80.13° W</span>
-      <span class="meta__section m4">Index 01 of 04</span>
-    </div>
-    <div class="hero__main">
-      <div class="hero__content">
-        <div class="eyebrow-rule hero__eyebrow">
-          <span>[ 00 ] Portfolio</span>
-          <span class="rule eyebrow-rule__rule"></span>
-          <span>Engineering Leader &centerdot; Design Technologist</span>
-        </div>
-        <h1 class="hero__headline hero__headline--big"><span class="u-solo">Keith</span> Daulton</h1>
-        <p class="hero__intro">
-          <span>An engineering leader who makes things <em>people love to use</em></span>
+  <div class="landing" id="landing">
+    <div class="landing__backdrop" data-landing-backdrop></div>
+    <div class="landing__stage" data-landing-stage>
+      <section class="landing-hero" id="hero" data-landing-hero>
+        <h1 class="landing-hero__headline">
+          An engineering<br />leader who <br class="landing-hero__narrow" />makes <br
+            class="landing-hero__wide"
+          />things <br class="landing-hero__narrow" />people <br class="landing-hero__wide" />love <br
+            class="landing-hero__narrow"
+          />to use
+        </h1>
+        <p class="landing-hero__sub">
+          Fierce advocate for the people<br />building products, and<br />the people using them.
         </p>
-        <p class="hero__sub">
-          Fierce advocate for the people <strong>building products</strong> &mdash; and the people <strong
-            >using them</strong
-          >.
-        </p>
-      </div>
-      <div class="hero__canvas">
-        <d-hero-image class="hero__visual"></d-hero-image>
+      </section>
+      <d-brackets class="landing__brackets" aria-hidden="true"></d-brackets>
+    </div>
+    <div class="landing__way">
+      <div class="landing__pin">
+        <div class="landing__content" data-landing-content>
+          <WorkSection
+            id="language"
+            heading="One design language, for people and agents"
+            tone="theme"
+            picture="end"
+            style={initialThemeStyle}
+          >
+            <p>
+              I was one of GitLens’s first users. In 2022, its creator asked me to help build it. It had grown from one
+              engineer’s vision, and I brought design in as a discipline.
+            </p>
+            <p>
+              It started with one panel and its first few components. It became a full system, with colors that adapt to
+              any VS Code theme, including high contrast. Now it’s written down so agents can follow it too.
+            </p>
+            <p class="work__note">74M+ installs. 4M+ developers a day.</p>
+            <d-theme-picker class="theme-picker" pictures="theme-pictures" slot="end">
+              <fieldset class="theme-list">
+                <legend class="theme-list__legend">Try it: pick a theme.</legend>
+                <div class="theme-list__options">
+                  {
+                    previewThemes.map(theme => (
+                      <button
+                        type="button"
+                        class="theme-list__option"
+                        data-theme-id={theme.id}
+                        data-background={theme.background}
+                        data-foreground={theme.foreground}
+                        data-shown={theme === initialTheme ? '' : undefined}
+                        aria-pressed={theme === initialTheme ? 'true' : 'false'}
+                      >
+                        <BrandMark
+                          class="theme-list__mark"
+                          style={`--mark-blue: ${theme.markBlue}; --mark-red: ${theme.markRed}`}
+                        />
+                        {theme.name}
+                      </button>
+                    ))
+                  }
+                </div>
+              </fieldset>
+            </d-theme-picker>
+            <div class="work__picture work__picture--cover" id="theme-pictures" slot="picture">
+              {
+                previewThemes.map(theme => (
+                  <Image
+                    class="theme-picture"
+                    src={graphCapture(theme.id)}
+                    alt={`The GitLens Commit Graph in the ${theme.name} theme`}
+                    widths={[960, 1440, 1920, 2560]}
+                    sizes="(width <= 800px) 900px, max(72vw, 150vh)"
+                    loading={theme === initialTheme ? 'eager' : 'lazy'}
+                    data-theme-id={theme.id}
+                    data-shown={theme === initialTheme ? '' : undefined}
+                  />
+                ))
+              }
+            </div>
+          </WorkSection>
+
+          <WorkSection id="work" heading="From first setup to final cleanup" tone="night" picture="start">
+            <p>
+              In 2026, I set out with Eric, GitLens’s creator, and our PM to refine the workflow from end to end. Eric
+              and I worked out the first solutions together, and I led it from there.
+            </p>
+            <d-workflow-steps class="workflow" pictures="workflow-pictures" caption="workflow-caption" slot="end">
+              <ol class="workflow__steps">
+                {
+                  workflowSteps.map(step => (
+                    <li class="workflow__step" data-current={step.id === defaultStepId ? '' : undefined}>
+                      <button type="button" class="workflow__button">
+                        <span class="workflow__label">{step.label}</span>
+                      </button>
+                      <p class="workflow__caption">{step.caption}</p>
+                    </li>
+                  ))
+                }
+              </ol>
+            </d-workflow-steps>
+            <Fragment slot="picture">
+              <div class="work__picture workflow__pictures" id="workflow-pictures">
+                {
+                  workflowSteps.map(step => (
+                    <div class="workflow__picture" data-current={step.id === defaultStepId ? '' : undefined}>
+                      Picture goes here: {step.label}
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="workflow__live" id="workflow-caption" aria-live="polite"></p>
+            </Fragment>
+          </WorkSection>
+
+          <WorkSection id="ai-tools" heading="Teaching AI your web components" tone="black" picture="end">
+            <p>
+              AI agents kept rebuilding components that already existed. The answer was often sitting right there in the
+              project: the Custom Elements Manifest, which describes every component, what it does, and how to use it.
+              Why not make it accessible to agents?
+            </p>
+            <p>
+              So I built a VS Code extension that does just that. It finds the manifests in your code and your
+              dependencies, and gives them to whichever AI assistant you use. My team uses it to build GitLens.
+            </p>
+            <div class="get" slot="end">
+              <a
+                class="get__link get__link--primary"
+                href="https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai"
+              >
+                VS Code Marketplace
+                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+              </a>
+              <a class="get__link" href="https://open-vsx.org/extension/d13/vscode-web-components-ai">
+                Open VSX
+                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+              </a>
+              <p class="get__note">Free. Works with Copilot, Cursor, Claude Code, and more.</p>
+            </div>
+            <div class="work__picture work__picture--session" slot="picture">
+              <Image
+                src={aiTools}
+                alt="Copilot finding a component through Web Component AI Tools"
+                widths={[900, 1350, 1800]}
+                sizes="(width <= 800px) 135vw, 97vw"
+              />
+            </div>
+          </WorkSection>
+
+          <WorkSection id="chewy" heading="Prototypes real enough to ship" tone="red" picture="start">
+            <p>
+              Our team at Chewy already prototyped in code, but each prototype was its own small app with its own
+              made-up data. Once we needed full user flows, they had to work as one.
+            </p>
+            <p>
+              So I built the system that joined them. Separate mini-apps plugged into shared routing and state, all
+              running on realistic customers, addresses, pets, and vets generated from Chewy’s real data models.
+              Leadership reviewed them, and engineers built from them.
+            </p>
+            <p>
+              Cart and Checkout was one of the first where the prototype became the final design, and much of its code
+              went straight into production. It was Chewy’s first checkout to work on the web and inside the app, and it
+              cut the time to load the main content by about 55%.
+            </p>
+            <p class="work__end" slot="end">Technical lead, Design Technology, 2019–2022.</p>
+            <div class="work__picture work__picture--checkout" slot="picture">
+              <Image
+                src={checkout}
+                alt="Chewy’s checkout: shipping address, payment, and an order summary with three pet products"
+                widths={[640, 1224]}
+                sizes={pictureSizes}
+              />
+            </div>
+          </WorkSection>
+
+          <WorkSection id="ion" heading="Responsive design you could get your hands on" tone="blue" picture="end">
+            <p>
+              ion let marketers build web pages without writing code. Then came phones and tablets of every size, and no
+              single layout could fit them all.
+            </p>
+            <p>
+              So I reworked how layouts were built, right on the page. Drop a column into a row, and the others shifted
+              to fit. Pull a handle, and its neighbors adjusted. Then, for each screen size, you picked how the row
+              should look from a set of small pictures: side by side, stacked, two by two.
+            </p>
+            <p>More than ten years later, marketers still build pages in ion this way.</p>
+            <p class="work__end" slot="end">
+              ion served 300M+ requests a month for customers including Dell, DHL, Salesforce, and Aetna.
+            </p>
+            <div class="work__picture work__picture--cover work__picture--panel" slot="picture">
+              <Image
+                src={rowSettings}
+                alt="ion’s Responsive Row Settings panel open over a web page, with picture buttons for how a row is laid out at each of six screen sizes"
+                widths={[841]}
+                sizes={pictureSizes}
+              />
+            </div>
+          </WorkSection>
+
+          <div class="public-frame">
+            <WorkSection id="public" heading="In public" tone="light" picture="start">
+              <h3 class="public__heading">Talks at GitKon</h3>
+              <ul class="public__list">
+                {
+                  talks.map((talk, i) => (
+                    <li>
+                      <a href={talk.href} data-talk={i + 1}>{talk.title}</a> {talk.year}
+                    </li>
+                  ))
+                }
+              </ul>
+              <h3 class="public__heading">Open source</h3>
+              <ul class="public__list">
+                <li><a href="https://github.com/gitkraken/vscode-gitlens">GitLens</a></li>
+                <li><a href="https://github.com/d13/vscode-web-components-ai">Web Component AI Tools</a></li>
+                <li><a href="https://github.com/d13/d13.github.io">This website</a></li>
+              </ul>
+              <p class="public__end" slot="end">
+                I also contribute to the tools I use, including the <a
+                  href="https://github.com/estruyf/vscode-community-ui-toolkit">VS Code Community UI Toolkit</a
+                >, <a href="https://github.com/SassDoc/sassdoc">SassDoc</a>, and <a
+                  href="https://github.com/alvarotrigo/fullPage.js">fullPage.js</a
+                >.
+              </p>
+              <div class="talks" slot="picture">
+                {
+                  talks.map((talk, i) => (
+                    <a class="talks__card" href={talk.href} data-talk={i + 1}>
+                      <Image src={talk.image} alt={`Watch ${talk.title}`} widths={[640, 1280]} sizes={talk.sizes} />
+                    </a>
+                  ))
+                }
+              </div>
+            </WorkSection>
+          </div>
+
+          <section class="scenic" id="story" aria-labelledby="story-heading">
+            <h2 class="scenic__headline" id="story-heading">I took the scenic route</h2>
+            <div class="scenic__copy">
+              <p>
+                I wanted to be an artist like my grandmother, and she had me at a canvas by the time I was five. Later,
+                so I could switch high schools to wrestle, I joined a computer animation class, which drove me to
+                digital art and design.
+              </p>
+              <p>
+                I wanted colleges to see my work online, so I taught myself to build a website from the back of our
+                modem’s manual. Little did I know that portfolio website would lead to a 25+ year career building tools
+                and applications, from design to engineering.
+              </p>
+              <p>
+                Today I lead the GitLens team: four engineers in three countries and a swarm of agents, building for
+                more than 4 million developers a day. I still design and write code.
+              </p>
+              <p>
+                When I’m unplugged, you’ll find me crafting cider, mead, or hot sauce. Whatever it is, I’m happiest when
+                I’m figuring something out.
+              </p>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
-  </section>
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <header class="section__header">
-      <hgroup class="section__header-row">
-        <p class="eyebrow section__index">[ 01 ] About</p>
-        <h2 class="section__headline">Engineer<br />+ Designer.</h2>
-        <p class="section__lede">
-          Two-decade veteran of UI engineering, design systems and developer tools. Hands-on, opinionated, kind.
+    <section class="connect" id="connect" aria-labelledby="connect-heading" data-landing-connect>
+      <BrandMark class="connect__mark" />
+      <h2 class="connect__headline" id="connect-heading">Let me know what I can do for you</h2>
+      <div class="connect__copy">
+        <p>
+          Based in South Florida, remote-first. If you’re building something and think I could help, I’d like to hear
+          about it.
         </p>
-      </hgroup>
-    </header>
-    <div class="section__body">
-      <div class="manifesto">
-        <blockquote class="manifesto__quote">
-          I build the <em>tools</em> that build the things<br />people love to use &mdash; and lead the <em>teams</em
-          ><br />that ship them.
-        </blockquote>
-
-        <div class="manifesto__stats">
-          <div class="stat">
-            <span class="stat__value">20<small>+</small></span>
-            <span class="eyebrow stat__label">Years shipping UI</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value">60M<small>+</small></span>
-            <span class="eyebrow stat__label">GitLens installs</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value">10<small>+</small></span>
-            <span class="eyebrow stat__label">Years of technical leadership</span>
-          </div>
-        </div>
-        <div class="manifesto__detail">
-          <p>
-            <strong>A hands-on leader</strong> in interface development and design. Over twenty-plus years I've built across
-            developer tools, design systems, component libraries, e-commerce, and marketing content &mdash; including <strong
-              >Chewy's Chirp design system</strong
-            >, <strong>Spirit Airlines'</strong> booking experience, and the <strong>GitLens</strong> extension for VS Code.
-          </p>
-          <p>
-            I build systems that bring <strong>cohesion and accessibility</strong> for every &mdash; documentation, tokens,
-            code &mdash; that engineering teams <strong>love to build with</strong>.
-          </p>
-        </div>
+        <p>Icebreaker: ask me about my homebrewing hobby!</p>
       </div>
-    </div>
-  </section>
-  <!-- STORY -->
-  <section class="section" id="story">
-    <header class="section__header">
-      <hgroup class="section__header-row">
-        <p class="eyebrow section__index">[ 02 ] The Story</p>
-        <h2 class="section__headline">Taking the<br /> Scenic Route</h2>
-        <p class="section__lede">The long way around &mdash; art to engineering, by way of everything in between.</p>
-      </hgroup>
-    </header>
-    <div class="section__body">
-      <div class="story-tease">
-        <p class="story-tease__lede">
-          For over twenty years, I was set on becoming an artist. A self-taught tool for putting my art portfolio online
-          set me on a path I never saw coming — and every lens I picked up along the way is still in the work today.
-        </p>
-
-        <aside class="story-tease__chapters">
-          <h3 class="eyebrow story-tease__label">Chapters</h3>
-          <div class="story-tease__chapter">
-            <span class="sub">01</span>
-            <div>
-              <strong>Art</strong>
-              <small>Acrylic painting to computer animation.</small>
-            </div>
-          </div>
-          <div class="story-tease__chapter">
-            <span class="sub">02</span>
-            <div>
-              <strong>Design</strong>
-              <small>From hobby to a dotcom career.</small>
-            </div>
-          </div>
-          <div class="story-tease__chapter">
-            <span class="sub">03</span>
-            <div>
-              <strong>Engineering</strong>
-              <small>From designer who codes to developer.</small>
-            </div>
-          </div>
-          <div class="story-tease__chapter">
-            <span class="sub">04</span>
-            <div>
-              <strong>Entreprenuer</strong>
-              <small>Early startups, many hats, being scrappy.</small>
-            </div>
-          </div>
-          <div class="story-tease__chapter">
-            <span class="sub">05</span>
-            <div>
-              <strong>Leadership</strong>
-              <small>People just started turning to me.</small>
-            </div>
-          </div>
-        </aside>
-
-        <!-- <nav class="nav-bigass story-tease__cta">
-          <a class="nav-bigass__link" href="story.html">Read the full story</a>
-        </nav> -->
-        <nav class="nav-bigass story-tease__cta">
-          <span class="nav-bigass__link">Full story soon</span>
-        </nav>
-      </div>
-    </div>
-  </section>
-  <!-- WORK -->
-  <section class="section" id="work">
-    <header class="section__header">
-      <hgroup class="section__header-row">
-        <p class="eyebrow section__index">[ 03 ] Selected Projects</p>
-        <h2 class="section__headline">Thinking,<br />made tangible.</h2>
-        <p class="section__lede">Different problems, different stacks — all I'm proud of.</p>
-      </hgroup>
-    </header>
-    <div class="section__body">
-      <div class="cases">
-        <a
-          class="case-card"
-          href="https://help.gitkraken.com/gitlens/gitlens-release-notes-current/#version-18-0"
-          target="_blank"
-          rel="noopener"
-        >
-          <div class="case-card__head">
-            <span class="case-card__num">01</span>
-            <span class="sub case-card__tag">Product Leadership<br />GitLens · 2026</span>
-          </div>
-          <h3 class="case-card__title">The Commit Graph, Now a Workbench.</h3>
-          <p class="case-card__thesis">
-            GitLens 18 turns the Commit Graph from a place you read history into a place you work &mdash; inspect,
-            review, compose, and commit without leaving it. AI coding agents now first-class: live session status, an
-            agent activity map, and a Kanban board for the work your agents are doing, all inside the IDE.
-          </p>
-          <div class="case-card__foot">
-            <span class="case-card__metric">4M+<small class="eyebrow">daily users · Shipped May 2026</small></span>
-            <span class="case-card__arrow">→</span>
-          </div>
-        </a>
-
-        <button type="button" class="case-card" command="show-modal" commandfor="case-dialog-02">
-          <div class="case-card__head">
-            <span class="case-card__num">02</span>
-            <span class="sub case-card__tag">Design Engineering<br />Chewy · 2021</span>
-          </div>
-          <h3 class="case-card__title">Chewy's First Hybrid Experience.</h3>
-          <p class="case-card__thesis">
-            Embedded with the Cart and Checkout teams to ship Chewy's first hybrid experience &mdash; a web surface that
-            knew when it was running inside the native app and adapted to match, down to the app's dark mode. Close,
-            daily collaboration between design and engineering, built directly in code.
-          </p>
-          <div class="case-card__foot">
-            <span class="case-card__metric">Web · iOS · Android<small class="eyebrow">Platforms · same app</small></span
-            >
-            <span class="case-card__arrow">→</span>
-          </div>
-        </button>
-
-        <button type="button" class="case-card" command="show-modal" commandfor="case-dialog-03">
-          <div class="case-card__head">
-            <span class="case-card__num">03</span>
-            <span class="sub case-card__tag">Design Systems<br />Chewy · 2021-22</span>
-          </div>
-          <h3 class="case-card__title">A design system as a product.</h3>
-          <p class="case-card__thesis">
-            Treating Chirp like an internal SaaS &mdash; with docs, releases, support, and real customers (the engineers
-            shipping on top) &mdash; turned a style guide into infrastructure the whole org would defend.
-          </p>
-          <div class="case-card__foot">
-            <span class="case-card__metric"
-              >React · Vue · Design Tokens<small class="eyebrow">v1 TO v3 · still standing</small></span
-            >
-            <span class="case-card__arrow">→</span>
-          </div>
-        </button>
-
-        <a class="case-card" href="https://github.com/d13/vscode-web-components-ai" target="_blank" rel="noopener">
-          <div class="case-card__head">
-            <span class="case-card__num">04</span>
-            <span class="sub case-card__tag">Web Components · AI / MCP <br />Open-source · 2025</span>
-          </div>
-          <h3 class="case-card__title">Teaching AI your Web Components.</h3>
-          <p class="case-card__thesis">
-            Supercharging your AI coding assistants with web component information from your workspace and dependencies.
-            Generate accurate component code using your actual custom elements, properties, and APIs.
-          </p>
-          <div class="case-card__foot">
-            <span class="case-card__metric"
-              >VS Code · Open VSX<small class="eyebrow">Extension · Custom Elements · AI Agents</small></span
-            >
-            <span class="case-card__arrow">→</span>
-          </div>
-        </a>
-      </div>
-
-      <dialog id="case-dialog-02" class="dialog" closedby="any" aria-labelledby="case-dialog-02-title">
-        <header class="dialog__header">
-          <p class="eyebrow">[ 02 ] Design Engineering · Chewy · 2021</p>
-          <button type="button" class="close dialog__close" command="close" commandfor="case-dialog-02">Close ×</button>
-        </header>
-        <div class="dialog__body">
-          <figure>
-            <img src="media/portfolio/chewy-checkout.png" alt="" />
-            <figcaption>
-              <strong id="case-dialog-02-title">Chewy's first hybrid mobile-first experience.</strong>
-              The website detected the native app and adapted to it — matching its light or dark mode through a UA-string
-              handshake, the company's first design-system-level dark mode. Three platform firsts in one surface: mobile-first,
-              native-web hybrid, and dark mode.
-            </figcaption>
-          </figure>
-        </div>
-      </dialog>
-
-      <dialog id="case-dialog-03" class="dialog" closedby="any" aria-labelledby="case-dialog-03-title">
-        <header class="dialog__header">
-          <p class="eyebrow">[ 03 ] Design Systems · Chewy · 2021-22</p>
-          <button type="button" class="close dialog__close" command="close" commandfor="case-dialog-03">Close ×</button>
-        </header>
-        <div class="dialog__body">
-          <figure>
-            <img src="media/portfolio/chirp-react-storybook.png" alt="" />
-            <figcaption>
-              <strong id="case-dialog-03-title">A design system as a product.</strong>
-              Chirp's component library in Storybook &mdash; one of four instances spanning legacy and modern Vue and React.
-              Treating the design system like an internal product meant real documentation, real releases, and real customers:
-              the engineers shipping on top of it.
-            </figcaption>
-          </figure>
-        </div>
-      </dialog>
-
-      <!-- <nav class="nav-bigass story-tease__cta">
-        <a class="nav-bigass__link" href="work.html">See all case studies</a>
-      </nav> -->
-    </div>
-  </section>
-  <!-- CONNECT -->
-  <section class="section" id="connect">
-    <header class="section__header">
-      <hgroup class="section__header-row">
-        <p class="section__index eyebrow">[ 04 ] Connect</p>
-        <h2 class="section__headline">Let's talk<br />shop.</h2>
-        <p class="section__lede">
-          Engineering leadership, design systems, developer experience &mdash; or just to say hi.
-        </p>
-      </hgroup>
-    </header>
-    <div class="section__body">
-      <div class="contact">
-        <div class="contact__head">
-          <h3 class="contact__headline">Let me know<br />what I can <em>do</em><br />for you.</h3>
-          <p>
-            Based in South Florida, remote-first. If you're building something and think I could help, I'd like to hear
-            about it.
-          </p>
-          <p>Icebreaker: Ask me about my homebrewing hobby!</p>
-        </div>
-        <div class="contact__actions">
-          <a class="contact__btn" href="mailto:kdaulton@gmail.com">
-            <span>
-              Email
-              <span class="sub">kdaulton@gmail.com</span>
-            </span>
-            <span class="arr">→</span>
+      <ul class="connect__links">
+        <li>
+          <a class="connect__link" href="mailto:kdaulton@gmail.com">
+            <b class="connect__name">Email</b><span class="connect__address">kdaulton@gmail.com</span>
           </a>
-          <a class="contact__btn" href="https://www.linkedin.com/in/keithdaulton" target="_blank" rel="noopener">
-            <span>
-              LinkedIn
-              <span class="sub">linkedin.com/in/keithdaulton</span>
-            </span>
-            <span class="arr">↗</span>
+        </li>
+        <li>
+          <a class="connect__link" href="https://www.linkedin.com/in/keithdaulton">
+            <b class="connect__name">LinkedIn</b><span class="connect__address">/in/keithdaulton</span>
           </a>
-          <a class="contact__btn" href="https://github.com/d13" target="_blank" rel="noopener">
-            <span>
-              GitHub
-              <span class="sub">github.com/d13</span>
-            </span>
-            <span class="arr">↗</span>
+        </li>
+        <li>
+          <a class="connect__link" href="https://github.com/d13">
+            <b class="connect__name">GitHub</b><span class="connect__address">/d13</span>
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
+        </li>
+      </ul>
+    </section>
+  </div>
 </BaseLayout>
