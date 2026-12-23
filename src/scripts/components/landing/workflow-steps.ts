@@ -91,12 +91,15 @@ export class WorkflowSteps extends LitElement {
   private readonly reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   private subscriptions: Disposable[] = [];
   private resizeObserver?: ResizeObserver;
+  private nearbyObserver?: IntersectionObserver;
   private steps: HTMLElement[] = [];
   private buttons: HTMLElement[] = [];
   private labels: HTMLElement[] = [];
   private panels: HTMLElement[] = [];
   private gallery?: HTMLElement;
   private current = 0;
+  private shown = 0;
+  private pictureRequest = 0;
   private glideRequest = 0;
   private slidingTo?: number;
   private slideTimer = 0;
@@ -130,6 +133,16 @@ export class WorkflowSteps extends LitElement {
         this.focused = undefined;
       }),
     ]);
+    this.subscriptions.push(on(this, 'pointerenter', this.preload), on(this, 'focusin', this.preload));
+    this.nearbyObserver = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          this.preload();
+        }
+      },
+      { rootMargin: '100%' },
+    );
+    this.nearbyObserver.observe(this);
     if (this.gallery) {
       this.subscriptions.push(on(this.gallery, 'scroll', this.onSwipe, { passive: true }));
     }
@@ -147,9 +160,20 @@ export class WorkflowSteps extends LitElement {
     this.subscriptions = [];
     this.phone.removeEventListener('change', this.onLayoutChange);
     this.resizeObserver?.disconnect();
+    this.nearbyObserver?.disconnect();
     cancelAnimationFrame(this.glideRequest);
     clearTimeout(this.slideTimer);
   }
+
+  private readonly preload = (): void => {
+    this.nearbyObserver?.disconnect();
+    for (const panel of this.panels) {
+      const image = panel.querySelector('img');
+      if (image) {
+        image.loading = 'eager';
+      }
+    }
+  };
 
   private readonly onLayoutChange = (): void => {
     this.settle();
@@ -177,7 +201,6 @@ export class WorkflowSteps extends LitElement {
   }
 
   private select(index: number, animate: boolean): void {
-    const previous = this.current;
     const labelHeights = this.labels.map(label => label.getBoundingClientRect().height);
     const from = { along: this.along, openness: this.openness };
 
@@ -190,7 +213,7 @@ export class WorkflowSteps extends LitElement {
       step.toggleAttribute('data-current', i === index);
       this.buttons[i].setAttribute('aria-pressed', String(i === index));
     });
-    this.showPicture(previous, index, animate);
+    void this.showPicture(index, animate);
 
     const live = document.getElementById(this.caption);
     if (live) {
@@ -243,20 +266,32 @@ export class WorkflowSteps extends LitElement {
     });
   }
 
-  private showPicture(previous: number, index: number, animate: boolean): void {
+  private async showPicture(index: number, animate: boolean): Promise<void> {
+    const request = ++this.pictureRequest;
+    const image = this.panels[index].querySelector('img');
+    if (animate && !this.phone.matches && image) {
+      image.loading = 'eager';
+      await image.decode().catch(() => undefined);
+      if (request !== this.pictureRequest) {
+        return;
+      }
+    }
+
+    const previous = this.shown;
+    const wipes = animate && !this.phone.matches && previous !== index;
+    this.shown = index;
     this.panels.forEach((panel, i) => {
       panel.toggleAttribute('data-current', i === index);
-      panel.toggleAttribute('data-leaving', animate && !this.phone.matches && i === previous && i !== index);
+      panel.toggleAttribute('data-leaving', wipes && i === previous);
     });
-
-    if (!animate || previous === index || this.phone.matches) {
+    if (!wipes) {
       return;
     }
-    void wipeIn(this.panels[index]).then(() => {
-      if (this.current === index) {
-        this.panels[previous].removeAttribute('data-leaving');
-      }
-    });
+
+    await wipeIn(this.panels[index]);
+    if (request === this.pictureRequest) {
+      this.panels[previous].removeAttribute('data-leaving');
+    }
   }
 
   private slideTo(index: number, behavior: ScrollBehavior): void {
