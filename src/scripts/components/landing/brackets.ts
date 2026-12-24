@@ -220,6 +220,8 @@ export class Brackets extends LitElement {
       this.arrivingAt = undefined;
     };
     this.subscriptions.push(
+      // KEEP: the browser's own smooth scroll to the hash can still move the page after our instant one.
+      on(window, 'scroll', this.holdArrival, { passive: true }),
       on(window, 'wheel', release, { passive: true }),
       on(window, 'touchstart', release, { passive: true }),
       on(window, 'pointerdown', release),
@@ -230,11 +232,11 @@ export class Brackets extends LitElement {
     });
   }
 
-  private holdArrival(): void {
+  private readonly holdArrival = (): void => {
     if (this.staged && this.arrivingAt) {
       window.scrollTo({ top: this.scrollPositionOf(this.arrivingAt), behavior: 'instant' });
     }
-  }
+  };
 
   private get staged(): boolean {
     return this.landing.hasAttribute('data-staged');
