@@ -21,6 +21,7 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 .
 ├─ astro.config.mjs        # site URL, static output, vite tweaks
 ├─ tsconfig.json           # extends astro/strict, retains experimentalDecorators
+├─ .claude/skills/         # agent skills: modern-css, a11y-audit, a11y-flow-audit
 ├─ public/                 # passthrough assets (media, meta, favicon, manifest)
 ├─ src/
 │  ├─ data/
@@ -93,6 +94,7 @@ To use the compound config, start Chrome with `--remote-debugging-port=9222` or 
 - **Routing.** File-based. `/` is the primary surface; in-page nav uses section anchors (`#language` for Work, `#story` for About, `#connect`).
 - **Locked copy.** All landing page text in `index.astro` and `src/data/home.ts` is approved word for word. Treat as data, not copy.
 - **Accessibility.** Skip-links at the top of every page. Custom elements declare `aria-hidden` where they are decorative. The landing page must stay complete with reduced motion and without JavaScript.
+- **Agent skills.** Use `modern-css` for any CSS change, `a11y-audit` for one component or folder, and `a11y-flow-audit` for a whole page. The audits write to `.work/audits/`, which is git-ignored. Each skill has a `REFRESH.md` for its browser-support or spec data.
 - **Comments**: write none by default. Never describe this repo's code in a comment, and delete such comments in the code you change. An added comment is one short line (two at most) and carries one of four tags: `HACK:` (don't copy this), `KEEP:` (don't simplify this — state the constraint), `SEE:` (a fact from outside the repo, with its source) or `TODO:` (a gap outside the task). Never rely on a comment to learn what code does — read the code.
 
 ## Common gotchas
