@@ -49,5 +49,7 @@ export function watchLandingHeader(): void {
   on(document, 'd-landing-theme', update);
   on(window, 'scroll', update, { passive: true });
   on(window, 'resize', update);
+  new MutationObserver(update).observe(document.documentElement, { attributeFilter: ['data-scheme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', update);
   update();
 }

@@ -60,40 +60,40 @@
     /* Accent: Mix (default — no attribute or data-accent='mix') */
     --color-accent-01: var(--color-raw-red-50);
     --color-accent-02: var(--color-raw-blue-50);
+    --color-accent-02-deep: var(--color-raw-blue-40);
+    --color-accent-02-bright: var(--color-raw-blue-60);
   }
 
   /* Accent: Red */
   :where([data-accent='red']) {
     --color-accent-01: var(--color-raw-red-50);
     --color-accent-02: var(--color-raw-red-50);
+    --color-accent-02-deep: var(--color-raw-red-40);
+    --color-accent-02-bright: var(--color-raw-red-60);
   }
 
   /* Accent: Blue */
   :where([data-accent='blue']) {
     --color-accent-01: var(--color-raw-blue-50);
     --color-accent-02: var(--color-raw-blue-50);
+    --color-accent-02-deep: var(--color-raw-blue-40);
+    --color-accent-02-bright: var(--color-raw-blue-60);
   }
 }
 
 @layer props.color {
   :root {
-    --color-section-night-background: var(--color-raw-neutral-10);
-    --color-section-night-foreground: var(--color-raw-neutral-90);
     --color-section-black-background: #000;
     --color-section-black-foreground: var(--color-raw-neutral-90);
     --color-section-red-background: var(--color-raw-red-40);
     --color-section-red-foreground: #fff;
     --color-section-blue-background: var(--color-raw-blue-40);
     --color-section-blue-foreground: #fff;
-    --color-section-light-background: var(--color-raw-neutral-95);
-    --color-section-light-foreground: var(--color-raw-neutral-10);
     --color-section-quiet-foreground: var(--color-raw-neutral-80);
     --color-section-session-background: #252525;
     --color-section-page-background: #fff;
     --color-button-primary-background: var(--color-raw-blue-50);
     --color-button-primary-foreground: #fff;
-    --color-graph-line: var(--color-raw-neutral-70);
-    --color-graph-trunk: var(--color-raw-neutral-90);
     --color-graph-branch: var(--color-raw-mark-blue);
     --color-graph-agent: var(--color-raw-red-50);
   }
@@ -111,6 +111,7 @@
     --color-end-background: var(--color-raw-neutral-10);
     --color-end-foreground: var(--color-raw-neutral-90);
     --color-end-rule: var(--color-raw-neutral-20);
+    --color-end-quiet-foreground: var(--color-raw-neutral-60);
     --color-deemphasize-foreground: var(--color-raw-neutral-50);
     --color-link-foreground: var(--color-raw-blue-50);
     --color-link-hover-foreground: var(--color-raw-blue-40);
@@ -123,6 +124,14 @@
     --color-card-hover-foreground: var(--color-min);
     --color-card-hover-background: var(--color-max);
     --color-card-hover-num-foreground: var(--color-accent-02);
+    --color-section-base-background: var(--color-raw-neutral-95);
+    --color-section-base-foreground: var(--color-raw-neutral-10);
+    --color-section-base-quiet-foreground: var(--color-raw-neutral-40);
+    --color-section-inverse-background: var(--color-raw-neutral-10);
+    --color-section-inverse-foreground: var(--color-raw-neutral-90);
+    --color-section-inverse-hover-foreground: var(--color-accent-02-bright);
+    --color-graph-line: var(--color-raw-neutral-40);
+    --color-graph-trunk: var(--color-raw-neutral-20);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -139,6 +148,7 @@
       --color-end-background: var(--color-min);
       --color-end-foreground: var(--color-raw-neutral-80);
       --color-end-rule: var(--color-raw-neutral-10);
+      --color-end-quiet-foreground: var(--color-raw-neutral-50);
       --color-deemphasize-foreground: var(--color-raw-neutral-50);
       --color-link-foreground: var(--color-raw-blue-60);
       --color-link-hover-foreground: var(--color-raw-blue-50);
@@ -151,6 +161,14 @@
       --color-card-hover-foreground: var(--color-min);
       --color-card-hover-background: var(--color-max);
       --color-card-hover-num-foreground: var(--color-accent-02);
+      --color-section-base-background: var(--color-raw-neutral-10);
+      --color-section-base-foreground: var(--color-raw-neutral-90);
+      --color-section-base-quiet-foreground: var(--color-raw-neutral-80);
+      --color-section-inverse-background: var(--color-raw-neutral-95);
+      --color-section-inverse-foreground: var(--color-raw-neutral-10);
+      --color-section-inverse-hover-foreground: var(--color-accent-02-deep);
+      --color-graph-line: var(--color-raw-neutral-70);
+      --color-graph-trunk: var(--color-raw-neutral-90);
     }
   }
 
@@ -168,6 +186,7 @@
     --color-end-background: var(--color-min);
     --color-end-foreground: var(--color-raw-neutral-80);
     --color-end-rule: var(--color-raw-neutral-10);
+    --color-end-quiet-foreground: var(--color-raw-neutral-50);
     --color-link-foreground: var(--color-raw-blue-60);
     --color-link-hover-foreground: var(--color-raw-blue-50);
     --color-link-visited-foreground: color-mix(in srgb, var(--color-raw-blue-60) 65%, var(--color-raw-red-60));
@@ -179,5 +198,13 @@
     --color-card-hover-foreground: var(--color-min);
     --color-card-hover-background: var(--color-max);
     --color-card-hover-num-foreground: var(--color-accent-02);
+    --color-section-base-background: var(--color-raw-neutral-10);
+    --color-section-base-foreground: var(--color-raw-neutral-90);
+    --color-section-base-quiet-foreground: var(--color-raw-neutral-80);
+    --color-section-inverse-background: var(--color-raw-neutral-95);
+    --color-section-inverse-foreground: var(--color-raw-neutral-10);
+    --color-section-inverse-hover-foreground: var(--color-accent-02-deep);
+    --color-graph-line: var(--color-raw-neutral-70);
+    --color-graph-trunk: var(--color-raw-neutral-90);
   }
 }

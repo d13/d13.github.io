@@ -15,7 +15,7 @@ All visual decisions ladder up to tokens declared in the `props.*` layer files u
 
 The Adobe Fonts kit stylesheet (`use.typekit.net/dmv6mus.css`) is loaded via `<link>` in `BaseLayout`'s head — not `@import` — so the preload scanner finds it early.
 
-Theme switching is intent-driven via `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `auto` honours `prefers-color-scheme`. `<d-modes-menu>` in the header sets both attributes and persists them to `localStorage` (`d13:scheme`, `d13:accent`); an inline head script in `BaseLayout` re-applies persisted values before first paint.
+Theme switching is intent-driven via `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `auto` honours `prefers-color-scheme`. `<d-modes-menu>` in the header sets both attributes and persists them to `localStorage` (`d13:scheme`, `d13:accent`); an inline head script in `BaseLayout` re-applies persisted values before first paint. On `/`, `--color-section-base-*` and `--color-section-inverse-*` swap with the scheme. The accent colors content: `<em>` in the story and contact headlines, link hovers and the Modes square. The logo and brackets are always blue and red, so the hero has no accent.
 
 ### Motion tokens
 
@@ -90,7 +90,7 @@ The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` componen
 ### Layouts (`src/layouts/*.astro`)
 
 - `CaseStudyLayout` — one-off case studies, with their own header and tokens.
-- `BaseLayout` — everything else. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `bodyClass`, `mode` (initial `data-scheme`), `lockMode` (ignore the visitor's stored scheme), `isHome` (footer links as in-page anchors). The head carries meta/OG tags, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
+- `BaseLayout` — everything else. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `bodyClass`, `mode` (initial `data-scheme`, until the visitor picks one), `isHome` (footer links as in-page anchors). The head carries meta/OG tags, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
 
 ### Web components (`src/scripts/components/`)
 
@@ -103,7 +103,7 @@ The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` componen
 | `<d-modes-menu>`     | `modes-menu.ts`                                  | Scheme/accent picker. Light-DOM Lit + native popover; persists to `localStorage`.  |
 | `<d-icon-library>`   | `icons/icon-library.ts`                          | Named-icon renderer. **Currently unreferenced by any page** — kept for future use. |
 
-Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `home.ts` registers `<d-brackets>`, `<d-theme-picker>` and `<d-workflow-steps>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
+Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `home.ts` registers `<d-modes-menu>`, `<d-brackets>`, `<d-theme-picker>` and `<d-workflow-steps>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
 
 ## Accessibility conventions
 

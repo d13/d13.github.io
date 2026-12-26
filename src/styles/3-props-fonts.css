@@ -30,6 +30,12 @@
     --font-weight-bold: 700;
     --font-weight-bolder: 800;
     --font-weight-heading: 842;
+    --font-weight-on-dark-base: 300;
+    --font-weight-on-dark-bold: 680;
+    --font-weight-on-dark-heading: 800;
+    --font-weight-inverse-base: 300;
+    --font-weight-inverse-bold: 680;
+    --font-weight-inverse-heading: 800;
 
     /* Acumin Variable wdth axis (range 50–115; 100 = normal). Drives the
        condensed display look that Proxima Nova Condensed used to provide.
@@ -48,6 +54,9 @@
       --font-weight-bold: 680;
       --font-weight-bolder: 740;
       --font-weight-heading: 800;
+      --font-weight-inverse-base: 350;
+      --font-weight-inverse-bold: 700;
+      --font-weight-inverse-heading: 842;
     }
   }
 
@@ -56,6 +65,9 @@
     --font-weight-bold: 680;
     --font-weight-bolder: 740;
     --font-weight-heading: 800;
+    --font-weight-inverse-base: 350;
+    --font-weight-inverse-bold: 700;
+    --font-weight-inverse-heading: 842;
   }
 }
 

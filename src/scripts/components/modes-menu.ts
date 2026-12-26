@@ -48,7 +48,7 @@ export class ModesMenu extends LitElement {
         aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.onTriggerClick}
       >
-        <span class="dot"></span>Modes
+        <span class="dot"></span><span class="modes-trigger__label">Modes</span>
       </button>
       <div
         class="modes-popover"

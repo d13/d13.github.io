@@ -3,6 +3,7 @@
     position: absolute;
     z-index: var(--elevation-popover);
     padding: var(--spacing-xs) var(--spacing-sm);
+    color: var(--color-primary-foreground);
     outline-offset: calc(-1 * var(--size-rule-heavy));
     background: var(--color-primary-background);
   }
@@ -191,6 +192,7 @@
   .modes-group__legend {
     padding: 0;
     margin-block-end: var(--spacing-xs);
+    color: var(--color-primary-foreground);
   }
 }
 
@@ -577,6 +579,7 @@
 
   .footer {
     --color-rule: var(--color-end-rule);
+    --color-deemphasize-foreground: var(--color-end-quiet-foreground);
 
     position: relative;
     padding: var(--spacing-2xl) var(--spacing-gutter) var(--spacing-xl);
@@ -975,12 +978,12 @@
       z-index: 0;
       display: block;
       block-size: 100lvh;
-      background: var(--color-section-night-background);
+      background: var(--color-section-base-background);
       transition: background-color var(--motion-duration-3) var(--motion-ease-out);
     }
 
     .landing__backdrop[data-finale] {
-      background: var(--color-section-black-background);
+      background: var(--color-min);
     }
 
     .landing__stage {
@@ -1032,8 +1035,8 @@
     padding-inline: var(--landing-gutter);
     margin-block-end: calc(var(--landing-header-height) * -1);
     font-size: 18px;
-    color: var(--header-foreground, var(--color-section-night-foreground));
-    background-color: var(--header-background, var(--color-section-night-background));
+    color: var(--header-foreground, var(--color-section-base-foreground));
+    background-color: var(--header-background, var(--color-section-base-background));
     transition:
       color var(--motion-duration-3) var(--motion-ease-out),
       background-color var(--motion-duration-3) var(--motion-ease-out),
@@ -1049,16 +1052,39 @@
       text-decoration: none;
     }
 
-    :focus-visible {
+    > :focus-visible,
+    a:focus-visible,
+    .modes-trigger:focus-visible {
       outline-color: currentcolor;
     }
 
-    @media (width <= 480px) {
+    .modes-trigger {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-block-size: var(--landing-target);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .dot {
+      border: var(--size-rule) solid currentcolor;
+    }
+
+    @media (width <= 600px) {
       font-size: 16px;
 
       a {
         gap: 8px;
       }
+
+      .modes-trigger {
+        justify-content: center;
+        min-inline-size: 24px;
+      }
+    }
+
+    @media (width < 412px) {
+      font-size: 15px;
     }
   }
 
@@ -1069,7 +1095,7 @@
       translate var(--motion-duration-2) var(--motion-ease-out);
   }
 
-  .landing-header[data-away]:not(:has(:focus-visible)) {
+  .landing-header[data-away]:not(:has(:focus-visible, [aria-expanded='true'])) {
     translate: 0 -100%;
   }
 
@@ -1086,12 +1112,12 @@
   .landing-header__name {
     white-space: nowrap;
 
-    @media (width < 380px) {
+    @media (width < 390px) {
       display: none;
     }
   }
 
-  :is(.landing-header__name, .landing-header__nav a) {
+  :is(.landing-header__name, .landing-header__nav a, .landing-header .modes-trigger__label) {
     position: relative;
 
     &::after {
@@ -1109,18 +1135,26 @@
 
   :is(
     .landing-header__brand:is(:hover, :focus-visible) .landing-header__name,
-    .landing-header__nav a:is(:hover, :focus-visible)
+    .landing-header__nav a:is(:hover, :focus-visible),
+    .landing-header .modes-trigger:is(:hover, :focus-visible) .modes-trigger__label
   )::after {
     transform-origin: 0 50%;
     scale: 1;
+  }
+
+  @media (width <= 600px) {
+    .landing-header .modes-trigger__label {
+      position: absolute;
+      clip-path: inset(50%);
+    }
   }
 
   .landing-header__nav {
     display: flex;
     gap: 28px;
 
-    @media (width <= 480px) {
-      gap: 16px;
+    @media (width <= 600px) {
+      gap: 10px;
     }
   }
 
@@ -1131,7 +1165,7 @@
     place-content: center;
     block-size: 100svh;
     padding-block-start: 4svh;
-    color: var(--color-section-night-foreground);
+    color: var(--color-section-base-foreground);
     text-align: center;
   }
 
@@ -1186,9 +1220,18 @@
     }
   }
 
-  .work--night {
-    --section-background: var(--color-section-night-background);
-    --section-foreground: var(--color-section-night-foreground);
+  /* KEEP: these stay dark in every scheme, so they need the lighter weights in every scheme. */
+  :is(.work--theme, .work--black, .work--red, .work--blue) {
+    --font-weight-base: var(--font-weight-on-dark-base);
+    --font-weight-bold: var(--font-weight-on-dark-bold);
+    --font-weight-heading: var(--font-weight-on-dark-heading);
+
+    font-weight: var(--font-weight-base);
+  }
+
+  .work--base {
+    --section-background: var(--color-section-base-background);
+    --section-foreground: var(--color-section-base-foreground);
   }
 
   .work--black {
@@ -1206,12 +1249,12 @@
     --section-foreground: var(--color-section-blue-foreground);
   }
 
-  .work--light {
-    --section-background: var(--color-section-light-background);
-    --section-foreground: var(--color-section-light-foreground);
-    --font-weight-base: 350;
-    --font-weight-bold: 700;
-    --font-weight-heading: 842;
+  .work--inverse {
+    --section-background: var(--color-section-inverse-background);
+    --section-foreground: var(--color-section-inverse-foreground);
+    --font-weight-base: var(--font-weight-inverse-base);
+    --font-weight-bold: var(--font-weight-inverse-bold);
+    --font-weight-heading: var(--font-weight-inverse-heading);
 
     font-weight: var(--font-weight-base);
   }
@@ -1779,7 +1822,7 @@
     .work:has([data-talk='2']:is(:hover, :focus-visible)) [data-talk='2'],
     .work:has([data-talk='3']:is(:hover, :focus-visible)) [data-talk='3']
   ) {
-    color: var(--color-raw-blue-40);
+    color: var(--color-section-inverse-hover-foreground);
     text-decoration-thickness: 3px;
 
     &::after {
@@ -1820,7 +1863,7 @@
   }
 
   @media (width > 800px) {
-    .work--light {
+    .work--inverse {
       --talks-height: calc(100svh - var(--landing-section-start));
 
       /* KEEP: the widest the cards can be and still show whole. Each layout of three 16:9 cards has its own ratio. */
@@ -1843,7 +1886,7 @@
 
   /* Tall: three stacked. */
   @container public-frame (aspect-ratio < 7 / 6) {
-    .work--light {
+    .work--inverse {
       --talks-fit: calc((var(--talks-height) - 8px) * 16 / 27);
     }
 
@@ -1854,7 +1897,7 @@
 
   /* Very wide: one beside two. */
   @container public-frame (aspect-ratio > 12 / 5) {
-    .work--light {
+    .work--inverse {
       --talks-fit: calc(var(--talks-height) * 8 / 3);
     }
 
@@ -1874,7 +1917,7 @@
       padding-block: 10px;
     }
 
-    .work--light .work__copy {
+    .work--inverse .work__copy {
       display: flex;
       order: 0;
       padding: 0;
@@ -1901,8 +1944,8 @@
   /* === LANDING · STORY ========================================= */
 
   .scenic {
-    --section-background: var(--color-section-night-background);
-    --section-foreground: var(--color-section-night-foreground);
+    --section-background: var(--color-section-base-background);
+    --section-foreground: var(--color-section-base-foreground);
 
     display: flex;
     flex-direction: column;
@@ -1944,8 +1987,8 @@
   /* === LANDING · CONNECT ========================================= */
 
   .connect {
-    --section-background: var(--color-section-night-background);
-    --section-foreground: var(--color-section-night-foreground);
+    --section-background: var(--color-section-base-background);
+    --section-foreground: var(--color-section-base-foreground);
 
     position: relative;
     z-index: 1;
@@ -2060,7 +2103,7 @@
 
   .connect__address {
     font-size: 16px;
-    color: var(--color-section-quiet-foreground);
+    color: var(--color-section-base-quiet-foreground);
     text-align: end;
     overflow-wrap: anywhere;
   }

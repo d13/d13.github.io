@@ -55,7 +55,7 @@ const talks = [
 ];
 ---
 
-<BaseLayout bodyClass="page page--home" isHome mode="dark" lockMode>
+<BaseLayout bodyClass="page page--home" isHome mode="dark">
   <HomeHeader slot="header" />
   <script>
     import '../scripts/home.ts';
@@ -140,7 +140,7 @@ const talks = [
             </div>
           </WorkSection>
 
-          <WorkSection id="work" heading="From first setup to final cleanup" tone="night" picture="start">
+          <WorkSection id="work" heading="From first setup to final cleanup" tone="base" picture="start">
             <p>
               In 2026, I set out with Eric, GitLens’s creator, and our PM to refine the workflow from end to end. Eric
               and I worked out the first solutions together, and I led it from there.
@@ -265,7 +265,7 @@ const talks = [
           </WorkSection>
 
           <div class="public-frame">
-            <WorkSection id="public" heading="In public" tone="light" picture="start">
+            <WorkSection id="public" heading="In public" tone="inverse" picture="start">
               <h3 class="public__heading">Talks at GitKon</h3>
               <ul class="public__list">
                 {
@@ -302,7 +302,7 @@ const talks = [
           </div>
 
           <section class="scenic" id="story" aria-labelledby="story-heading">
-            <h2 class="scenic__headline" id="story-heading">I took the scenic route</h2>
+            <h2 class="scenic__headline" id="story-heading">I took the <em>scenic route</em></h2>
             <div class="scenic__copy">
               <p>
                 I wanted to be an artist like my grandmother, and she had me at a canvas by the time I was five. Later,
@@ -329,7 +329,7 @@ const talks = [
     </div>
     <section class="connect" id="connect" aria-labelledby="connect-heading" data-landing-connect>
       <BrandMark class="connect__mark" />
-      <h2 class="connect__headline" id="connect-heading">Let me know what I can do for you</h2>
+      <h2 class="connect__headline" id="connect-heading">Let me know what I can <em>do</em> for you</h2>
       <div class="connect__copy">
         <p>
           Based in South Florida, remote-first. If you’re building something and think I could help, I’d like to hear

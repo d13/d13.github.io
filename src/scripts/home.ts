@@ -12,6 +12,7 @@ document.addEventListener('touchstart', () => undefined, { passive: true });
 
 // Defer custom-element registration so shared styles are adopted first.
 setTimeout(() => {
+  void import('./components/modes-menu');
   void import('./components/landing/brackets');
   void import('./components/landing/theme-picker');
   void import('./components/landing/workflow-steps');

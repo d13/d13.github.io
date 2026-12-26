@@ -23,7 +23,6 @@ interface Props {
   ogImage?: string;
   bodyClass?: string;
   mode?: 'auto' | 'light' | 'dark';
-  lockMode?: boolean;
   isHome?: boolean;
 }
 
@@ -35,11 +34,10 @@ const {
   ogImage = site.og.defaultImage,
   bodyClass,
   mode,
-  lockMode = false,
   isHome = false,
 } = Astro.props;
 
-const themeColor = lockMode && mode === 'dark' ? site.themeColorDark : site.themeColor;
+const themeColor = mode === 'dark' ? site.themeColorDark : site.themeColor;
 const pageTitle = title === site.title ? title : `${title} · Keith Daulton`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
@@ -74,27 +72,23 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="preconnect" href="https://use.typekit.net" />
     <link rel="stylesheet" href="https://use.typekit.net/dmv6mus.css" />
 
-    {
-      !lockMode && (
-        <script is:inline>
-          (function () {
-            try {
-              var root = document.documentElement;
-              var scheme = localStorage.getItem('d13:scheme');
-              var accent = localStorage.getItem('d13:accent');
-              if (scheme === 'light' || scheme === 'dark' || scheme === 'auto') {
-                root.setAttribute('data-scheme', scheme);
-              }
-              if (accent === 'blue' || accent === 'red' || accent === 'mix') {
-                root.setAttribute('data-accent', accent);
-              }
-            } catch (e) {
-              /* storage unavailable */
-            }
-          })();
-        </script>
-      )
-    }
+    <script is:inline>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var scheme = localStorage.getItem('d13:scheme');
+          var accent = localStorage.getItem('d13:accent');
+          if (scheme === 'light' || scheme === 'dark' || scheme === 'auto') {
+            root.setAttribute('data-scheme', scheme);
+          }
+          if (accent === 'blue' || accent === 'red' || accent === 'mix') {
+            root.setAttribute('data-accent', accent);
+          }
+        } catch (e) {
+          /* storage unavailable */
+        }
+      })();
+    </script>
     <script is:inline>
       // Flip <html data-fonts> to "ready" once web fonts resolve, so CSS
       // entrance animations don't get eaten by FOUT. 1.2s timeout guarantees
