@@ -267,7 +267,6 @@ export class Brackets extends LitElement {
     if (!staged) {
       this.content.style.clipPath = '';
       this.hero.style.clipPath = '';
-      this.hero.style.visibility = '';
       this.style.visibility = '';
     }
 
@@ -481,8 +480,8 @@ export class Brackets extends LitElement {
     const edgeBlue = blue - innerCorner.blue * scale * (1 - progress(openBlue, 0.02, 0.16));
     const edgeRed = red - innerCorner.red * scale * (1 - progress(openRed, 0.02, 0.16));
 
-    this.hero.style.visibility = !inHero || covered ? 'hidden' : '';
-    this.hero.style.clipPath = inHero && !covered ? this.diamond(edgeBlue, edgeRed, centerY) : '';
+    // KEEP: visibility would also take the page's only h1 away from screen readers.
+    this.hero.style.clipPath = inHero && !covered ? this.diamond(edgeBlue, edgeRed, centerY) : 'inset(50%)';
 
     if (inHero || covered) {
       this.content.style.clipPath = 'inset(100% 0 0)';

@@ -109,6 +109,8 @@ export class WorkflowSteps extends LitElement {
     this.buttons = this.steps.map(step => step.querySelector('.workflow__button') as HTMLElement);
     this.labels = this.steps.map(step => step.querySelector('.workflow__label') as HTMLElement);
     this.gallery = document.getElementById(this.pictures) ?? undefined;
+    // KEEP: set here, not in the HTML. Without this script the strip is only scrollable by focusing it.
+    this.gallery?.setAttribute('tabindex', '-1');
     this.panels = [...(this.gallery?.children ?? [])] as HTMLElement[];
     this.openness = this.steps.map(() => 0);
 

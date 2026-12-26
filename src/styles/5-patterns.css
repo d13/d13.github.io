@@ -2,6 +2,9 @@
   .skip-link {
     position: absolute;
     z-index: var(--elevation-popover);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    outline-offset: calc(-1 * var(--size-rule-heavy));
+    background: var(--color-primary-background);
   }
 
   .skip-link:not(:focus) {
@@ -630,6 +633,10 @@
   }
 
   .footer__nav {
+    a {
+      padding-block: 3px;
+    }
+
     a::before {
       content: '→';
       transition: transform var(--motion-duration-2) var(--motion-ease-out);
@@ -1165,7 +1172,7 @@
     display: grid;
     grid-template-columns: var(--landing-column) minmax(0, 1fr);
     gap: var(--landing-column-gap);
-    block-size: 100svh;
+    min-block-size: 100svh;
     padding-block-start: var(--landing-section-start);
     padding-inline-start: var(--landing-gutter);
     color: var(--section-foreground);
@@ -1206,8 +1213,6 @@
     --font-weight-bold: 700;
     --font-weight-heading: 842;
 
-    block-size: auto;
-    min-block-size: 100svh;
     font-weight: var(--font-weight-base);
   }
 
@@ -1218,11 +1223,6 @@
     .work__copy {
       order: 2;
     }
-  }
-
-  .work:has(d-workflow-steps:not(:defined)) {
-    block-size: auto;
-    min-block-size: 100svh;
   }
 
   .work__copy {
@@ -1310,8 +1310,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-content: start;
-      block-size: auto;
-      min-block-size: 100svh;
       padding-block-end: 28px;
       padding-inline: var(--landing-gutter);
     }
