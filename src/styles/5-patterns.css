@@ -1259,6 +1259,16 @@
     }
   }
 
+  :where(.work a) {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  :where(.work a:is(:hover, :focus-visible)) {
+    text-decoration-thickness: 3px;
+  }
+
   /* KEEP: these stay dark in every scheme, so they need the lighter weights in every scheme. */
   :is(.work--theme, .work--black, .work--red, .work--blue) {
     --font-weight-base: var(--font-weight-on-dark-base);

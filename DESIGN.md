@@ -44,7 +44,7 @@ One file per cascade-layer concern, imported in order by `BaseLayout`:
 
 - `1-layers.css` declares the layer order: `props`, `base`, `patterns`, `utilities`, `overrides`.
 - `2-props-*.css` / `3-props-*.css` — tokens only (see above).
-- `4-base.css` — `base.normalize` (incl. the `:not(:defined)` FOUC guard) and `base.content`.
+- `4-base.css` — `base.normalize` (incl. the `:not(:defined)` FOUC guard) and `base.content`. Inline `<code>` takes its tint from the text color, so it works on every surface. Links inside a `.work` section take the section's text color, because the link blue can't be read on every band.
 - `5-patterns.css` — all pattern classes, grouped into five sublayers:
   - `patterns.content` — eyebrows, rules, meta strips, prose parts
   - `patterns.controls` — buttons, links, contact actions, modes popover
