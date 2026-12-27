@@ -72,18 +72,20 @@ Workflow steps jump to their final layout and animate back from the old one with
 
 Links and buttons on `/` share a few rules. Focus from the keyboard gets the hover effect plus the outline. Buttons, steps and talk cards dip while pressed (`--motion-press`, `--motion-press-large`). Movement sits inside `prefers-reduced-motion: no-preference`, so with reduced motion colors, borders and underlines still change but nothing moves. A talk's card and title share a `data-talk` number and light up together. Hovering a workflow step half-fills its diamond, which fills completely once the step is picked. The small brackets that slide in around a word belong to the contact links only.
 
+`/projects/web-component-ai-tools` reuses the landing page's header, section tones and links in full-width `.band` sections, with its own `PROJECT ·` patterns in `5-patterns.css`. Its hero figure is `<d-logo-reveal>`: the extension's logo opens, the sparkle becomes an agent's cursor, a tool call resolves, and the component name, details and caption stream in. With reduced motion or without JavaScript it shows the finished figure.
+
 `/story` is the long-form story: a sticky chapter TOC (desktop), hero, and chaptered prose. `/404` uses the same `.hero` skeleton with `<d-error-image>`.
 
 ## Component inventory
 
 ### Astro UI components (`src/components/*.astro`)
 
-| Component    | Used on                       | Notes                                                                                               |
-| ------------ | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `SkipLinks`  | every page (via `BaseLayout`) | a11y skip-to-content / skip-to-nav                                                                  |
-| `SiteHeader` | all but `/`                   | brand, nav (Work / About / Connect, linking to the landing sections), `<d-modes-menu>`              |
-| `home/*`     | `/`                           | `HomeHeader` (replaces `SiteHeader` through the layout's `header` slot), `WorkSection`, `BrandMark` |
-| `SiteFooter` | every page                    | big mark, nav columns, colophon, copyright                                                          |
+| Component    | Used on                       | Notes                                                                                                                                |
+| ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `SkipLinks`  | every page (via `BaseLayout`) | a11y skip-to-content / skip-to-nav                                                                                                   |
+| `SiteHeader` | all but `/`                   | brand, nav (Work / About / Connect, linking to the landing sections), `<d-modes-menu>`                                               |
+| `home/*`     | `/`, `/projects/*`            | `HomeHeader` (replaces `SiteHeader` through the layout's `header` slot; `base="/"` off the landing page), `WorkSection`, `BrandMark` |
+| `SiteFooter` | every page                    | big mark, nav columns, colophon, copyright                                                                                           |
 
 The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` components were removed in an earlier redesign.
 
@@ -101,9 +103,10 @@ The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` componen
 | `<d-workflow-steps>` | `landing/workflow-steps.ts`                      | Commit graph and selection for the slotted workflow steps.                         |
 | `<d-error-image>`    | `heros/error-image.ts` (extends `heros/base.ts`) | Animated SVG for `/404`.                                                           |
 | `<d-modes-menu>`     | `modes-menu.ts`                                  | Scheme/accent picker. Light-DOM Lit + native popover; persists to `localStorage`.  |
+| `<d-logo-reveal>`    | `project/logo-reveal.ts`                         | Plays the project page's hero figure as an agent reply. Wraps real copy.           |
 | `<d-icon-library>`   | `icons/icon-library.ts`                          | Named-icon renderer. **Currently unreferenced by any page** — kept for future use. |
 
-Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `home.ts` registers `<d-modes-menu>`, `<d-brackets>`, `<d-theme-picker>` and `<d-workflow-steps>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
+Registration is split per page-entry: `main.ts` (`/story`) registers only `<d-modes-menu>`; `project.ts` registers `<d-modes-menu>` and `<d-logo-reveal>`; `home.ts` registers `<d-modes-menu>`, `<d-brackets>`, `<d-theme-picker>` and `<d-workflow-steps>`; `error.ts` adds `<d-error-image>`. `src/data/work.ts` and `src/scripts/utils/hero-watcher.ts` are orphaned modules from the previous design — nothing imports them.
 
 ## Accessibility conventions
 

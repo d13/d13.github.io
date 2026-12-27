@@ -4,7 +4,7 @@ Orientation for future agent runs on `d13.github.io`.
 
 ## What this is
 
-Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket hero, six work sections, the story, and contact. `/story` is a long-form draft, `/404` is a themed error page, and `/case-studies/gitlens` is an unlinked, noindex case study.
+Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket hero, six work sections, the story, and contact. `/story` is a long-form draft, `/404` is a themed error page, `/case-studies/gitlens` is an unlinked, noindex case study, and `/projects/web-component-ai-tools` is the landing page for the Web Component AI Tools extension.
 
 ## Stack
 
@@ -36,11 +36,13 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 │  ├─ pages/
 │  │  ├─ index.astro            # / — landing: every section's copy, as plain HTML
 │  │  ├─ story.astro            # /story — long-form story with chapter TOC
+│  │  ├─ projects/web-component-ai-tools.astro # extension landing page
 │  │  └─ 404.astro              # /404 — themed error page
 │  ├─ scripts/             # client-side TS
 │  │  ├─ main.ts                # entry for /story — shared styles + <d-modes-menu>
 │  │  ├─ home.ts                # entry for / — header colors + landing elements
 │  │  ├─ error.ts               # entry for /404 — also registers <d-error-image>
+│  │  ├─ project.ts             # entry for /projects/* — header colors, copy buttons, <d-logo-reveal>
 │  │  ├─ components/heros/      # <d-error-image> (Lit)
 │  │  ├─ components/landing/    # brackets, header, theme picker, workflow steps, wipe
 │  │  ├─ components/icons/      # <d-icon-library> (Lit) — currently unused by pages
@@ -88,7 +90,7 @@ To use the compound config, start Chrome with `--remote-debugging-port=9222` or 
 
 - **Tokens only.** Components consume CSS custom properties from the `props.*` layers (`2-props-*.css`, `3-props-*.css`). Do not hard-code colours, type sizes, or spacing.
 - **Pattern layers.** New patterns go in `5-patterns.css` under an existing sublayer — `patterns.content`, `patterns.controls`, `patterns.nav`, `patterns.parts`, or `patterns.layout`. Layer ordering is declared once in `1-layers.css`: `props` → `base` → `patterns` → `utilities` → `overrides`.
-- **Per-page script entries.** Each page imports exactly one entry from `src/scripts/` via an inline `<script>` (`home.ts` on `/`, `main.ts` on `/story`, `error.ts` on `/404`). Entries adopt shared styles first, then lazy-register only the custom elements that page needs.
+- **Per-page script entries.** Each page imports exactly one entry from `src/scripts/` via an inline `<script>` (`home.ts` on `/`, `main.ts` on `/story`, `error.ts` on `/404`, `project.ts` on `/projects/web-component-ai-tools`). Entries adopt shared styles first, then lazy-register only the custom elements that page needs.
 - **Web components.** New components use Lit. Native registration via `customElements.define` (or `@customElement`). Lazy-imported from the page's script entry so HTML renders before the upgrade.
 - **Theme modes.** `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `<d-modes-menu>` (in `SiteHeader` and `HomeHeader`) persists choices to `localStorage` (`d13:scheme`, `d13:accent`); an inline script in `BaseLayout`'s head re-applies them before paint. The landing page starts dark (`mode="dark"`) until a visitor chooses. Its `base` and `inverse` sections follow the scheme; the theme, black, red and blue ones don't.
 - **Routing.** File-based. `/` is the primary surface; in-page nav uses section anchors (`#language` for Work, `#story` for About, `#connect`).

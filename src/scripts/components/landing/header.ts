@@ -8,7 +8,9 @@ export function watchLandingHeader(): void {
     return;
   }
 
-  const surfaces = [...document.querySelectorAll<HTMLElement>('.landing-hero, .work, .scenic, .connect, .footer')];
+  const surfaces = [
+    ...document.querySelectorAll<HTMLElement>('.landing-hero, .work, .band, .scenic, .connect, .footer'),
+  ];
   let phase: LandingPhase = 'static';
 
   const update = () => {

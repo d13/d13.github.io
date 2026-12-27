@@ -1,0 +1,388 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeHeader from '../../components/home/HomeHeader.astro';
+import chatLight from '../../assets/projects/wcai/chat-light.webp';
+import chatDark from '../../assets/projects/wcai/chat-dark.webp';
+
+const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai';
+const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
+const repo = 'https://github.com/d13/vscode-web-components-ai';
+const chatAlt =
+  'Copilot in VS Code searching for a menu button component with Web Component AI Tools, then reading the details of gl-menu-popover';
+const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1 11.1 12 6.6Z';
+const glyph =
+  'M6.222 6.722L0.944 12L6.222 17.278A1.1 1.1 0 0 0 7.778 15.722L4.056 12L7.778 8.278A1.1 1.1 0 0 0 6.222 6.722ZM17.778 6.722L23.056 12L17.778 17.278A1.1 1.1 0 0 1 16.222 15.722L19.944 12L16.222 8.278A1.1 1.1 0 0 1 17.778 6.722Z' +
+  spark;
+---
+
+<BaseLayout
+  title="Web Component AI Tools"
+  description="Give AI coding agents the real APIs of your web components, from your workspace and its dependencies."
+  bodyClass="page page--project"
+>
+  <HomeHeader slot="header" base="/" />
+  <script>
+    import '../../scripts/project.ts';
+  </script>
+
+  <div class="tool-page">
+    <section class="band work--base tool-hero" aria-labelledby="hero-heading">
+      <div>
+        <h1 class="tool-hero__headline" id="hero-heading">Web Component AI Tools</h1>
+        <p class="tool-hero__lede">Your AI agent doesn’t know your components. This tells it.</p>
+        <p class="tool-hero__copy">
+          Web Component AI Tools finds the Custom Elements Manifests in your project and its dependencies, and serves
+          them to your agent over MCP. Agents write markup with your real tags, attributes, events and slots, not
+          guesses.
+        </p>
+        <div class="get tool-hero__get">
+          <a class="get__link get__link--primary" href={marketplace}>
+            Install for VS Code
+            <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
+          <a class="get__link" href={openVsx}>
+            Install for Cursor and other editors
+            <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
+          <a class="get__link" href={repo}>
+            View on GitHub
+            <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
+        </div>
+      </div>
+      <d-logo-reveal>
+        <figure class="tag-figure tag-figure--logo">
+          <div class="tag-figure__tag">
+            <span class="tag-figure__bracket tag-figure__bracket--open" aria-hidden="true"></span>
+            <span class="tag-figure__name"
+              ><span class="tag-figure__word"
+                ><span class="tag-figure__type">wa-dialog</span><span class="tag-figure__caret"
+                  ><svg viewBox="6.6 6.6 10.8 10.8" aria-hidden="true"><path d={spark}></path></svg></span
+                ></span
+              ></span
+            >
+            <span class="tag-figure__bracket tag-figure__bracket--close" aria-hidden="true"></span>
+            <span class="tag-figure__spark"
+              ><svg viewBox="6.6 6.6 10.8 10.8" aria-hidden="true"><path d={spark}></path></svg></span
+            >
+          </div>
+          <div class="tag-figure__call" aria-hidden="true">
+            <p class="tag-figure__call-line">
+              <span class="tag-figure__call-status"></span><span
+                ><span class="tag-figure__call-server">wcai</span> › <span class="tag-figure__call-fn"
+                  >search-web-components(<span class="tag-figure__call-arg">"dialog"</span>)</span
+                > <span class="tag-figure__call-result">1 match</span></span
+              >
+            </p>
+          </div>
+          <dl class="tag-figure__api">
+            <div><dt>Attributes</dt><dd>open<br />label<br />without-header</dd></div>
+            <div><dt>Events</dt><dd>wa-show<br />wa-hide<br />wa-after-hide</dd></div>
+            <div><dt>Slots</dt><dd>label<br />header-actions<br />footer</dd></div>
+          </dl>
+          <figcaption>Part of what Web Awesome 3.16.0’s manifest says about its dialog.</figcaption>
+        </figure>
+      </d-logo-reveal>
+    </section>
+
+    <section class="band work--red why" aria-labelledby="why-heading">
+      <div class="why__copy band__copy">
+        <h2 class="band__headline" id="why-heading">Why it exists</h2>
+        <p>
+          Agents are good at HTML and bad at your design system. They invent attribute values, miss required slots, and
+          reach for a <code>&lt;div&gt;</code> when <code>&lt;wa-dialog&gt;</code> was there all along.
+        </p>
+        <p>
+          Most web component libraries already describe their APIs in a <code>custom-elements.json</code> file. Web Component
+          AI Tools puts that file in front of your agent, for every library you’ve installed, at the version you have.
+        </p>
+      </div>
+      <div class="why__code">
+        <div class="why__panel">
+          <p class="why__label">A guess</p>
+          <pre
+            class="code"
+            tabindex="0"
+            aria-label="Guessed markup"><code set:html={`&lt;div class="modal" role="dialog"&gt;
+  &lt;h2&gt;Delete project?&lt;/h2&gt;
+  &lt;button class="btn-danger"&gt;
+    Delete
+  &lt;/button&gt;
+&lt;/div&gt;`} /></pre>
+        </div>
+        <div class="why__panel why__panel--real">
+          <p class="why__label">Your components</p>
+          <pre
+            class="code"
+            tabindex="0"
+            aria-label="Markup using real components"><code set:html={`&lt;<b>wa-dialog</b> <span class="code__name">label</span>=<span class="code__value">"Delete project?"</span> <span class="code__name">open</span>&gt;
+  &lt;<b>wa-button</b> <span class="code__name">slot</span>=<span class="code__value">"footer"</span> <span class="code__name">variant</span>=<span class="code__value">"danger"</span>&gt;
+    Delete
+  &lt;/<b>wa-button</b>&gt;
+&lt;/<b>wa-dialog</b>&gt;`} /></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band work--base today" aria-labelledby="today-heading">
+      <div class="today__row">
+        <div class="today__features">
+          <h2 class="band__headline" id="today-heading">What it does today</h2>
+          <div class="feature">
+            <h3 class="feature__title">Finds manifests on its own</h3>
+            <p>
+              It reads every <code>package.json</code> in your workspace, follows the <code>customElements</code> field into
+              your dependencies, and falls back to any <code>custom-elements.json</code> it finds.
+            </p>
+          </div>
+          <div class="feature">
+            <h3 class="feature__title">Serves them over MCP</h3>
+            <p>
+              Agents can search components, get a component’s full API by tag or class name, and list everything
+              available.
+            </p>
+          </div>
+        </div>
+        <figure class="today__shot">
+          <Image class="shot--light" src={chatLight} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 100vw, 64vw" />
+          <Image class="shot--dark" src={chatDark} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 100vw, 64vw" />
+        </figure>
+      </div>
+      <div class="today__row today__row--flip">
+        <div class="feature">
+          <h3 class="feature__title">Shows you what it found</h3>
+          <p>The Manifests view lists each manifest and where it came from. Exclude any you don’t want agents to see.</p>
+        </div>
+        <div>
+          <div
+            class="tree"
+            role="img"
+            aria-label="Drawing of the Manifests view: the MCP server, one local manifest and three dependency manifests, one of them excluded"
+          >
+            <p class="tree__title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={glyph}></path></svg>Manifests
+            </p>
+            <ul>
+              <li>
+                <span
+                  ><svg viewBox="0 0 16 16"
+                    ><path d="M2 8l5-5a2 2 0 013 3L6 10M6 6l-3 3M8.5 4.5a2 2 0 013 0 2 2 0 010 3L7 12l2 2"></path></svg
+                  >MCP Server <small>http://127.0.0.1:51234</small></span
+                >
+              </li>
+              <li>
+                <span
+                  ><svg viewBox="0 0 16 16"><path d="M1.5 3h5l1.5 2h6.5v8h-13z"></path></svg>Local Manifests <small>1</small></span
+                >
+                <ul>
+                  <li>
+                    <span
+                      ><svg viewBox="0 0 16 16"
+                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
+                      >my-components <small>custom-elements.json</small></span
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <span
+                  ><svg viewBox="0 0 16 16"><path d="M1.5 3h5l1.5 2h6.5v8h-13z"></path></svg>Dependency Manifests <small
+                    >2/3</small
+                  ></span
+                >
+                <ul>
+                  <li>
+                    <span
+                      ><svg viewBox="0 0 16 16"
+                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
+                      >@awesome.me/webawesome <small>node_modules/@awesome.me/webawesome/dist/custom-elements.json</small></span
+                    >
+                  </li>
+                  <li>
+                    <span
+                      ><svg viewBox="0 0 16 16"
+                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
+                      >emoji-picker-element <small>node_modules/emoji-picker-element/custom-elements.json</small></span
+                    >
+                  </li>
+                  <li>
+                    <span
+                      ><svg viewBox="0 0 16 16"
+                        ><path d="M1.5 7c3 4 10 4 13 0M3 9l-1.5 2M6 10l-.5 2.5M10 10l.5 2.5M13 9l1.5 2"></path></svg
+                      >media-chrome <small>excluded · node_modules/media-chrome/custom-elements.json</small></span
+                    >
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <p class="placeholder">Design placeholder with sample data. Replace with a capture.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band work--inverse setup" id="set-up" aria-labelledby="setup-heading">
+      <h2 class="band__headline" id="setup-heading">Set up</h2>
+      <div>
+        <details class="setup__item" id="vs-code" open>
+          <summary class="setup__summary">
+            <h3 class="setup__name">VS Code with Copilot</h3>
+            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+          </summary>
+          <div class="setup__body">
+            <ol>
+              <li><a class="band__link" href={marketplace}>Install the extension</a> (VS Code 1.101 or later).</li>
+              <li>Open a project that uses web components.</li>
+              <li>That’s it. The server registers itself; run <code>MCP: List Servers</code> to see it.</li>
+            </ol>
+          </div>
+        </details>
+        <details class="setup__item" id="cursor">
+          <summary class="setup__summary">
+            <h3 class="setup__name">Cursor, Kiro, Devin Desktop and other VS Code-based editors</h3>
+            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+          </summary>
+          <div class="setup__body">
+            <ol>
+              <li>Install the extension from <a class="band__link" href={openVsx}>Open VSX</a>.</li>
+              <li>
+                Run <b>Web Components AI: MCP Server Information</b> from the command palette and select <b
+                  >Copy Config JSON</b
+                >.
+              </li>
+              <li>Paste it into your editor’s MCP settings.</li>
+            </ol>
+            <p>The extension saves the server’s port after the first start, so the config keeps working after restarts.</p>
+            <div
+              class="notice"
+              role="img"
+              aria-label="Drawing of the MCP Server Information message with its Copy Config JSON button"
+            >
+              Web Component AI Tools MCP server (HTTP &amp; SSE) listening at: http://127.0.0.1:51234. Copy the
+              configuration below to manually add to your MCP settings.
+              <div class="notice__actions"><span>Copy Config JSON</span><span>MCP Integration Help</span></div>
+            </div>
+            <p class="placeholder">Design placeholder with a sample port. Replace with a capture.</p>
+          </div>
+        </details>
+        <details class="setup__item" id="claude-code">
+          <summary class="setup__summary">
+            <h3 class="setup__name">Claude Code and other terminal agents</h3>
+            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+          </summary>
+          <div class="setup__body">
+            <p>Today the server runs inside the editor, so keep VS Code (or your fork) open with the project.</p>
+            <ol>
+              <li>Copy the config as above, and note the port.</li>
+              <li>
+                Add the server:
+                <div class="snippet">
+                  <pre
+                    class="code"
+                    tabindex="0"
+                    aria-label="Command to add the server to Claude Code"><code>claude mcp add --transport http wcai http://127.0.0.1:&lt;port&gt;/mcp</code></pre>
+                  <button type="button" class="snippet__copy" hidden>Copy</button>
+                </div>
+              </li>
+            </ol>
+            <p>For other agents, paste the copied config into their MCP settings.</p>
+            <p>
+              A standalone CLI for terminals, with no editor needed, is coming. See <a
+                class="band__link"
+                href="#where-its-going">Where it’s going</a
+              >.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band work--base authors" id="library-authors" aria-labelledby="authors-heading">
+      <div class="band__copy">
+        <h2 class="band__headline" id="authors-heading">For library authors: make your components findable</h2>
+        <p>Agents can only use what your package describes. To be found:</p>
+      </div>
+      <ul>
+        <li>
+          Publish a <code>custom-elements.json</code> with your package. <a
+            class="band__link"
+            href="https://github.com/wc-toolkit/cem-generator">cem-generator</a
+          > generates one from your source.
+        </li>
+        <li>Point to it with <code>"customElements": "custom-elements.json"</code> in <code>package.json</code>.</li>
+        <li>Make module paths in the manifest match your published files, so agents import the right thing.</li>
+        <li>Add examples to your component docs. Most published manifests have none, and they’re what agents need most.</li>
+      </ul>
+    </section>
+
+    <section class="band work--blue next" id="where-its-going" aria-labelledby="next-heading">
+      <div class="next__head">
+        <div>
+          <span class="next__status">Coming, not in v1.2.1</span>
+          <h2 class="band__headline next__headline" id="next-heading">Where it’s going</h2>
+        </div>
+        <p>Agents have moved into terminals, so the next version is agent-first:</p>
+      </div>
+      <ul class="next__list">
+        <li class="feature">
+          <h3 class="feature__title">A CLI that runs anywhere</h3>
+          <p><code>npx</code> starts it in any project, with or without an editor.</p>
+        </li>
+        <li class="feature">
+          <h3 class="feature__title">Checks after every edit</h3>
+          <p>Agents verify their markup against your manifests and fix their own mistakes.</p>
+        </li>
+        <li class="feature">
+          <h3 class="feature__title">Answers for your project</h3>
+          <p>The right import, your installed version, and how to use the component in your framework.</p>
+        </li>
+        <li class="feature">
+          <h3 class="feature__title">Safer upgrades</h3>
+          <p>See what a library update breaks, and where your code uses it.</p>
+        </li>
+      </ul>
+      <div class="next__foot">
+        <p>
+          It’s built with <a class="band__link" href="https://wc-toolkit.com">wc-toolkit</a>, which already powers manifest
+          generation and editor support for web components.
+        </p>
+        <p>
+          Follow along or tell me what you need on <a class="band__link" href={`${repo}/discussions`}>GitHub Discussions</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="band work--base built" aria-labelledby="built-heading">
+      <h2 class="band__headline" id="built-heading">Built on</h2>
+      <ul class="public__list">
+        <li>
+          <a class="public__link" href="https://custom-elements-manifest.open-wc.org/"
+            ><span
+              ><b class="public__title">Custom Elements Manifest</b>: the standard description of a web component’s API</span
+            ><svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg></a
+          >
+        </li>
+        <li>
+          <a class="public__link" href="https://modelcontextprotocol.io/"
+            ><span><b class="public__title">Model Context Protocol</b>: how agents call tools</span><svg
+              class="public__arrow"
+              viewBox="0 0 18 18"
+              aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg
+            ></a
+          >
+        </li>
+        <li>
+          <a class="public__link" href="https://wc-toolkit.com"
+            ><span><b class="public__title">wc-toolkit</b>: manifest generation, validation and editor support</span><svg
+              class="public__arrow"
+              viewBox="0 0 18 18"
+              aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg
+            ></a
+          >
+        </li>
+      </ul>
+    </section>
+  </div>
+  <p class="o-sr-only" id="copy-status" role="status"></p>
+</BaseLayout>

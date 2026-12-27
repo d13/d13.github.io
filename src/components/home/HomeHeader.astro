@@ -1,16 +1,27 @@
 ---
 import BrandMark from './BrandMark.astro';
+
+interface Props {
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const onHome = base === '';
 ---
 
 <header class="landing-header" id="landing-header">
-  <a class="landing-header__brand" href="#top" aria-label="Keith Daulton, back to top">
+  <a
+    class="landing-header__brand"
+    href={onHome ? '#top' : '/'}
+    aria-label={onHome ? 'Keith Daulton, back to top' : 'Keith Daulton, home'}
+  >
     <BrandMark class="landing-header__mark" />
     <span class="landing-header__name">Keith Daulton</span>
   </a>
   <nav class="landing-header__nav" id="nav" aria-label="Main">
-    <a href="#language">Work</a>
-    <a href="#story">About</a>
-    <a href="#connect">Connect</a>
+    <a href={`${base}#language`}>Work</a>
+    <a href={`${base}#story`}>About</a>
+    <a href={`${base}#connect`}>Connect</a>
     <d-modes-menu></d-modes-menu>
   </nav>
 </header>
