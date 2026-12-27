@@ -1135,12 +1135,24 @@
   }
 
   .landing-header[data-mono] .landing-header__mark {
-    --mark-blue: currentcolor;
-    --mark-red: currentcolor;
+    --mark-blue: var(--header-foreground);
+    --mark-red: color-mix(in srgb, var(--header-foreground) 55%, var(--header-background));
   }
 
-  .landing-header[data-mono] .modes-symbol__accent {
-    fill: none;
+  .landing-header[data-mono='red'] .modes-symbol {
+    --color-accent-01: var(--color-accent-01-bright);
+    --color-accent-02: var(--color-accent-02-bright);
+  }
+
+  .landing-header[data-mono='blue'] .modes-symbol {
+    --color-accent-01: var(--color-accent-01-on-blue);
+    --color-accent-02: var(--color-accent-02-on-blue);
+  }
+
+  .landing-header :is(.landing-header__mark path, .modes-symbol stop) {
+    transition:
+      fill var(--motion-duration-3) var(--motion-ease-out),
+      stop-color var(--motion-duration-3) var(--motion-ease-out);
   }
 
   .landing-header__mark {

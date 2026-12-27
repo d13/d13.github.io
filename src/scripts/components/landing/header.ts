@@ -32,7 +32,12 @@ export function watchLandingHeader(): void {
       isFooter ? (style?.backgroundColor ?? '') : token('--section-background'),
     );
     header.style.setProperty('--header-foreground', token('--section-foreground'));
-    header.toggleAttribute('data-mono', behind?.matches('.work--red, .work--blue') ?? false);
+    const band = (['red', 'blue'] as const).find(color => behind?.matches(`.work--${color}`));
+    if (band) {
+      header.dataset.mono = band;
+    } else {
+      delete header.dataset.mono;
+    }
 
     const connectArriving = phase === 'connect' && !behind?.matches('.connect, .footer');
     header.toggleAttribute(

@@ -59,6 +59,9 @@
   :where(:root) {
     /* Accent: Mix (default — no attribute or data-accent='mix') */
     --color-accent-01: var(--color-raw-red-50);
+    --color-accent-01-bright: var(--color-raw-red-60);
+    --color-accent-01-on-blue: var(--color-raw-red-50);
+    --color-accent-02-on-blue: var(--color-raw-blue-60);
     --color-accent-02: var(--color-raw-blue-50);
     --color-accent-02-deep: var(--color-raw-blue-40);
     --color-accent-02-bright: var(--color-raw-blue-60);
@@ -67,6 +70,9 @@
   /* Accent: Red */
   :where([data-accent='red']) {
     --color-accent-01: var(--color-raw-red-50);
+    --color-accent-01-bright: var(--color-raw-red-60);
+    --color-accent-01-on-blue: var(--color-raw-red-50);
+    --color-accent-02-on-blue: var(--color-raw-red-50);
     --color-accent-02: var(--color-raw-red-50);
     --color-accent-02-deep: var(--color-raw-red-40);
     --color-accent-02-bright: var(--color-raw-red-60);
@@ -75,6 +81,9 @@
   /* Accent: Blue */
   :where([data-accent='blue']) {
     --color-accent-01: var(--color-raw-blue-50);
+    --color-accent-01-bright: var(--color-raw-blue-60);
+    --color-accent-01-on-blue: var(--color-raw-blue-60);
+    --color-accent-02-on-blue: var(--color-raw-blue-60);
     --color-accent-02: var(--color-raw-blue-50);
     --color-accent-02-deep: var(--color-raw-blue-40);
     --color-accent-02-bright: var(--color-raw-blue-60);
