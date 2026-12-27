@@ -1,73 +1,71 @@
 {
-  "schemaVersion": "1.0.0",
-  "readme": "",
+  "schemaVersion": "2.1.0",
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/scripts/case-study/entry.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
+      "source": "src/scripts/case-study/flip.ts",
       "path": "src/scripts/case-study/flip.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "CsFlip",
+          "tagName": "cs-flip",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "frames",
+              "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "readonly": true
+              }
             },
             {
               "kind": "field",
               "name": "index",
+              "privacy": "private",
+              "default": "0",
+              "internal": true,
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "label",
+              "default": "''",
+              "attribute": "label",
               "type": {
                 "text": "string"
-              },
-              "default": "''",
-              "attribute": "label"
+              }
             },
             {
               "kind": "field",
               "name": "labels",
+              "privacy": "private",
+              "internal": true,
               "type": {
                 "text": "string[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "onKeydown",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: KeyboardEvent) => void"
+              }
             },
             {
               "kind": "method",
               "name": "renderLabel",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
               "parameters": [
                 {
                   "name": "label",
@@ -75,17 +73,17 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
             },
             {
               "kind": "method",
               "name": "select",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "index",
@@ -95,9 +93,17 @@
                 },
                 {
                   "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  },
                   "default": "false"
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             }
           ],
           "attributes": [
@@ -110,12 +116,11 @@
               "fieldName": "label"
             }
           ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "cs-flip",
-          "customElement": true
+          "slots": [
+            {
+              "name": ""
+            }
+          ]
         }
       ],
       "exports": [
@@ -139,33 +144,46 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/case-study/mode-toggle.ts",
       "path": "src/scripts/case-study/mode-toggle.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Read/Skim segmented toggle. Enhances server-rendered buttons in light DOM, so the\npage's own styles apply and the control is visible before upgrade.",
+          "customElement": true,
           "name": "CsModeToggle",
+          "description": "Read/Skim segmented toggle. Enhances server-rendered buttons in light DOM, so the\npage's own styles apply and the control is visible before upgrade.",
+          "tagName": "cs-mode-toggle",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "onClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: Event) => void"
+              }
             },
             {
               "kind": "field",
               "name": "storageKey",
+              "default": "''",
+              "attribute": "storage-key",
               "type": {
                 "text": "string"
-              },
-              "default": "''",
-              "attribute": "storage-key"
+              }
             },
             {
               "kind": "field",
               "name": "sync",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             }
           ],
           "attributes": [
@@ -177,13 +195,7 @@
               "default": "''",
               "fieldName": "storageKey"
             }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "cs-mode-toggle",
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -207,21 +219,28 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/case-study/palette.ts",
       "path": "src/scripts/case-study/palette.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "CsPalette",
+          "tagName": "cs-palette",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "active",
+              "privacy": "private",
+              "default": "0",
+              "internal": true,
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "method",
@@ -237,11 +256,6 @@
               "kind": "method",
               "name": "announce",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "message",
@@ -249,7 +263,12 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -274,10 +293,10 @@
             {
               "kind": "field",
               "name": "config",
+              "privacy": "private",
               "type": {
                 "text": "Config"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "method",
@@ -292,29 +311,26 @@
             {
               "kind": "field",
               "name": "dialog",
+              "privacy": "private",
+              "internal": true,
               "type": {
                 "text": "HTMLDialogElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "filter",
+              "privacy": "private",
+              "default": "''",
+              "internal": true,
               "type": {
                 "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
+              }
             },
             {
               "kind": "method",
               "name": "goTo",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "el",
@@ -322,98 +338,123 @@
                     "text": "HTMLElement"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "home",
+              "privacy": "private",
+              "default": "'sections'",
               "type": {
                 "text": "'quick' | 'sections'"
-              },
-              "privacy": "private",
-              "default": "'sections'"
+              }
             },
             {
               "kind": "field",
               "name": "input",
+              "privacy": "private",
+              "internal": true,
               "type": {
                 "text": "HTMLInputElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "items",
+              "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "Item[]"
-              },
-              "privacy": "private",
-              "readonly": true
+              }
             },
             {
               "kind": "field",
               "name": "mode",
-              "type": {
-                "text": "Mode"
-              },
               "privacy": "private",
               "default": "'sections'",
-              "parsedType": {
-                "text": "'quick' | 'sections' | 'commands' | 'themes'"
+              "internal": true,
+              "type": {
+                "text": "Mode"
               }
             },
             {
               "kind": "field",
               "name": "onCancel",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: Event) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onDialogClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: MouseEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onDocumentClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: MouseEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onGlobalKeydown",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: KeyboardEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onInput",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: InputEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onInputKeydown",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: KeyboardEvent) => void"
+              }
             },
             {
               "kind": "method",
               "name": "open",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "mode",
                   "type": {
                     "text": "Mode"
+                  },
+                  "parsedType": {
+                    "text": "'quick' | 'sections' | 'commands' | 'themes'"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -449,11 +490,6 @@
               "kind": "method",
               "name": "setActive",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "index",
@@ -461,46 +497,49 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "status",
+              "privacy": "private",
+              "default": "''",
+              "internal": true,
               "type": {
                 "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
+              }
             },
             {
               "kind": "field",
               "name": "statusTimer",
+              "privacy": "private",
               "type": {
                 "text": "number | undefined"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "syncThemeName",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "themeBeforePreview",
+              "privacy": "private",
               "type": {
                 "text": "string | undefined"
-              },
-              "privacy": "private"
+              }
             }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "cs-palette",
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -524,176 +563,17 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/scripts/case-study/state.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "currentSection",
-          "return": {
-            "type": {
-              "text": "HTMLElement | undefined"
-            }
-          },
-          "description": "The last section whose top has passed the reading line (50% of the viewport)."
-        },
-        {
-          "kind": "function",
-          "name": "getMode",
-          "return": {
-            "type": {
-              "text": "ReadingMode"
-            }
-          }
-        },
-        {
-          "kind": "function",
-          "name": "getTheme",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          }
-        },
-        {
-          "kind": "function",
-          "name": "sections",
-          "return": {
-            "type": {
-              "text": "HTMLElement[]"
-            }
-          }
-        },
-        {
-          "kind": "function",
-          "name": "setMode",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "mode",
-              "type": {
-                "text": "ReadingMode"
-              }
-            },
-            {
-              "name": "storageKey",
-              "optional": true,
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "setTheme",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "id",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "options",
-              "default": "{}",
-              "type": {
-                "text": "{ persist?: boolean; storageKey?: string }"
-              }
-            }
-          ],
-          "description": "Applies a theme. `persist: false` previews it without storing the choice."
-        },
-        {
-          "kind": "variable",
-          "name": "stateChanged",
-          "type": {
-            "text": "string"
-          },
-          "default": "'cs-state-changed'"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "currentSection",
-          "declaration": {
-            "name": "currentSection",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getMode",
-          "declaration": {
-            "name": "getMode",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "getTheme",
-          "declaration": {
-            "name": "getTheme",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "sections",
-          "declaration": {
-            "name": "sections",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "setMode",
-          "declaration": {
-            "name": "setMode",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "setTheme",
-          "declaration": {
-            "name": "setTheme",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "stateChanged",
-          "declaration": {
-            "name": "stateChanged",
-            "module": "src/scripts/case-study/state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/case-study/tooltip.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
+      "source": "src/scripts/components/heros/base.ts",
       "path": "src/scripts/components/heros/base.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": false,
           "name": "HeroImageBase",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "method",
@@ -708,14 +588,14 @@
             {
               "kind": "method",
               "name": "renderMouseGrid",
-              "privacy": "private"
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              }
             }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -731,12 +611,18 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/components/heros/error-image.ts",
       "path": "src/scripts/components/heros/error-image.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "ErrorImage",
+          "tagName": "d-error-image",
+          "superclass": {
+            "name": "HeroImageBase",
+            "module": "src/scripts/components/heros/base.ts"
+          },
           "members": [
             {
               "kind": "method",
@@ -744,7 +630,7 @@
               "privacy": "protected",
               "return": {
                 "type": {
-                  "text": "TemplateResult"
+                  "text": "TemplateResult<1>"
                 }
               },
               "inheritedFrom": {
@@ -756,18 +642,17 @@
               "kind": "method",
               "name": "renderMouseGrid",
               "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              },
               "inheritedFrom": {
                 "name": "HeroImageBase",
                 "module": "src/scripts/components/heros/base.ts"
               }
             }
-          ],
-          "superclass": {
-            "name": "HeroImageBase",
-            "module": "/src/scripts/components/heros/base"
-          },
-          "tagName": "d-error-image",
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -791,46 +676,45 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/components/icons/icon-library.ts",
       "path": "src/scripts/components/icons/icon-library.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "IconLibrary",
+          "tagName": "d-icon-library",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "icon",
+              "attribute": "icon",
               "type": {
-                "text": "string | undefined"
-              },
-              "attribute": "icon"
+                "text": "string"
+              }
             },
             {
               "kind": "field",
               "name": "icons",
-              "type": {
-                "text": "object"
-              },
               "static": true,
-              "default": "{ close: icons.close, envelope: icons.mail, github: icons.gitHubInverted, 'link-external': icons.linkExternal, 'arrow-up': icons.arrowUp, phone: icons.phone, bluesky: icons.bluesky, linkedin: icons.linkedin, dribbble: icons.dribbble, codepen: icons.codepen, }"
+              "type": {
+                "text": "{ close: TemplateResult<2>; envelope: TemplateResult<2>; github: TemplateResult<2>; 'link-external': TemplateResult<2>; ... 5 more ...; codepen: TemplateResult<...>; }"
+              }
             }
           ],
           "attributes": [
             {
               "name": "icon",
               "type": {
-                "text": "string | undefined"
+                "text": "string"
               },
               "fieldName": "icon"
             }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-icon-library",
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -854,18 +738,18 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/components/icons/icon.ts",
       "path": "src/scripts/components/icons/icon.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "Icon",
+          "tagName": "d-icon",
           "superclass": {
             "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-icon",
-          "customElement": true
+            "module": "lit"
+          }
         }
       ],
       "exports": [
@@ -889,223 +773,83 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/scripts/components/icons/icons.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "arrowUp",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13.854 7l-5-5h-.707l-5 5 .707.707L8 3.561V14h1V3.56l4.146 4.147.708-.707z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "bluesky",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 600 530\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M135.72 44.03C202.21 93.93 273.74 195.1 300 249.4c26.26-54.3 97.78-155.47 164.28-205.37C512.26 8.04 590-19.31 590 69.37c0 17.7-10.16 148.83-16.12 170.13-20.74 74.05-96.27 92.94-163.43 81.5 117.4 19.98 147.27 86.18 82.79 152.39-122.45 125.7-175.99-31.5-189.7-71.78-2.55-7.59-3.5-9.96-3.54-7.74-.04-2.22-1 .15-3.55 7.74-13.7 40.28-67.24 197.48-189.7 71.78-64.48-66.21-34.6-132.41 82.79-152.39-67.16 11.44-142.69-7.45-163.43-81.5C20.16 218.2 10 87.07 10 69.37c0-88.68 77.74-61.33 125.72-25.34z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "close",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M8 8.707l3.646 3.647.708-.707L8.707 8l3.647-3.646-.707-.708L8 7.293 4.354 3.646l-.707.708L7.293 8l-3.646 3.646.707.708L8 8.707z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "codepen",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2\"/><line x1=\"12\" y1=\"22\" x2=\"12\" y2=\"15.5\"/><polyline points=\"22 8.5 12 15.5 2 8.5\"/><polyline points=\"2 15.5 12 8.5 22 15.5\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"8.5\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "dribbble",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c6.616 0 12-5.373 12-12S18.616 0 12 0zm9.949 6.927c1.247 1.998 2.027 4.398 2.05 6.92-2.92-.598-5.91-.612-8.8.04-.16-.4-.32-.79-.49-1.17 3.16-1.29 5.59-3.27 7.24-5.79zm-2.04-2.41c-1.55 2.32-3.79 4.15-6.74 5.34-1.36-2.5-2.85-4.6-4.46-6.3 1.06-.29 2.16-.45 3.29-.45 2.95 0 5.66 1.05 7.91 2.91-.01-.5-.01.5 0 .5zM8.27 2.04c1.65 1.6 3.18 3.65 4.59 6.15-3.32 1-7 1.42-10.65 1.22.96-3.4 3.39-6.2 6.06-7.37zM2.04 12.27c0-.27.01-.53.03-.79 3.95.22 7.92-.31 11.54-1.45.27.57.51 1.15.72 1.74-3.65 1.07-6.66 3.49-8.39 6.95-2.36-1.79-3.9-4.61-3.9-7.95v-.5zm5.42 9.55c1.46-3.08 4.05-5.18 7.18-6.16.95 2.95 1.52 5.95 1.69 8.97-1.18.45-2.45.7-3.79.7-1.91 0-3.69-.55-5.08-1.51zm8.95.85c-.18-2.89-.72-5.74-1.6-8.55 2.59-.46 5.21-.41 7.79.16-.5 3.93-2.96 7.25-6.19 8.39z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "gitHubInverted",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M7.976 0A7.977 7.977 0 0 0 0 7.976c0 3.522 2.3 6.507 5.431 7.584.392.049.538-.196.538-.392v-1.37c-2.201.49-2.69-1.076-2.69-1.076-.343-.93-.881-1.175-.881-1.175-.734-.489.048-.489.048-.489.783.049 1.224.832 1.224.832.734 1.223 1.859.88 2.3.685.048-.538.293-.88.489-1.076-1.762-.196-3.621-.881-3.621-3.964 0-.88.293-1.566.832-2.153-.05-.147-.343-.978.098-2.055 0 0 .685-.196 2.201.832.636-.196 1.322-.245 2.007-.245s1.37.098 2.006.245c1.517-1.027 2.202-.832 2.202-.832.44 1.077.146 1.908.097 2.104a3.16 3.16 0 0 1 .832 2.153c0 3.083-1.86 3.719-3.62 3.915.293.244.538.733.538 1.467v2.202c0 .196.146.44.538.392A7.984 7.984 0 0 0 16 7.976C15.951 3.572 12.38 0 7.976 0z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "linkedin",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "linkExternal",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M1.5 1H6v1H2v12h12v-4h1v4.5l-.5.5h-13l-.5-.5v-13l.5-.5z\"/><path d=\"M15 1.5V8h-1V2.707L7.243 9.465l-.707-.708L13.293 2H8V1h6.5l.5.5z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "mail",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M1 3.5l.5-.5h13l.5.5v9l-.5.5h-13l-.5-.5v-9zm1 1.035V12h12V4.536L8.31 8.9H7.7L2 4.535zM13.03 4H2.97L8 7.869 13.03 4z\"/></svg>`"
-        },
-        {
-          "kind": "variable",
-          "name": "phone",
-          "default": "svg`<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"currentColor\"><path d=\"M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z\"/></svg>`"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "arrowUp",
-          "declaration": {
-            "name": "arrowUp",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "bluesky",
-          "declaration": {
-            "name": "bluesky",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "close",
-          "declaration": {
-            "name": "close",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "codepen",
-          "declaration": {
-            "name": "codepen",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "dribbble",
-          "declaration": {
-            "name": "dribbble",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "gitHubInverted",
-          "declaration": {
-            "name": "gitHubInverted",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "linkedin",
-          "declaration": {
-            "name": "linkedin",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "linkExternal",
-          "declaration": {
-            "name": "linkExternal",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "mail",
-          "declaration": {
-            "name": "mail",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "phone",
-          "declaration": {
-            "name": "phone",
-            "module": "src/scripts/components/icons/icons.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
+      "source": "src/scripts/components/landing/brackets.ts",
       "path": "src/scripts/components/landing/brackets.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "Brackets",
+          "tagName": "d-brackets",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "arms",
+              "privacy": "private",
               "type": {
                 "text": "Record<Side, SVGGElement>"
-              },
-              "privacy": "private",
-              "parsedType": {
-                "text": "{ blue: SVGGElement, red: SVGGElement }"
               }
             },
             {
               "kind": "method",
               "name": "arriveAtHash",
+              "description": "Staging and late upgrades move the sections, so a link straight to one has to keep landing until they settle.",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "description": "Staging and late upgrades move the sections, so a link straight to one has to keep landing until they settle."
+              }
             },
             {
               "kind": "field",
               "name": "arrivingAt",
+              "privacy": "private",
               "type": {
-                "text": "HTMLElement | undefined"
-              },
-              "privacy": "private"
+                "text": "HTMLElement"
+              }
             },
             {
               "kind": "field",
               "name": "backdrop",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "connect",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "content",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "contentHeight",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "method",
               "name": "diamond",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
               "parameters": [
                 {
                   "name": "blue",
@@ -1125,50 +869,51 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "dock",
-              "type": {
-                "text": "object"
-              },
               "privacy": "private",
-              "default": "{ scale: 1, x: 0, y: 0 }"
+              "type": {
+                "text": "{ scale: number; x: number; y: number; }"
+              }
             },
             {
               "kind": "field",
               "name": "facetElements",
+              "privacy": "private",
               "type": {
                 "text": "SVGPolygonElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "frame",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(now: number) => void"
+              }
             },
             {
               "kind": "field",
               "name": "frameRequest",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "method",
               "name": "frameStaged",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "now",
@@ -1176,7 +921,12 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -1191,90 +941,88 @@
             {
               "kind": "field",
               "name": "height",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "hero",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "heroReach",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "heroScale",
+              "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "readonly": true
+              }
             },
             {
-              "kind": "method",
+              "kind": "field",
               "name": "holdArrival",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "readonly": true,
+              "type": {
+                "text": "() => void"
               }
             },
             {
               "kind": "field",
               "name": "intro",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "introStart",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "joint",
+              "privacy": "private",
               "type": {
                 "text": "SVGGElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "landing",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "lineElements",
+              "privacy": "private",
               "type": {
                 "text": "SVGGElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "method",
@@ -1289,83 +1037,93 @@
             {
               "kind": "method",
               "name": "measureDock",
+              "description": "Where the finished mark parks: beside the contact copy, or above it on a narrow screen.",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "description": "Where the finished mark parks: beside the contact copy, or above it on a narrow screen."
+              }
             },
             {
               "kind": "method",
               "name": "measureHero",
+              "description": "The brackets sit exactly as far apart as the words need.",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "description": "The brackets sit exactly as far apart as the words need."
+              }
             },
             {
               "kind": "field",
               "name": "nearness",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "number[]"
+              }
             },
             {
               "kind": "field",
               "name": "onClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: MouseEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onFocusIn",
+              "description": "Focus can reach the work while the brackets still cover it, so open them first.",
               "privacy": "private",
               "readonly": true,
-              "description": "Focus can reach the work while the brackets still cover it, so open them first."
+              "type": {
+                "text": "(e: FocusEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onHashChange",
+              "description": "The browser jumps to where a pinned section happens to be, so jump again unless this is a trip back or forward.",
               "privacy": "private",
               "readonly": true,
-              "description": "The browser jumps to where a pinned section happens to be, so jump again unless this is a trip back or forward."
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "onPointerLeave",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "onPointerMove",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: PointerEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "phase",
-              "type": {
-                "text": "LandingPhase | undefined"
-              },
               "privacy": "private",
-              "parsedType": {
-                "text": "'static' | 'hero' | 'opening' | 'work' | 'closing' | 'connect' | undefined"
+              "type": {
+                "text": "LandingPhase"
               }
             },
             {
               "kind": "method",
               "name": "place",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
               "parameters": [
                 {
                   "name": "pose",
@@ -1373,24 +1131,29 @@
                     "text": "Pose"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "pointer",
-              "type": {
-                "text": "{ x: number; y: number } | undefined"
-              },
               "privacy": "private",
-              "parsedType": {
-                "text": "{ x: number, y: number } | undefined"
+              "type": {
+                "text": "{ x: number; y: number }"
               }
             },
             {
               "kind": "field",
               "name": "reducedMotion",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
             },
             {
               "kind": "method",
@@ -1403,45 +1166,53 @@
                     "text": "Side"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "TemplateResult<2>"
+                }
+              }
             },
             {
               "kind": "method",
               "name": "renderJoint",
-              "privacy": "private"
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<2>"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "requestFrame",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "reset",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "resizeObserver",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
               "privacy": "private",
-              "parsedType": {
-                "text": "{ disconnect: () => void, observe: (target: Element, options?: undefined | { box?: 'border-box' | 'content-box' | 'device-pixel-content-box' }) => void, unobserve: (target: Element) => void } | undefined"
+              "type": {
+                "text": "ResizeObserver"
               }
             },
             {
               "kind": "method",
               "name": "scrollPositionOf",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
               "parameters": [
                 {
                   "name": "target",
@@ -1449,17 +1220,17 @@
                     "text": "Element"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              }
             },
             {
               "kind": "method",
               "name": "setPhase",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "phase",
@@ -1467,17 +1238,17 @@
                     "text": "LandingPhase"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
               "name": "setStaged",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "staged",
@@ -1485,50 +1256,59 @@
                     "text": "boolean"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "stage",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement"
-              },
-              "privacy": "private"
+              }
             },
             {
               "kind": "field",
               "name": "staged",
+              "privacy": "private",
+              "readonly": true,
               "type": {
                 "text": "boolean"
-              },
-              "privacy": "private",
-              "readonly": true
+              }
             },
             {
               "kind": "field",
               "name": "subscriptions",
+              "privacy": "private",
               "type": {
                 "text": "Disposable[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "width",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             }
           ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-brackets",
-          "customElement": true
+          "events": [
+            {
+              "name": "d-landing-phase",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "LandingPhase"
+              }
+            }
+          ]
         }
       ],
       "exports": [
@@ -1552,207 +1332,77 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/scripts/components/landing/geometry.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "facets",
-          "type": {
-            "text": "Facet[]"
-          },
-          "default": "[...facetsFor('red'), ...facetsFor('blue')]"
-        },
-        {
-          "kind": "variable",
-          "name": "innerCorner",
-          "type": {
-            "text": "{ blue: 149.8, red: 74.9 }"
-          },
-          "default": "{ blue: 149.8, red: 74.9 }",
-          "description": "Distance from the mark's vertical centre line to each arm's inner corner."
-        },
-        {
-          "kind": "variable",
-          "name": "innerCornerX",
-          "type": {
-            "text": "{ blue: 224.7, red: 449.4 }"
-          },
-          "default": "{ blue: 224.7, red: 449.4 }"
-        },
-        {
-          "kind": "variable",
-          "name": "markHeight",
-          "type": {
-            "text": "number"
-          },
-          "default": "899"
-        },
-        {
-          "kind": "variable",
-          "name": "markMiddle"
-        },
-        {
-          "kind": "variable",
-          "name": "markWidth",
-          "type": {
-            "text": "number"
-          },
-          "default": "749"
-        },
-        {
-          "kind": "variable",
-          "name": "outlines",
-          "type": {
-            "text": "Record<Side, string>"
-          },
-          "default": "{ red: 'M299.6 0H0L449.4 449.5L0 899H299.6L749 449.5Z', blue: 'M374.5 0H674.1L224.7 449.5L674.1 899H374.5L74.9 599.333V299.667Z', }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "facets",
-          "declaration": {
-            "name": "facets",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "innerCorner",
-          "declaration": {
-            "name": "innerCorner",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "innerCornerX",
-          "declaration": {
-            "name": "innerCornerX",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "markHeight",
-          "declaration": {
-            "name": "markHeight",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "markMiddle",
-          "declaration": {
-            "name": "markMiddle",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "markWidth",
-          "declaration": {
-            "name": "markWidth",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "outlines",
-          "declaration": {
-            "name": "outlines",
-            "module": "src/scripts/components/landing/geometry.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/components/landing/header.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "watchLandingHeader",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "description": "Keeps the landing header in the colors of whatever section is behind it."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "watchLandingHeader",
-          "declaration": {
-            "name": "watchLandingHeader",
-            "module": "src/scripts/components/landing/header.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
+      "source": "src/scripts/components/landing/theme-picker.ts",
       "path": "src/scripts/components/landing/theme-picker.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Previews a theme on hover and keeps it on click, recoloring the section around its slotted buttons.",
+          "customElement": true,
           "name": "ThemePicker",
+          "description": "Previews a theme on hover and keeps it on click, recoloring the section around its slotted buttons.",
+          "tagName": "d-theme-picker",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "canHover",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
             },
             {
               "kind": "field",
               "name": "hoverTimer",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "images",
+              "privacy": "private",
               "type": {
                 "text": "HTMLImageElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "onClick",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: MouseEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onPointerLeave",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: PointerEvent) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onPointerOver",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "(e: PointerEvent) => void"
+              }
             },
             {
               "kind": "method",
               "name": "optionFor",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | undefined"
-                }
-              },
               "parameters": [
                 {
                   "name": "e",
@@ -1760,59 +1410,61 @@
                     "text": "Event"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "options",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "picked",
+              "privacy": "private",
+              "default": "''",
               "type": {
                 "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
+              }
             },
             {
               "kind": "field",
               "name": "pictures",
+              "description": "Id of the element holding one picture per theme.",
+              "default": "''",
+              "attribute": "pictures",
               "type": {
                 "text": "string"
-              },
-              "default": "''",
-              "description": "Id of the element holding one picture per theme.",
-              "attribute": "pictures"
+              }
             },
             {
               "kind": "field",
               "name": "preload",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "section",
+              "privacy": "private",
               "type": {
-                "text": "HTMLElement | undefined"
-              },
-              "privacy": "private"
+                "text": "HTMLElement"
+              }
             },
             {
               "kind": "method",
               "name": "show",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "id",
@@ -1820,26 +1472,26 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "shown",
+              "privacy": "private",
+              "default": "''",
               "type": {
                 "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
+              }
             },
             {
               "kind": "method",
               "name": "showPicture",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Promise<void>"
-                }
-              },
               "parameters": [
                 {
                   "name": "id",
@@ -1847,17 +1499,17 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
             },
             {
               "kind": "method",
               "name": "showSoon",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "id",
@@ -1865,44 +1517,58 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "subscriptions",
+              "privacy": "private",
               "type": {
                 "text": "Disposable[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "wipes",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             }
           ],
           "attributes": [
             {
               "name": "pictures",
+              "description": "Id of the element holding one picture per theme.",
               "type": {
                 "text": "string"
               },
               "default": "''",
-              "description": "Id of the element holding one picture per theme.",
               "fieldName": "pictures"
             }
           ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-theme-picker",
-          "customElement": true
+          "events": [
+            {
+              "name": "d-landing-theme",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "string"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ]
         }
       ],
       "exports": [
@@ -1926,188 +1592,198 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/scripts/components/landing/wipe.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "wipeIn",
-          "return": {
-            "type": {
-              "text": "Promise<void>"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "HTMLElement"
-              }
-            }
-          ],
-          "description": "Reveals an element from left to right behind a bracket-shaped edge."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "wipeIn",
-          "declaration": {
-            "name": "wipeIn",
-            "module": "src/scripts/components/landing/wipe.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
+      "source": "src/scripts/components/landing/workflow-steps.ts",
       "path": "src/scripts/components/landing/workflow-steps.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "Draws the workflow as a commit graph beside (or, on phones, above) its slotted list of steps.",
+          "customElement": true,
           "name": "WorkflowSteps",
+          "description": "Draws the workflow as a commit graph beside (or, on phones, above) its slotted list of steps.",
+          "tagName": "d-workflow-steps",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "along",
+              "privacy": "private",
+              "internal": true,
               "type": {
                 "text": "number[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "buttons",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "caption",
+              "description": "Id of the element that repeats the current step's sentence on phones.",
+              "default": "''",
+              "attribute": "caption",
               "type": {
                 "text": "string"
-              },
-              "default": "''",
-              "description": "Id of the element that repeats the current step's sentence on phones.",
-              "attribute": "caption"
+              }
             },
             {
               "kind": "field",
               "name": "current",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "focused",
+              "privacy": "private",
+              "internal": true,
               "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
+                "text": "number"
+              }
             },
             {
               "kind": "field",
               "name": "gallery",
+              "privacy": "private",
               "type": {
-                "text": "HTMLElement | undefined"
-              },
-              "privacy": "private"
+                "text": "HTMLElement"
+              }
             },
             {
               "kind": "field",
               "name": "glideRequest",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "field",
               "name": "hovered",
+              "privacy": "private",
+              "internal": true,
               "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
+                "text": "number"
+              }
             },
             {
               "kind": "field",
               "name": "labels",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "method",
               "name": "measure",
+              "description": "Where each node sits along the trunk once everything has come to rest.",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "number[]"
                 }
-              },
-              "description": "Where each node sits along the trunk once everything has come to rest."
+              }
+            },
+            {
+              "kind": "field",
+              "name": "nearbyObserver",
+              "privacy": "private",
+              "type": {
+                "text": "IntersectionObserver"
+              }
             },
             {
               "kind": "field",
               "name": "onLayoutChange",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "onSwipe",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "openness",
+              "privacy": "private",
+              "internal": true,
               "type": {
                 "text": "number[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "panels",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "phone",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pictureRequest",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
               "name": "pictures",
+              "description": "Id of the element whose children are the steps' pictures.",
+              "default": "''",
+              "attribute": "pictures",
               "type": {
                 "text": "string"
-              },
-              "default": "''",
-              "description": "Id of the element whose children are the steps' pictures.",
-              "attribute": "pictures"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "preload",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "reducedMotion",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
             },
             {
               "kind": "method",
@@ -2122,7 +1798,12 @@
             {
               "kind": "method",
               "name": "renderGraph",
-              "privacy": "private"
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              }
             },
             {
               "kind": "method",
@@ -2147,28 +1828,25 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "TemplateResult<2>"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "resizeObserver",
-              "type": {
-                "text": "ResizeObserver | undefined"
-              },
               "privacy": "private",
-              "parsedType": {
-                "text": "{ disconnect: () => void, observe: (target: Element, options?: undefined | { box?: 'border-box' | 'content-box' | 'device-pixel-content-box' }) => void, unobserve: (target: Element) => void } | undefined"
+              "type": {
+                "text": "ResizeObserver"
               }
             },
             {
               "kind": "method",
               "name": "select",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "index",
@@ -2182,30 +1860,36 @@
                     "text": "boolean"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "settle",
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "method",
               "name": "showPicture",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
-                {
-                  "name": "previous",
-                  "type": {
-                    "text": "number"
-                  }
-                },
                 {
                   "name": "index",
                   "type": {
@@ -2218,26 +1902,26 @@
                     "text": "boolean"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "slideTimer",
+              "privacy": "private",
+              "default": "0",
               "type": {
                 "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
+              }
             },
             {
               "kind": "method",
               "name": "slideTo",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
               "parameters": [
                 {
                   "name": "index",
@@ -2251,61 +1935,63 @@
                     "text": "ScrollBehavior"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "slidingTo",
+              "privacy": "private",
               "type": {
-                "text": "number | undefined"
-              },
-              "privacy": "private"
+                "text": "number"
+              }
             },
             {
               "kind": "field",
               "name": "steps",
+              "privacy": "private",
               "type": {
                 "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             },
             {
               "kind": "field",
               "name": "subscriptions",
+              "privacy": "private",
               "type": {
                 "text": "Disposable[]"
-              },
-              "privacy": "private",
-              "default": "[]"
+              }
             }
           ],
           "attributes": [
             {
               "name": "caption",
+              "description": "Id of the element that repeats the current step's sentence on phones.",
               "type": {
                 "text": "string"
               },
               "default": "''",
-              "description": "Id of the element that repeats the current step's sentence on phones.",
               "fieldName": "caption"
             },
             {
               "name": "pictures",
+              "description": "Id of the element whose children are the steps' pictures.",
               "type": {
                 "text": "string"
               },
               "default": "''",
-              "description": "Id of the element whose children are the steps' pictures.",
               "fieldName": "pictures"
             }
           ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-workflow-steps",
-          "customElement": true
+          "slots": [
+            {
+              "name": ""
+            }
+          ]
         }
       ],
       "exports": [
@@ -2329,71 +2015,111 @@
     },
     {
       "kind": "javascript-module",
+      "source": "src/scripts/components/modes-menu.ts",
       "path": "src/scripts/components/modes-menu.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "customElement": true,
           "name": "ModesMenu",
+          "tagName": "d-modes-menu",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
           "members": [
             {
               "kind": "field",
               "name": "accent",
-              "type": {
-                "text": "Accent"
-              },
               "privacy": "private",
               "default": "'mix'",
-              "parsedType": {
-                "text": "'blue' | 'red' | 'mix'"
+              "internal": true,
+              "type": {
+                "text": "Accent"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "darkQuery",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
               }
             },
             {
               "kind": "field",
               "name": "onAccentChange",
-              "privacy": "private"
+              "privacy": "private",
+              "type": {
+                "text": "(event: Event) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onPopoverToggle",
-              "privacy": "private"
+              "privacy": "private",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPreferenceChange",
+              "privacy": "private",
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "onSchemeChange",
-              "privacy": "private"
+              "privacy": "private",
+              "type": {
+                "text": "(event: Event) => void"
+              }
             },
             {
               "kind": "field",
               "name": "onTriggerClick",
-              "privacy": "private"
+              "privacy": "private",
+              "type": {
+                "text": "() => void"
+              }
             },
             {
               "kind": "field",
               "name": "open",
+              "privacy": "private",
+              "default": "false",
+              "internal": true,
               "type": {
                 "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
+              }
             },
             {
               "kind": "field",
               "name": "popoverEl",
+              "privacy": "private",
+              "internal": true,
               "type": {
-                "text": "HTMLElement | undefined"
-              },
-              "privacy": "private"
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "prefersDark",
+              "privacy": "private",
+              "default": "false",
+              "internal": true,
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
               "name": "renderGroup",
               "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
               "parameters": [
                 {
                   "name": "legend",
@@ -2419,27 +2145,24 @@
                     "text": "string"
                   }
                 }
-              ]
+              ],
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
             },
             {
               "kind": "field",
               "name": "scheme",
-              "type": {
-                "text": "Scheme"
-              },
               "privacy": "private",
               "default": "'auto'",
-              "parsedType": {
-                "text": "'dark' | 'light' | 'auto'"
+              "internal": true,
+              "type": {
+                "text": "Scheme"
               }
             }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "d-modes-menu",
-          "customElement": true
+          ]
         }
       ],
       "exports": [
@@ -2457,676 +2180,6 @@
           "declaration": {
             "name": "ModesMenu",
             "module": "src/scripts/components/modes-menu.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/error.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/home.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/main.ts",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/system/disposable.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "toAsyncDisposable",
-          "return": {
-            "type": {
-              "text": "AsyncDisposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "dispose",
-              "type": {
-                "text": "() => Promise<void>"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "{ once: boolean }"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "toDisposable",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "dispose",
-              "type": {
-                "text": "() => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "{ once: boolean }"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "toAsyncDisposable",
-          "declaration": {
-            "name": "toAsyncDisposable",
-            "module": "src/scripts/system/disposable.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "toDisposable",
-          "declaration": {
-            "name": "toDisposable",
-            "module": "src/scripts/system/disposable.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/system/events.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "delegateOn",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "selector",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "(e: (GlobalEventHandlersEventMap | ElementEventMap)[K], target: Element) => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "on",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Window"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "(e: WindowEventMap[K]) => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "on",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Document"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "(e: DocumentEventMap[K]) => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "on",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "(e: ElementEventMap[K]) => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "on",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "(e: GlobalEventHandlersEventMap[K]) => void"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "on",
-          "return": {
-            "type": {
-              "text": "Disposable"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element | Document | Window | HTMLElement"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "K"
-              }
-            },
-            {
-              "name": "listener",
-              "type": {
-                "text": "EventListenerOrEventListenerObject"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "boolean | AddEventListenerOptions"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "onReady",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "target",
-              "type": {
-                "text": "Document | Window"
-              }
-            },
-            {
-              "name": "callback",
-              "type": {
-                "text": "() => void"
-              }
-            },
-            {
-              "name": "thisArg",
-              "optional": true,
-              "type": {
-                "text": "unknown"
-              }
-            },
-            {
-              "name": "callIfReady",
-              "default": "true"
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "delegateOn",
-          "declaration": {
-            "name": "delegateOn",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "on",
-          "declaration": {
-            "name": "on",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "on",
-          "declaration": {
-            "name": "on",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "on",
-          "declaration": {
-            "name": "on",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "on",
-          "declaration": {
-            "name": "on",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "on",
-          "declaration": {
-            "name": "on",
-            "module": "src/scripts/system/events.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "onReady",
-          "declaration": {
-            "name": "onReady",
-            "module": "src/scripts/system/events.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/system/function.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "once",
-          "return": {
-            "type": {
-              "text": "T"
-            }
-          },
-          "parameters": [
-            {
-              "name": "func",
-              "type": {
-                "text": "T"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "once",
-          "declaration": {
-            "name": "once",
-            "module": "src/scripts/system/function.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/system/lit-to-stylesheet.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "litToStyleSheet",
-          "return": {
-            "type": {
-              "text": "CSSStyleSheet[]"
-            }
-          },
-          "parameters": [
-            {
-              "name": "cssResults",
-              "type": {
-                "text": "CSSResult[]"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "litToStyleSheet",
-          "declaration": {
-            "name": "litToStyleSheet",
-            "module": "src/scripts/system/lit-to-stylesheet.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/system/math.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "clamp",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "min",
-              "default": "0"
-            },
-            {
-              "name": "max",
-              "default": "1"
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "easeInOutCubic",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "t",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "easeOutCubic",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "t",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "lerp",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "from",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "to",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "amount",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "progress",
-          "return": {
-            "type": {
-              "text": "number"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "start",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "name": "end",
-              "type": {
-                "text": "number"
-              }
-            }
-          ],
-          "description": "How far `value` has travelled between `start` and `end`, from 0 to 1."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "clamp",
-          "declaration": {
-            "name": "clamp",
-            "module": "src/scripts/system/math.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "easeInOutCubic",
-          "declaration": {
-            "name": "easeInOutCubic",
-            "module": "src/scripts/system/math.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "easeOutCubic",
-          "declaration": {
-            "name": "easeOutCubic",
-            "module": "src/scripts/system/math.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "lerp",
-          "declaration": {
-            "name": "lerp",
-            "module": "src/scripts/system/math.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "progress",
-          "declaration": {
-            "name": "progress",
-            "module": "src/scripts/system/math.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/scripts/utils/hero-watcher.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "watchHeroPosition",
-          "parameters": [
-            {
-              "name": "id",
-              "type": {
-                "text": "string"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "watchHeroPosition",
-          "declaration": {
-            "name": "watchHeroPosition",
-            "module": "src/scripts/utils/hero-watcher.ts"
           }
         }
       ]

@@ -12,7 +12,7 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 - **Lit** 3.x — convention for any new web component (`<d-brackets>`, `<d-theme-picker>`, `<d-workflow-steps>`, `<d-error-image>`, `<d-modes-menu>`).
 - **TypeScript** 5.x. `experimentalDecorators: true` + `useDefineForClassFields: false` to support Lit decorators.
 - **Adobe Fonts (Typekit)** — Acumin Variable + Config Mono, loaded via `<link>` in `BaseLayout`'s head.
-- **pnpm** for package management. Node ≥ 23.
+- **pnpm** for package management. Node ≥ 24.15.
 - **GitHub Pages** target. Repo is a user site (`d13/d13.github.io`) — no base path.
 
 ## Repo layout

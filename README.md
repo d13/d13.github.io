@@ -7,7 +7,7 @@ Personal site for Keith Daulton. Engineering-leader positioning, design-technolo
 - Astro 6 (static output)
 - Lit 3 (web components)
 - TypeScript 5
-- pnpm, Node ≥ 23
+- pnpm, Node ≥ 24.15
 - GitHub Pages (user site — no base path)
 
 ## Run locally

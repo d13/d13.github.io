@@ -11,8 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "cem": "custom-elements-manifest analyze",
-    "cem:watch": "custom-elements-manifest analyze --watch",
+    "cem": "cem generate",
+    "cem:watch": "cem generate --watch",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
@@ -21,7 +21,7 @@
     "lint:css:fix": "stylelint \"src/**/*.{css,astro,ts}\" --fix"
   },
   "engines": {
-    "node": ">23.0.0"
+    "node": ">=24.15.0"
   },
   "dependencies": {
     "astro": "^6.3.1",
@@ -29,13 +29,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "@custom-elements-manifest/analyzer": "^0.11.0",
     "@eslint/js": "^9.30.1",
     "@types/node": "^22.16.2",
     "@typescript-eslint/parser": "^8.36.0",
-    "@wc-toolkit/cem-sorter": "^1.0.1",
-    "@wc-toolkit/jsdoc-tags": "^1.2.1",
-    "@wc-toolkit/type-parser": "^1.4.1",
+    "@wc-toolkit/cem-generator": "^1.2.0",
+    "@wc-toolkit/cem-generator-cli": "^1.0.4",
+    "@wc-toolkit/cem-generator-lit": "^2.0.0",
     "eslint": "^9.30.1",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-lit": "^1.15.0",
