@@ -53,6 +53,12 @@ const talks = [
     sizes: '(width <= 800px) 50vw, (aspect-ratio < 7 / 6) 60vw, 36vw',
   },
 ];
+
+const projects = [
+  { name: 'GitLens', href: 'https://github.com/gitkraken/vscode-gitlens' },
+  { name: 'Web Component AI Tools', href: 'https://github.com/d13/vscode-web-components-ai' },
+  { name: 'This website', href: 'https://github.com/d13/d13.github.io' },
+];
 ---
 
 <BaseLayout bodyClass="page page--home" isHome mode="dark">
@@ -65,14 +71,21 @@ const talks = [
     <div class="landing__stage" data-landing-stage>
       <section class="landing-hero" id="hero" data-landing-hero>
         <h1 class="landing-hero__headline">
-          An engineering<br />leader who <br class="landing-hero__narrow" />makes <br
-            class="landing-hero__wide"
-          />things <br class="landing-hero__narrow" />people <br class="landing-hero__wide" />love <br
-            class="landing-hero__narrow"
-          />to use
+          An engineering
+          <br />
+          leader who <br class="landing-hero__narrow" />
+          makes <br class="landing-hero__wide" />
+          things <br class="landing-hero__narrow" />
+          people <br class="landing-hero__wide" />
+          love <br class="landing-hero__narrow" />
+          to use
         </h1>
         <p class="landing-hero__sub">
-          Fierce advocate for the people<br />building products, and<br />the people using them.
+          Fierce advocate for the people
+          <br />
+          building products, and
+          <br />
+          the people using them.
         </p>
       </section>
       <d-brackets class="landing__brackets" aria-hidden="true"></d-brackets>
@@ -98,45 +111,41 @@ const talks = [
             <p class="work__note">74M+ installs. 4M+ developers a day.</p>
             <d-theme-picker class="theme-picker" pictures="theme-pictures" slot="end">
               <fieldset class="theme-list">
-                <legend class="theme-list__legend">Try it: pick a theme.</legend>
+                <legend class="theme-list__legend">Try it, pick a theme:</legend>
                 <div class="theme-list__options">
-                  {
-                    previewThemes.map(theme => (
-                      <button
-                        type="button"
-                        class="theme-list__option"
-                        data-theme-id={theme.id}
-                        data-background={theme.background}
-                        data-foreground={theme.foreground}
-                        data-shown={theme === initialTheme ? '' : undefined}
-                        aria-pressed={theme === initialTheme ? 'true' : 'false'}
-                      >
-                        <BrandMark
-                          class="theme-list__mark"
-                          style={`--mark-blue: ${theme.markBlue}; --mark-red: ${theme.markRed}`}
-                        />
-                        {theme.name}
-                      </button>
-                    ))
-                  }
+                  {previewThemes.map(theme => (
+                    <button
+                      type="button"
+                      class="theme-list__option"
+                      data-theme-id={theme.id}
+                      data-background={theme.background}
+                      data-foreground={theme.foreground}
+                      data-shown={theme === initialTheme ? '' : undefined}
+                      aria-pressed={theme === initialTheme ? 'true' : 'false'}
+                    >
+                      <BrandMark
+                        class="theme-list__mark"
+                        style={`--mark-blue: ${theme.markBlue}; --mark-red: ${theme.markRed}`}
+                      />
+                      {theme.name}
+                    </button>
+                  ))}
                 </div>
               </fieldset>
             </d-theme-picker>
             <div class="work__picture work__picture--cover" id="theme-pictures" slot="picture">
-              {
-                previewThemes.map(theme => (
-                  <Image
-                    class="theme-picture"
-                    src={graphCapture(theme.id)}
-                    alt={`The GitLens Commit Graph in the ${theme.name} theme`}
-                    widths={[960, 1440, 1920, 2560]}
-                    sizes="(width <= 800px) 900px, max(72vw, 150vh)"
-                    loading={theme === initialTheme ? 'eager' : 'lazy'}
-                    data-theme-id={theme.id}
-                    data-shown={theme === initialTheme ? '' : undefined}
-                  />
-                ))
-              }
+              {previewThemes.map(theme => (
+                <Image
+                  class="theme-picture"
+                  src={graphCapture(theme.id)}
+                  alt={`The GitLens Commit Graph in the ${theme.name} theme`}
+                  widths={[960, 1440, 1920, 2560]}
+                  sizes="(width <= 800px) 900px, max(72vw, 150vh)"
+                  loading={theme === initialTheme ? 'eager' : 'lazy'}
+                  data-theme-id={theme.id}
+                  data-shown={theme === initialTheme ? '' : undefined}
+                />
+              ))}
             </div>
           </WorkSection>
 
@@ -147,34 +156,30 @@ const talks = [
             </p>
             <d-workflow-steps class="workflow" pictures="workflow-pictures" caption="workflow-caption" slot="end">
               <ol class="workflow__steps">
-                {
-                  workflowSteps.map(step => (
-                    <li class="workflow__step" data-current={step.id === defaultStepId ? '' : undefined}>
-                      <button type="button" class="workflow__button">
-                        <span class="workflow__label">{step.label}</span>
-                      </button>
-                      <p class="workflow__caption">{step.caption}</p>
-                    </li>
-                  ))
-                }
+                {workflowSteps.map(step => (
+                  <li class="workflow__step" data-current={step.id === defaultStepId ? '' : undefined}>
+                    <button type="button" class="workflow__button">
+                      <span class="workflow__label">{step.label}</span>
+                    </button>
+                    <p class="workflow__caption">{step.caption}</p>
+                  </li>
+                ))}
               </ol>
             </d-workflow-steps>
             <Fragment slot="picture">
               <div class="work__picture workflow__pictures" id="workflow-pictures">
-                {
-                  workflowSteps.map(step => (
-                    <div class="workflow__picture" data-current={step.id === defaultStepId ? '' : undefined}>
-                      <Image
-                        src={step.picture.src}
-                        alt={step.picture.alt}
-                        style={step.picture.portraitCrop && `--portrait-crop: ${step.picture.portraitCrop}`}
-                        widths={[800, 1200, 1800, 2400]}
-                        sizes="(width <= 800px) 110vw, (aspect-ratio < 1) 110vh, 72vw"
-                        loading={step.id === defaultStepId ? 'eager' : 'lazy'}
-                      />
-                    </div>
-                  ))
-                }
+                {workflowSteps.map(step => (
+                  <div class="workflow__picture" data-current={step.id === defaultStepId ? '' : undefined}>
+                    <Image
+                      src={step.picture.src}
+                      alt={step.picture.alt}
+                      style={step.picture.portraitCrop && `--portrait-crop: ${step.picture.portraitCrop}`}
+                      widths={[800, 1200, 1800, 2400]}
+                      sizes="(width <= 800px) 110vw, (aspect-ratio < 1) 110vh, 72vw"
+                      loading={step.id === defaultStepId ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                ))}
               </div>
               <p class="workflow__live" id="workflow-caption" aria-live="polite"></p>
             </Fragment>
@@ -196,11 +201,15 @@ const talks = [
                 href="https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai"
               >
                 VS Code Marketplace
-                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M3 15L15 3M6 3h9v9"></path>
+                </svg>
               </a>
               <a class="get__link" href="https://open-vsx.org/extension/d13/vscode-web-components-ai">
                 Open VSX
-                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M3 15L15 3M6 3h9v9"></path>
+                </svg>
               </a>
               <p class="get__note">Free. Works with Copilot, Cursor, Claude Code, and more.</p>
             </div>
@@ -229,7 +238,9 @@ const talks = [
               went straight into production. It was Chewy’s first checkout to work on the web and inside the app, and it
               cut the time to load the main content by about 55%.
             </p>
-            <p class="work__end" slot="end">Technical lead, Design Technology, 2019–2022.</p>
+            <p class="work__end" slot="end">
+              Technical lead, Design Technology, 2019–2022.
+            </p>
             <div class="work__picture work__picture--checkout" slot="picture">
               <Image
                 src={checkout}
@@ -268,41 +279,47 @@ const talks = [
             <WorkSection id="public" heading="In public" tone="inverse" picture="start">
               <h3 class="public__heading">Talks at GitKon</h3>
               <ul class="public__list">
-                {
-                  talks.map((talk, i) => (
-                    <li>
-                      <a href={talk.href} data-talk={i + 1}>{talk.title}</a> {talk.year}
-                    </li>
-                  ))
-                }
+                {talks.map((talk, i) => (
+                  <li>
+                    <a class="public__link" href={talk.href} data-talk={i + 1}>
+                      <span class="public__title">{talk.title}</span> <span class="public__year">{talk.year}</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
               <h3 class="public__heading">Open source</h3>
               <ul class="public__list">
-                <li><a href="https://github.com/gitkraken/vscode-gitlens">GitLens</a></li>
-                <li><a href="https://github.com/d13/vscode-web-components-ai">Web Component AI Tools</a></li>
-                <li><a href="https://github.com/d13/d13.github.io">This website</a></li>
+                {projects.map(project => (
+                  <li>
+                    <a class="public__link" href={project.href}>
+                      <span class="public__title">{project.name}</span>
+                      <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true">
+                        <path d="M3 15L15 3M6 3h9v9"></path>
+                      </svg>
+                    </a>
+                  </li>
+                ))}
               </ul>
               <p class="public__end" slot="end">
-                I also contribute to the tools I use, including the <a
-                  href="https://github.com/estruyf/vscode-community-ui-toolkit">VS Code Community UI Toolkit</a
-                >, <a href="https://github.com/SassDoc/sassdoc">SassDoc</a>, and <a
-                  href="https://github.com/alvarotrigo/fullPage.js">fullPage.js</a
-                >.
+                I also contribute to the tools I use, including the{' '}
+                <a href="https://github.com/estruyf/vscode-community-ui-toolkit">VS Code Community UI Toolkit</a>,{' '}
+                <a href="https://github.com/SassDoc/sassdoc">SassDoc</a>, and{' '}
+                <a href="https://github.com/alvarotrigo/fullPage.js">fullPage.js</a>.
               </p>
               <div class="talks" slot="picture">
-                {
-                  talks.map((talk, i) => (
-                    <a class="talks__card" href={talk.href} data-talk={i + 1}>
-                      <Image src={talk.image} alt={`Watch ${talk.title}`} widths={[640, 1280]} sizes={talk.sizes} />
-                    </a>
-                  ))
-                }
+                {talks.map((talk, i) => (
+                  <a class="talks__card" href={talk.href} data-talk={i + 1}>
+                    <Image src={talk.image} alt={`Watch ${talk.title}`} widths={[640, 1280]} sizes={talk.sizes} />
+                  </a>
+                ))}
               </div>
             </WorkSection>
           </div>
 
           <section class="scenic" id="story" aria-labelledby="story-heading">
-            <h2 class="scenic__headline" id="story-heading">I took the <em>scenic route</em></h2>
+            <h2 class="scenic__headline" id="story-heading">
+              I took the <em>scenic route</em>
+            </h2>
             <div class="scenic__copy">
               <p>
                 I wanted to be an artist like my grandmother, and she had me at a canvas by the time I was five. Later,
@@ -329,7 +346,9 @@ const talks = [
     </div>
     <section class="connect" id="connect" aria-labelledby="connect-heading" data-landing-connect>
       <BrandMark class="connect__mark" />
-      <h2 class="connect__headline" id="connect-heading">Let me know what I can <em>do</em> for you</h2>
+      <h2 class="connect__headline" id="connect-heading">
+        Let me know what I can <em>do</em> for you
+      </h2>
       <div class="connect__copy">
         <p>
           Based in South Florida, remote-first. If you’re building something and think I could help, I’d like to hear
@@ -340,17 +359,20 @@ const talks = [
       <ul class="connect__links">
         <li>
           <a class="connect__link" href="mailto:kdaulton@gmail.com">
-            <b class="connect__name">Email</b><span class="connect__address">kdaulton@gmail.com</span>
+            <b class="connect__name">Email</b>
+            <span class="connect__address">kdaulton@gmail.com</span>
           </a>
         </li>
         <li>
           <a class="connect__link" href="https://www.linkedin.com/in/keithdaulton">
-            <b class="connect__name">LinkedIn</b><span class="connect__address">/in/keithdaulton</span>
+            <b class="connect__name">LinkedIn</b>
+            <span class="connect__address">/in/keithdaulton</span>
           </a>
         </li>
         <li>
           <a class="connect__link" href="https://github.com/d13">
-            <b class="connect__name">GitHub</b><span class="connect__address">/d13</span>
+            <b class="connect__name">GitHub</b>
+            <span class="connect__address">/d13</span>
           </a>
         </li>
       </ul>

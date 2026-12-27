@@ -15,7 +15,7 @@ All visual decisions ladder up to tokens declared in the `props.*` layer files u
 
 The Adobe Fonts kit stylesheet (`use.typekit.net/dmv6mus.css`) is loaded via `<link>` in `BaseLayout`'s head — not `@import` — so the preload scanner finds it early.
 
-Theme switching is intent-driven via `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `auto` honours `prefers-color-scheme`. `<d-modes-menu>` in the header sets both attributes and persists them to `localStorage` (`d13:scheme`, `d13:accent`); an inline head script in `BaseLayout` re-applies persisted values before first paint. On `/`, `--color-section-base-*` and `--color-section-inverse-*` swap with the scheme. The accent colors content: `<em>` in the story and contact headlines, link hovers and the Modes square. The logo and brackets are always blue and red, so the hero has no accent.
+Theme switching is intent-driven via `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `auto` honours `prefers-color-scheme`. `<d-modes-menu>` in the header sets both attributes and persists them to `localStorage` (`d13:scheme`, `d13:accent`); an inline head script in `BaseLayout` re-applies persisted values before first paint. On `/`, `--color-section-base-*` and `--color-section-inverse-*` swap with the scheme. The accent colors content: `<em>` in the story and contact headlines, link hovers and the fill of the Modes symbol (a sun or moon for the scheme on screen, so `auto` shows whichever applies; mix fills it half blue, half red). The logo and brackets are always blue and red, so the hero has no accent.
 
 ### Motion tokens
 

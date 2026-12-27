@@ -47,7 +47,7 @@ This repo does not commit a Playwright test runner. Smoke checks run through the
 - `pnpm check` reports `0 errors / 0 warnings / 0 hints`.
 - `pnpm build` ends with `Complete!` and no Vite warnings.
 - Every route in the Playwright pass returns the expected `<title>` and an empty error/warning console.
-- `.landing` on `/` gets `data-staged`, `/404` upgrades to `<d-error-image>`, and `<d-modes-menu>` upgrades on `/`, `/story` and `/404` (visible "Modes" trigger, not bare HTML).
+- `.landing` on `/` gets `data-staged`, `/404` upgrades to `<d-error-image>`, and `<d-modes-menu>` upgrades on `/`, `/story` and `/404` (visible sun or moon symbol, not bare HTML).
 
 ## What's deliberately not tested here
 

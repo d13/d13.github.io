@@ -43,6 +43,9 @@
        declares font-stretch:normal, which clamps the high-level property. */
     --font-width-heading: 85;
     --font-width-base: 105;
+
+    /* KEEP: the widest bold that takes no more room than base weight, so selecting a label can't rewrap it. */
+    --font-width-bold-fit: 93;
   }
 
   /* Dark scheme: lightened weights to offset halation — light-on-dark text
