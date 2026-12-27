@@ -111,9 +111,9 @@ To use the compound config, start Chrome with `--remote-debugging-port=9222` or 
 
 The repo uses git worktrees:
 
+- `main` — the live site. A push here publishes it, so branch from it and leave merging to Keith.
 - `feature/11ty` — read-only reference to the deprecated 11ty implementation.
-- `feature/astro` — this branch; the Astro port.
-- `main` — currently live (still 11ty). Do not touch from this branch.
+- `feature/astro`, `feature/case-study-page` — merged into `main`; don't start new work from them.
 
 ## Where to find things
 

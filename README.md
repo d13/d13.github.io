@@ -1,6 +1,6 @@
 # d13.github.io
 
-Personal site for Keith Daulton. Engineering-leader positioning, design-technologist work, independent practice at D13. Currently being ported from 11ty to Astro on the `feature/astro` branch.
+Personal site for Keith Daulton. Engineering-leader positioning, design-technologist work, independent practice at D13. A push to `main` publishes https://d13.github.io/.
 
 ## Stack
 

@@ -698,4 +698,4 @@ export const reflection = {
 };
 
 export const sourceUrl = 'https://github.com/gitkraken/vscode-gitlens';
-export const pageSourceUrl = 'https://github.com/d13/d13.github.io/blob/feature/case-study-page/src/pages/case-studies/gitlens.astro';
+export const pageSourceUrl = 'https://github.com/d13/d13.github.io/blob/main/src/pages/case-studies/gitlens.astro';
