@@ -4,20 +4,28 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHeader from '../../components/home/HomeHeader.astro';
 import chatLight from '../../assets/projects/wcai/chat-light.webp';
 import chatDark from '../../assets/projects/wcai/chat-dark.webp';
-import manifestsLight from '../../assets/projects/wcai/manifests-light.webp';
-import manifestsDark from '../../assets/projects/wcai/manifests-dark.webp';
-import agentsLight from '../../assets/projects/wcai/set-up-agents-light.webp';
-import agentsDark from '../../assets/projects/wcai/set-up-agents-dark.webp';
+import markupLight from '../../assets/projects/wcai/chat-markup-light.webp';
+import markupDark from '../../assets/projects/wcai/chat-markup-dark.webp';
+import componentLight from '../../assets/projects/wcai/component-light.webp';
+import componentDark from '../../assets/projects/wcai/component-dark.webp';
+import agentsLight from '../../assets/projects/wcai/agents-light.webp';
+import agentsDark from '../../assets/projects/wcai/agents-dark.webp';
+import setUpLight from '../../assets/projects/wcai/set-up-agents-light.webp';
+import setUpDark from '../../assets/projects/wcai/set-up-agents-dark.webp';
 
 const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai';
 const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
 const repo = 'https://github.com/d13/vscode-web-components-ai';
 const guide = `${repo}/blob/main/docs/configure-mcp.md`;
 const chatAlt =
-  'Copilot in VS Code, asked to add a dialog that confirms a deletion. It makes six calls to Web Component AI Tools, to find components, read their details, see how they’re used and learn how to load one, then edits two files.';
-const manifestsAlt =
-  'The Manifests view in VS Code: one local manifest and three dependency manifests, from Web Awesome, emoji-picker-element and media-chrome. media-chrome is excluded.';
+  'Copilot in VS Code, about to add a confirmation step before a file is deleted. It makes three calls to Web Component AI Tools, to find components, get one, and see how it’s used, then edits two files.';
+const markupAlt =
+  'The markup Copilot added to index.html, highlighted: a wa-dialog labelled “Delete file?”, with wa-button elements for Cancel and Delete in its footer slot.';
+const componentAlt =
+  'The Components view in VS Code. wa-dialog is open to its import, the parts of its API with their counts, its four events, and the two places the project uses it.';
 const agentsAlt =
+  'The Agents view in VS Code. GitHub Copilot is built in, Claude Code and Cursor are set up, and Codex, Gemini CLI and Kiro are not set up.';
+const setUpAlt =
   'The Set Up Agents picker in VS Code, listing Claude Code, Cursor, Codex, Gemini CLI and Kiro with the config file for each. Claude Code and Cursor are selected.';
 const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1 11.1 12 6.6Z';
 ---
@@ -159,19 +167,33 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </div>
         </div>
         <figure class="today__shot">
-          <Image class="shot--light" src={chatLight} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 100vw, 64vw" />
-          <Image class="shot--dark" src={chatDark} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 100vw, 64vw" />
+          <Image class="shot--light" src={chatLight} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--dark" src={chatDark} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--light" src={markupLight} alt={markupAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--dark" src={markupDark} alt={markupAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
+          <figcaption>Copilot looks up the dialog, then writes it with your real components.</figcaption>
         </figure>
       </div>
-      <div class="today__row today__row--flip">
+      <div class="today__row today__row--views">
         <div class="feature">
-          <h3 class="feature__title">Shows you what it found</h3>
-          <p>The Manifests view lists each manifest and where it came from. Exclude any you don’t want agents to see.</p>
+          <h3 class="feature__title">Shows you every component</h3>
+          <p>
+            The Components view lists your project’s own components, then every library it finds. Open a component to see
+            its import, its API, and where you use it. Exclude any library you don’t want agents to see.
+          </p>
         </div>
-        <figure class="today__view">
-          <Image class="shot--light" src={manifestsLight} alt={manifestsAlt} widths={[960, 1440, 1908]} sizes="(width <= 800px) 640px, 60vw" />
-          <Image class="shot--dark" src={manifestsDark} alt={manifestsAlt} widths={[960, 1440, 1908]} sizes="(width <= 800px) 640px, 60vw" />
+        <figure class="today__view today__view--component">
+          <Image class="shot--light" src={componentLight} alt={componentAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) 100vw, max(380px, 38vw)" />
+          <Image class="shot--dark" src={componentDark} alt={componentAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) 100vw, max(380px, 38vw)" />
         </figure>
+        <div class="feature today__agents">
+          <h3 class="feature__title">Shows you which agents are ready</h3>
+          <p>The Agents view lists the agents set up in each project, and sets up the rest.</p>
+          <figure class="today__view">
+            <Image class="shot--light" src={agentsLight} alt={agentsAlt} widths={[380, 760, 1140]} sizes="max(380px, 30.4vw)" />
+            <Image class="shot--dark" src={agentsDark} alt={agentsAlt} widths={[380, 760, 1140]} sizes="max(380px, 30.4vw)" />
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -201,10 +223,10 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <ol role="list">
               <li>Install the extension from <a class="band__link" href={openVsx} target="_blank" rel="noopener">Open VSX</a>.</li>
               <li>
-                Run <b>Web Components AI: Set Up Agents…</b> from the command palette, and pick your agents.
+                Run <b>Set Up Agents…</b> from the Agents view or the command palette, and pick your agents.
                 <figure class="notice">
-                  <Image class="shot--light" src={agentsLight} alt={agentsAlt} widths={[567, 1134, 1701]} sizes="567px" />
-                  <Image class="shot--dark" src={agentsDark} alt={agentsAlt} widths={[567, 1134, 1701]} sizes="567px" />
+                  <Image class="shot--light" src={setUpLight} alt={setUpAlt} widths={[602, 1204, 1806]} sizes="602px" />
+                  <Image class="shot--dark" src={setUpDark} alt={setUpAlt} widths={[602, 1204, 1806]} sizes="602px" />
                 </figure>
               </li>
               <li>Commit the files it writes, so everyone on the project gets the server.</li>
@@ -214,8 +236,8 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
               use it. The server needs Node.js 22 or later.
             </p>
             <p>
-              Updating from version 1? Remove its <code>wcai</code> server from your MCP settings first. Its address no
-              longer works, and set-up won’t replace it.
+              Updating from version 1? Remove its <code>mcp-wcai-http</code> and <code>mcp-wcai-sse</code> servers from
+              your MCP settings. Their address no longer works. The Agents view flags any it finds.
             </p>
             <p>
               Devin Desktop and other editors keep their own MCP settings. The <a class="band__link" href={guide} target="_blank" rel="noopener">setup guide</a> has
@@ -248,8 +270,8 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
               name them: <code>npx -y @wc-ai/cli init claude codex</code>.
             </p>
             <p>
-              Updating from version 1? Remove its server first, with <code>claude mcp remove wcai</code> in Claude Code.
-              Its address no longer works, and <code>init</code> won’t replace it.
+              Updating from version 1? If you added its server to Claude Code, run
+              <code>claude mcp remove wcai</code> first. Its address no longer works, and <code>init</code> won’t replace it.
             </p>
             <p>
               Any other MCP client can run <code>npx -y @wc-ai/cli mcp</code>. The <a class="band__link" href={guide} target="_blank" rel="noopener">setup guide</a> has

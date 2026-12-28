@@ -2787,14 +2787,19 @@
     gap: var(--landing-column-gap);
   }
 
-  .today__row--flip {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 32vw);
-    align-items: center;
+  .today__row--views {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: max(380px, 38vw) minmax(0, 1fr);
+    row-gap: 40px;
     padding-block: var(--tool-band-space);
     padding-inline-end: var(--landing-gutter);
 
-    .feature {
-      order: 2;
+    > .feature {
+      grid-column: 2;
+    }
+
+    .feature p {
+      max-inline-size: 32em;
     }
   }
 
@@ -2826,6 +2831,20 @@
       border: solid color-mix(in srgb, currentcolor 18%, transparent);
       border-width: 1px 0 0 1px;
     }
+
+    img + img {
+      margin-block-start: 16px;
+    }
+
+    figcaption {
+      margin-block-start: 14px;
+      font-family: inherit;
+      font-size: var(--type-landing-note-size);
+      line-height: 1.4;
+      color: var(--color-section-base-quiet-foreground);
+      text-transform: none;
+      letter-spacing: 0;
+    }
   }
 
   .shot--dark {
@@ -2840,6 +2859,21 @@
     img {
       inline-size: 100%;
       block-size: auto;
+    }
+  }
+
+  .today__view--component {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .today__agents {
+    align-self: end;
+
+    .today__view {
+      max-inline-size: max(380px, 30.4vw);
+      margin-block-start: 24px;
     }
   }
 
@@ -2975,7 +3009,7 @@
   }
 
   .notice {
-    max-inline-size: 567px;
+    max-inline-size: 602px;
     margin: 14px 0;
     overflow: hidden;
     border-radius: 8px;
@@ -3143,7 +3177,7 @@
       --tool-hero-size: clamp(38px, 12.8vw, 96px);
     }
 
-    :is(.why, .today__row, .today__row--flip, .setup, .authors, .next__head, .next__list, .built) {
+    :is(.why, .today__row, .today__row--views, .setup, .authors, .next__head, .next__list, .built) {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -3159,8 +3193,10 @@
       padding-inline-end: var(--landing-gutter);
     }
 
-    .today__row--flip .feature {
-      order: 0;
+    .today__row--views > .feature,
+    .today__view--component {
+      grid-row: auto;
+      grid-column: 1;
     }
 
     .today__shot {
@@ -3171,11 +3207,10 @@
         inline-size: max(100%, 640px);
         max-inline-size: none;
       }
-    }
 
-    .today__view img {
-      inline-size: max(100%, 560px);
-      max-inline-size: none;
+      figcaption {
+        padding-inline: var(--landing-gutter);
+      }
     }
 
     .notice img {
