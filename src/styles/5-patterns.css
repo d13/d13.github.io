@@ -2975,13 +2975,14 @@
   }
 
   .notice {
-    max-inline-size: 452px;
+    max-inline-size: 567px;
     margin: 14px 0;
+    overflow: hidden;
+    border-radius: 8px;
 
     img {
       inline-size: 100%;
       block-size: auto;
-      border-radius: 8px;
     }
   }
 
@@ -3174,6 +3175,11 @@
 
     .today__view img {
       inline-size: max(100%, 560px);
+      max-inline-size: none;
+    }
+
+    .notice img {
+      inline-size: max(100%, 480px);
       max-inline-size: none;
     }
 
