@@ -1195,7 +1195,7 @@
   }
 
   .not-found__art {
-    inline-size: min(100vw - 2 * var(--landing-gutter), 112svh, 1100px);
+    inline-size: min(100%, 112svh, 1100px);
     aspect-ratio: 1504 / 586;
   }
 
@@ -2891,17 +2891,24 @@
     line-height: 1.5;
 
     ol {
-      padding-inline-start: 1.1em;
+      padding: 0;
       margin-block: 0 16px;
+      list-style: none;
+      counter-reset: step;
     }
 
     li {
-      padding-inline-start: 0.3em;
+      position: relative;
+      padding-inline-start: 1.5em;
       margin-block-end: 10px;
+      counter-increment: step;
     }
 
-    li::marker {
+    li::before {
+      position: absolute;
+      inset-inline-start: 0;
       font-weight: var(--font-weight-bold);
+      content: counter(step) '.';
     }
 
     p {
@@ -3166,6 +3173,10 @@
   }
 
   @media (width <= 480px) {
+    .code {
+      font-size: 13px;
+    }
+
     .tag-figure__api {
       grid-template-columns: repeat(2, auto);
       column-gap: 40px;
