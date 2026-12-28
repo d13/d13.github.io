@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image = site.og.defaultImage, imageAlt, noindex = false } = Astro.props;
+
+// SEE: GitHub Pages redirects /story to /story/, so the canonical address needs the slash.
+const url = new URL(Astro.url.pathname.replace(/\/*$/, '/'), site.url).href;
+const isDefaultImage = image === site.og.defaultImage;
+const alt = imageAlt ?? (isDefaultImage ? site.og.defaultImageAlt : undefined);
+---
+
+<meta name="description" content={description} />
+<meta name="author" content={site.author} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={url} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.author} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image, site.url).href} />
+{isDefaultImage && <meta property="og:image:width" content="2400" />}
+{isDefaultImage && <meta property="og:image:height" content="1260" />}
+{alt && <meta property="og:image:alt" content={alt} />}
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/svg+xml" href="/media/branding/logo.svg" />
+<link rel="apple-touch-icon" href="/meta/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />

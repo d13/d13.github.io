@@ -39,6 +39,14 @@ function isAccent(value: string | undefined): value is Accent {
   return value != null && (ACCENTS as readonly string[]).includes(value);
 }
 
+function updateThemeColor(scheme: Scheme): void {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('[data-theme-color]')) {
+    const own = meta.dataset.themeColor ?? '';
+    const forced = scheme === own ? 'all' : 'not all';
+    meta.media = scheme === 'auto' ? `(prefers-color-scheme: ${own})` : forced;
+  }
+}
+
 @customElement('d-modes-menu')
 export class ModesMenu extends LitElement {
   // Render in light DOM so the trigger inherits header-nav button styles
@@ -145,6 +153,7 @@ export class ModesMenu extends LitElement {
     if (!isScheme(input.value)) return;
     this.scheme = input.value;
     document.documentElement.dataset.scheme = input.value;
+    updateThemeColor(input.value);
     try {
       localStorage.setItem(STORAGE_SCHEME, input.value);
     } catch {

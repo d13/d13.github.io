@@ -6,13 +6,12 @@ const buildDate = new Date();
  */
 export const site = {
   title: 'Keith Daulton | Engineering Leader',
-  description: 'Engineering leader, design technologist, and front-end engineer. Independent practice at D13.',
-  keywords:
-    'engineering leader, design technology, design systems, front end, user experience, web components, GitLens, portfolio',
+  description:
+    'An engineering leader who makes things people love to use. Fierce advocate for the people building products, and the people using them.',
   url: 'https://d13.github.io',
   author: 'Keith Daulton',
   buildYear: buildDate.getFullYear(),
-  themeColor: '#ffffff',
+  themeColor: '#eff1f4',
   themeColorDark: '#181c21',
   build: {
     version: `${String(buildDate.getFullYear())}.${String(buildDate.getMonth() + 1).padStart(2, '0')}`,
@@ -20,6 +19,8 @@ export const site = {
   },
   og: {
     defaultImage: '/media/social/og-image-logo.png',
+    defaultImageAlt:
+      'An engineering leader who makes things people love to use. Keith Daulton, beside a folded blue and red ribbon logo.',
   },
 } as const;
 

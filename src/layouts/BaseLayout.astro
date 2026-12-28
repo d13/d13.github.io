@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site.ts';
+import PageMeta from '../components/PageMeta.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -21,6 +22,8 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
   bodyClass?: string;
   mode?: 'auto' | 'light' | 'dark';
   isHome?: boolean;
@@ -31,15 +34,22 @@ const {
   description = site.description,
   ogTitle,
   ogDescription,
-  ogImage = site.og.defaultImage,
+  ogImage,
+  ogImageAlt,
+  noindex,
   bodyClass,
   mode,
   isHome = false,
 } = Astro.props;
 
-const themeColor = mode === 'dark' ? site.themeColorDark : site.themeColor;
 const pageTitle = title === site.title ? title : `${title} · Keith Daulton`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+
+function schemeMedia(scheme: 'light' | 'dark'): string {
+  if (!mode || mode === 'auto') {
+    return `(prefers-color-scheme: ${scheme})`;
+  }
+  return mode === scheme ? 'all' : 'not all';
+}
 ---
 
 <!doctype html>
@@ -49,24 +59,15 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content={site.keywords} />
-    <meta name="author" content={site.author} />
-
-    <meta name="theme-color" content={themeColor} />
-    <meta name="msapplication-TileColor" content={themeColor} />
-
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/meta/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/meta/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href={canonical} />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={ogTitle ?? title} />
-    <meta property="og:description" content={ogDescription ?? description} />
-    <meta property="og:image" content={new URL(ogImage, site.url).href} />
+    <PageMeta
+      title={ogTitle ?? title}
+      description={ogDescription ?? description}
+      image={ogImage}
+      imageAlt={ogImageAlt}
+      noindex={noindex}
+    />
+    <meta name="theme-color" content={site.themeColor} media={schemeMedia('light')} data-theme-color="light" />
+    <meta name="theme-color" content={site.themeColorDark} media={schemeMedia('dark')} data-theme-color="dark" />
 
     <link rel="preconnect" href="https://p.typekit.net" />
     <link rel="preconnect" href="https://use.typekit.net" />
@@ -80,6 +81,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
           var accent = localStorage.getItem('d13:accent');
           if (scheme === 'light' || scheme === 'dark' || scheme === 'auto') {
             root.setAttribute('data-scheme', scheme);
+            document.querySelectorAll('[data-theme-color]').forEach(function (meta) {
+              var own = meta.dataset.themeColor;
+              meta.media = scheme === 'auto' ? '(prefers-color-scheme: ' + own + ')' : scheme === own ? 'all' : 'not all';
+            });
           }
           if (accent === 'blue' || accent === 'red' || accent === 'mix') {
             root.setAttribute('data-accent', accent);

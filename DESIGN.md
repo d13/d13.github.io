@@ -74,7 +74,7 @@ Links and buttons on `/` share a few rules. Focus from the keyboard gets the hov
 
 `/projects/web-component-ai-tools` reuses the landing page's header, section tones and links in full-width `.band` sections, with its own `PROJECT ·` patterns in `5-patterns.css`. Its hero figure is `<d-logo-reveal>`: the extension's logo opens, the sparkle becomes an agent's cursor, a tool call resolves, and the component name, details and caption stream in. With reduced motion or without JavaScript it shows the finished figure.
 
-`/story` is the long-form story: a sticky chapter TOC (desktop), hero, and chaptered prose. `/404` uses the same `.hero` skeleton with `<d-error-image>`.
+`/story` is the long-form story: a sticky chapter TOC (desktop), hero, and chaptered prose. `/404` (`.not-found`) uses the landing header and hero type, with `<d-error-image>` running from blue to red like the brackets.
 
 ## Component inventory
 
@@ -83,8 +83,8 @@ Links and buttons on `/` share a few rules. Focus from the keyboard gets the hov
 | Component    | Used on                       | Notes                                                                                                                                |
 | ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `SkipLinks`  | every page (via `BaseLayout`) | a11y skip-to-content / skip-to-nav                                                                                                   |
-| `SiteHeader` | all but `/`                   | brand, nav (Work / About / Connect, linking to the landing sections), `<d-modes-menu>`                                               |
-| `home/*`     | `/`, `/projects/*`            | `HomeHeader` (replaces `SiteHeader` through the layout's `header` slot; `base="/"` off the landing page), `WorkSection`, `BrandMark` |
+| `SiteHeader` | `/story`                      | brand, nav (Work / About / Connect, linking to the landing sections), `<d-modes-menu>`                                               |
+| `home/*`     | `/`, `/projects/*`, `/404`    | `HomeHeader` (replaces `SiteHeader` through the layout's `header` slot; `base="/"` off the landing page), `WorkSection`, `BrandMark` |
 | `SiteFooter` | every page                    | big mark, nav columns, colophon, copyright                                                                                           |
 
 The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` components were removed in an earlier redesign.
@@ -92,7 +92,7 @@ The former `Hero`, `StoryTease`, `WorkTease`, `WorkCard`, and `Connect` componen
 ### Layouts (`src/layouts/*.astro`)
 
 - `CaseStudyLayout` — one-off case studies, with their own header and tokens.
-- `BaseLayout` — everything else. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `bodyClass`, `mode` (initial `data-scheme`, until the visitor picks one), `isHome` (footer links as in-page anchors). The head carries meta/OG tags, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
+- `BaseLayout` — everything else. html / head / chrome / slot. Props: `title`, `description`, `ogTitle`, `ogDescription`, `ogImage`, `ogImageAlt`, `noindex`, `bodyClass`, `mode` (initial `data-scheme`, until the visitor picks one), `isHome` (footer links as in-page anchors). The head carries the shared `PageMeta` tags (description, canonical, OG, icons), a light and a dark `theme-color` that follow the scheme, the Typekit `<link>`, and two inline scripts: theme-prefs hydration and the `data-fonts` FOUT gate.
 
 ### Web components (`src/scripts/components/`)
 

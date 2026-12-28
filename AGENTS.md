@@ -31,13 +31,13 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 │  ├─ layouts/
 │  │  └─ BaseLayout.astro       # html + head (meta/OG/fonts/theme scripts) + chrome + slot
 │  ├─ assets/home/         # full-quality landing page images, resized by astro:assets
-│  ├─ components/          # SiteHeader (nav + <d-modes-menu>), SiteFooter, SkipLinks
-│  │  └─ home/                  # HomeHeader, WorkSection, BrandMark — landing only
+│  ├─ components/          # SiteHeader (nav + <d-modes-menu>), SiteFooter, SkipLinks, PageMeta
+│  │  └─ home/                  # HomeHeader (also /404), WorkSection, BrandMark
 │  ├─ pages/
 │  │  ├─ index.astro            # / — landing: every section's copy, as plain HTML
 │  │  ├─ story.astro            # /story — long-form story with chapter TOC
 │  │  ├─ projects/web-component-ai-tools.astro # extension landing page
-│  │  └─ 404.astro              # /404 — themed error page
+│  │  └─ 404.astro              # /404 — error page, with the landing header
 │  ├─ scripts/             # client-side TS
 │  │  ├─ main.ts                # entry for /story — shared styles + <d-modes-menu>
 │  │  ├─ home.ts                # entry for / — header colors + landing elements

@@ -4,7 +4,7 @@
  * of the site chrome or theme modes: the page brings its own header, theme set
  * and tokens. It is noindex by default: case studies live on unlinked paths.
  */
-import { site } from '../data/site.ts';
+import PageMeta from '../components/PageMeta.astro';
 import '../styles/case-study/case-study.css';
 import '../styles/case-study/vscode-theme.css';
 
@@ -36,7 +36,6 @@ const {
   noindex = true,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, site.url).href;
 const boot = { themeIds, themeStorageKey, modeStorageKey, lightTheme: lightTheme ?? null };
 ---
 
@@ -46,12 +45,7 @@ const boot = { themeIds, themeStorageKey, modeStorageKey, lightTheme: lightTheme
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} · Keith Daulton</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={site.author} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/meta/favicon-32x32.png" />
+    <PageMeta title={title} description={description} noindex={noindex} />
 
     <script is:inline define:vars={{ boot }}>
       // Re-apply the stored theme and reading mode before first paint.
