@@ -451,51 +451,6 @@
     }
   }
 
-  .hero__content:has(+ .hero__canvas) {
-    z-index: var(--elevation-inline);
-
-    /* needs to be a container query */
-    @media (width >= 800px) {
-      grid-column: 1 / 8;
-    }
-  }
-
-  .hero__canvas {
-    border-block-start: var(--size-rule) solid var(--color-rule);
-
-    /* needs to be a container query */
-    @media (width >= 800px) {
-      grid-column: 8 / 13;
-
-      /* padding-inline-start: var(--spacing-sm); */
-      border-block-start: none;
-      border-inline-start: var(--size-rule) solid var(--color-rule);
-    }
-  }
-
-  .hero__visual {
-    aspect-ratio: 9 / 5;
-
-    /* needs to be a container query */
-    @media (width >= 800px) {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: unset;
-    }
-  }
-
-  .hero--connected {
-    padding-block-end: 0;
-
-    .hero__meta {
-      margin-block-end: 0;
-    }
-
-    .hero__content {
-      padding-block: var(--spacing-2xl);
-    }
-  }
-
   .hero__eyebrow {
     margin-block-end: var(--spacing-md);
     color: var(--color-deemphasize-foreground);
@@ -504,27 +459,6 @@
   .hero__headline {
     line-height: 0.86;
     letter-spacing: -0.04em;
-  }
-
-  .hero__headline--big {
-    font-size: var(--size-8);
-    overflow-wrap: normal;
-  }
-
-  .hero__intro {
-    display: flex;
-    gap: var(--spacing-lg);
-    align-items: center;
-    max-width: 42ch;
-    margin-block: var(--spacing-xl);
-    font-family: var(--font-family-heading);
-    font-size: var(--type-body-xl-size);
-    font-variation-settings: 'wdth' var(--font-width-heading);
-    font-weight: var(--font-weight-bolder);
-    line-height: 1.05;
-    text-transform: uppercase;
-
-    /* letter-spacing: 0.02em; */
   }
 
   .hero__sub {
@@ -539,14 +473,13 @@
      resolves (timeout in the script). */
   .hero__eyebrow,
   .hero__headline,
-  .hero__intro,
   .hero__sub {
     transition:
       opacity var(--motion-duration-4) var(--motion-ease-out),
       translate var(--motion-duration-4) var(--motion-ease-out);
   }
 
-  :root[data-fonts='loading'] :is(.hero__eyebrow, .hero__headline, .hero__intro, .hero__sub) {
+  :root[data-fonts='loading'] :is(.hero__eyebrow, .hero__headline, .hero__sub) {
     opacity: 0;
   }
 
@@ -554,20 +487,16 @@
     translate: 0 -0.5rem;
   }
 
-  :root[data-fonts='loading'] :is(.hero__headline, .hero__intro, .hero__sub) {
+  :root[data-fonts='loading'] :is(.hero__headline, .hero__sub) {
     translate: 0 1rem;
   }
 
   /* Stagger cadence: ~120ms gap between eyebrow → headline, then widening
-     gaps through intro and sub to let the eye settle on the headline first.
+     gap before the sub to let the eye settle on the headline first.
      Tuned by ear; not tokenized because the values are relational, not
      categorical — they only mean something next to each other. */
   :root[data-fonts='ready'] .hero__headline {
     transition-delay: 80ms;
-  }
-
-  :root[data-fonts='ready'] .hero__intro {
-    transition-delay: 200ms;
   }
 
   :root[data-fonts='ready'] .hero__sub {
@@ -1248,6 +1177,46 @@
 
     .landing-hero__narrow {
       display: inline;
+    }
+  }
+
+  /* === ERROR PAGE ========================================= */
+
+  .not-found {
+    display: grid;
+    gap: clamp(20px, 4svh, 40px);
+    place-content: center;
+    place-items: center;
+    min-block-size: 100svh;
+    padding: calc(var(--landing-header-height) + 24px) var(--landing-gutter) 48px;
+    color: var(--color-section-base-foreground);
+    text-align: center;
+    background-color: var(--color-section-base-background);
+  }
+
+  .not-found__art {
+    inline-size: min(100vw - 2 * var(--landing-gutter), 112svh, 1100px);
+    aspect-ratio: 1504 / 586;
+  }
+
+  .not-found__link {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--landing-target);
+    font-size: var(--type-landing-sub-size);
+    font-weight: var(--font-weight-bold);
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+
+    &:is(:hover, :focus-visible) {
+      color: inherit;
+      text-decoration-thickness: 4px;
+      text-decoration-color: var(--color-accent-02);
+    }
+
+    &:focus-visible {
+      outline-color: currentcolor;
     }
   }
 

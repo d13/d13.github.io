@@ -1,40 +1,16 @@
 ---
+import HomeHeader from '../components/home/HomeHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site.ts';
 ---
 
-<BaseLayout bodyClass="page">
+<BaseLayout title="Page not found" bodyClass="page page--error" mode="dark" noindex>
+  <HomeHeader slot="header" base="/" />
   <script>
     import '../scripts/error.ts';
   </script>
-  <!-- HERO -->
-  <section class="hero hero--connected">
-    <div class="meta hero__meta">
-      <span class="meta__section m1"><span class="dot"></span> Available &mdash; Q3 / Q4 2026</span>
-      <span class="meta__section m2">v.{site.build.version} // build {site.build.number}</span>
-      <span class="meta__section m3">Lat 26.12° N &mdash; Long 80.13° W</span>
-      <span class="meta__section m4">Index 01 of 04</span>
-    </div>
-    <div class="hero__main">
-      <div class="hero__content">
-        <div class="eyebrow-rule hero__eyebrow">
-          <span>[ 00 ] Error</span>
-          <span class="rule eyebrow-rule__rule"></span>
-          <span>Engineering Leader &centerdot; Design Technologist</span>
-        </div>
-        <h1 class="hero__headline hero__headline--big"><span class="u-solo">Page</span> Not Found</h1>
-        <p class="hero__intro">
-          <span>An engineering leader who makes things <em>people love to use</em></span>
-        </p>
-        <p class="hero__sub">
-          Fierce advocate for the people <strong>building products</strong> &mdash; and the people <strong
-            >using them</strong
-          >.
-        </p>
-      </div>
-      <div class="hero__canvas">
-        <d-error-image class="hero__visual"></d-error-image>
-      </div>
-    </div>
+  <section class="not-found">
+    <d-error-image class="not-found__art" aria-hidden="true"></d-error-image>
+    <h1 class="landing-hero__headline">Page not found</h1>
+    <a class="not-found__link" href="/">Back to the home page</a>
   </section>
 </BaseLayout>
