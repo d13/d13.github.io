@@ -4,16 +4,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHeader from '../../components/home/HomeHeader.astro';
 import chatLight from '../../assets/projects/wcai/chat-light.webp';
 import chatDark from '../../assets/projects/wcai/chat-dark.webp';
+import manifestsLight from '../../assets/projects/wcai/manifests-light.webp';
+import manifestsDark from '../../assets/projects/wcai/manifests-dark.webp';
+import infoLight from '../../assets/projects/wcai/server-info-light.webp';
+import infoDark from '../../assets/projects/wcai/server-info-dark.webp';
 
 const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai';
 const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
 const repo = 'https://github.com/d13/vscode-web-components-ai';
 const chatAlt =
   'Copilot in VS Code searching for a menu button component with Web Component AI Tools, then reading the details of gl-menu-popover';
+const manifestsAlt =
+  'The Manifests view in VS Code: the MCP server is running, with one local manifest and three dependency manifests, from Web Awesome, emoji-picker-element and media-chrome. media-chrome is excluded.';
+const infoAlt =
+  'The MCP Server Information message in VS Code, showing the server’s address and port, with a Copy Config JSON button';
 const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1 11.1 12 6.6Z';
-const glyph =
-  'M6.222 6.722L0.944 12L6.222 17.278A1.1 1.1 0 0 0 7.778 15.722L4.056 12L7.778 8.278A1.1 1.1 0 0 0 6.222 6.722ZM17.778 6.722L23.056 12L17.778 17.278A1.1 1.1 0 0 1 16.222 15.722L19.944 12L16.222 8.278A1.1 1.1 0 0 1 17.778 6.722Z' +
-  spark;
 ---
 
 <BaseLayout
@@ -154,71 +159,10 @@ const glyph =
           <h3 class="feature__title">Shows you what it found</h3>
           <p>The Manifests view lists each manifest and where it came from. Exclude any you don’t want agents to see.</p>
         </div>
-        <div>
-          <div
-            class="tree"
-            role="img"
-            aria-label="Drawing of the Manifests view: the MCP server, one local manifest and three dependency manifests, one of them excluded"
-          >
-            <p class="tree__title">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={glyph}></path></svg>Manifests
-            </p>
-            <ul>
-              <li>
-                <span
-                  ><svg viewBox="0 0 16 16"
-                    ><path d="M2 8l5-5a2 2 0 013 3L6 10M6 6l-3 3M8.5 4.5a2 2 0 013 0 2 2 0 010 3L7 12l2 2"></path></svg
-                  >MCP Server <small>http://127.0.0.1:51234</small></span
-                >
-              </li>
-              <li>
-                <span
-                  ><svg viewBox="0 0 16 16"><path d="M1.5 3h5l1.5 2h6.5v8h-13z"></path></svg>Local Manifests <small>1</small></span
-                >
-                <ul>
-                  <li>
-                    <span
-                      ><svg viewBox="0 0 16 16"
-                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
-                      >my-components <small>custom-elements.json</small></span
-                    >
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <span
-                  ><svg viewBox="0 0 16 16"><path d="M1.5 3h5l1.5 2h6.5v8h-13z"></path></svg>Dependency Manifests <small
-                    >2/3</small
-                  ></span
-                >
-                <ul>
-                  <li>
-                    <span
-                      ><svg viewBox="0 0 16 16"
-                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
-                      >@awesome.me/webawesome <small>node_modules/@awesome.me/webawesome/dist/custom-elements.json</small></span
-                    >
-                  </li>
-                  <li>
-                    <span
-                      ><svg viewBox="0 0 16 16"
-                        ><path d="M6 2.5H4.5v4L3 8l1.5 1.5v4H6M10 2.5h1.5v4L13 8l-1.5 1.5v4H10"></path></svg
-                      >emoji-picker-element <small>node_modules/emoji-picker-element/custom-elements.json</small></span
-                    >
-                  </li>
-                  <li>
-                    <span
-                      ><svg viewBox="0 0 16 16"
-                        ><path d="M1.5 7c3 4 10 4 13 0M3 9l-1.5 2M6 10l-.5 2.5M10 10l.5 2.5M13 9l1.5 2"></path></svg
-                      >media-chrome <small>excluded · node_modules/media-chrome/custom-elements.json</small></span
-                    >
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <p class="placeholder">Design placeholder with sample data. Replace with a capture.</p>
-        </div>
+        <figure class="today__view">
+          <Image class="shot--light" src={manifestsLight} alt={manifestsAlt} widths={[960, 1440, 1908]} sizes="(width <= 800px) 640px, 60vw" />
+          <Image class="shot--dark" src={manifestsDark} alt={manifestsAlt} widths={[960, 1440, 1908]} sizes="(width <= 800px) 640px, 60vw" />
+        </figure>
       </div>
     </section>
 
@@ -254,16 +198,6 @@ const glyph =
               <li>Paste it into your editor’s MCP settings.</li>
             </ol>
             <p>The extension saves the server’s port after the first start, so the config keeps working after restarts.</p>
-            <div
-              class="notice"
-              role="img"
-              aria-label="Drawing of the MCP Server Information message with its Copy Config JSON button"
-            >
-              Web Component AI Tools MCP server (HTTP &amp; SSE) listening at: http://127.0.0.1:51234. Copy the
-              configuration below to manually add to your MCP settings.
-              <div class="notice__actions"><span>Copy Config JSON</span><span>MCP Integration Help</span></div>
-            </div>
-            <p class="placeholder">Design placeholder with a sample port. Replace with a capture.</p>
           </div>
         </details>
         <details class="setup__item" id="claude-code">
@@ -274,7 +208,13 @@ const glyph =
           <div class="setup__body">
             <p>Today the server runs inside the editor, so keep VS Code (or your fork) open with the project.</p>
             <ol>
-              <li>Copy the config as above, and note the port.</li>
+              <li>
+                Copy the config as above, and note the port.
+                <figure class="notice">
+                  <Image class="shot--light" src={infoLight} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
+                  <Image class="shot--dark" src={infoDark} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
+                </figure>
+              </li>
               <li>
                 Add the server:
                 <div class="snippet">
