@@ -33,9 +33,20 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('.snippet__cop
   });
 }
 
+const header = document.getElementById('landing-header');
+for (const item of document.querySelectorAll<HTMLDetailsElement>('.setup__item')) {
+  item.querySelector('summary')?.addEventListener('click', () => {
+    requestAnimationFrame(() => {
+      if (item.open && item.getBoundingClientRect().top < (header?.offsetHeight ?? 0)) item.scrollIntoView();
+    });
+  });
+}
+
 const openTarget = () => {
   const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (!(target instanceof HTMLDetailsElement)) return;
+  target.open = true;
+  target.scrollIntoView();
 };
 addEventListener('hashchange', openTarget);
 openTarget();

@@ -169,10 +169,10 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
     <section class="band work--inverse setup" id="set-up" aria-labelledby="setup-heading">
       <h2 class="band__headline" id="setup-heading">Set up</h2>
       <div>
-        <details class="setup__item" id="vs-code" open>
+        <details class="setup__item" name="set-up" id="vs-code" open>
           <summary class="setup__summary">
             <h3 class="setup__name">VS Code with Copilot</h3>
-            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+            <svg class="setup__toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"></path><path class="setup__upright" d="M9 1v16"></path></svg>
           </summary>
           <div class="setup__body">
             <ol>
@@ -182,10 +182,10 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             </ol>
           </div>
         </details>
-        <details class="setup__item" id="cursor">
+        <details class="setup__item" name="set-up" id="cursor">
           <summary class="setup__summary">
             <h3 class="setup__name">Cursor, Kiro, Devin Desktop and other VS Code-based editors</h3>
-            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+            <svg class="setup__toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"></path><path class="setup__upright" d="M9 1v16"></path></svg>
           </summary>
           <div class="setup__body">
             <ol>
@@ -200,16 +200,18 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <p>The extension saves the server’s port after the first start, so the config keeps working after restarts.</p>
           </div>
         </details>
-        <details class="setup__item" id="claude-code">
+        <details class="setup__item" name="set-up" id="claude-code">
           <summary class="setup__summary">
             <h3 class="setup__name">Claude Code and other terminal agents</h3>
-            <svg class="setup__toggle" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7l8 8 8-8"></path></svg>
+            <svg class="setup__toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"></path><path class="setup__upright" d="M9 1v16"></path></svg>
           </summary>
           <div class="setup__body">
             <p>Today the server runs inside the editor, so keep VS Code (or your fork) open with the project.</p>
             <ol>
               <li>
-                Copy the config as above, and note the port.
+                Run <b>Web Components AI: MCP Server Information</b> from the command palette, select <b
+                  >Copy Config JSON</b
+                >, and note the port.
                 <figure class="notice">
                   <Image class="shot--light" src={infoLight} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
                   <Image class="shot--dark" src={infoDark} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
