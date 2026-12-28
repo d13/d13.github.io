@@ -119,7 +119,7 @@
     font-size: var(--type-h6-size);
   }
 
-  :where(p) {
+  :where(p, li, figcaption) {
     text-wrap: pretty;
   }
 
