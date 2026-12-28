@@ -1,5 +1,9 @@
 @layer cs.props, cs.base, cs.layout, cs.parts, cs.motion, cs.narrow;
 
+@view-transition {
+  navigation: auto;
+}
+
 /* ------------------------------------------------------------------------ */
 
 /* Tokens */

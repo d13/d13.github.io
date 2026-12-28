@@ -400,6 +400,7 @@ export const chapters: Chapter[] = [
           },
         ],
         links: [
+          { label: 'See how it works', href: '/projects/web-component-ai-tools' },
           {
             label: 'Visual Studio Marketplace',
             href: 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai',

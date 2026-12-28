@@ -104,10 +104,14 @@ const stage = baseShot ? planStage(beat.id, baseShot, beat.cards) : undefined;
           <ul class="cs-card__links">
             {beat.links.map(link => (
               <li>
-                <a href={link.href} target="_blank" rel="noopener">
-                  {link.label}
-                  <CsCodicon name="link-external" />
-                </a>
+                {link.href.startsWith('/') ? (
+                  <a href={link.href}>{link.label}</a>
+                ) : (
+                  <a href={link.href} target="_blank" rel="noopener">
+                    {link.label}
+                    <CsCodicon name="link-external" />
+                  </a>
+                )}
               </li>
             ))}
           </ul>
