@@ -6,18 +6,19 @@ import chatLight from '../../assets/projects/wcai/chat-light.webp';
 import chatDark from '../../assets/projects/wcai/chat-dark.webp';
 import manifestsLight from '../../assets/projects/wcai/manifests-light.webp';
 import manifestsDark from '../../assets/projects/wcai/manifests-dark.webp';
-import infoLight from '../../assets/projects/wcai/server-info-light.webp';
-import infoDark from '../../assets/projects/wcai/server-info-dark.webp';
+import agentsLight from '../../assets/projects/wcai/set-up-agents-light.webp';
+import agentsDark from '../../assets/projects/wcai/set-up-agents-dark.webp';
 
 const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai';
 const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
 const repo = 'https://github.com/d13/vscode-web-components-ai';
+const guide = `${repo}/blob/main/docs/configure-mcp.md`;
 const chatAlt =
-  'Copilot in VS Code searching for a menu button component with Web Component AI Tools, then reading the details of gl-menu-popover';
+  'Copilot in VS Code, asked to add a dialog that confirms a deletion. It makes six calls to Web Component AI Tools, to find components, read their details, see how they’re used and learn how to load one, then edits two files.';
 const manifestsAlt =
-  'The Manifests view in VS Code: the MCP server is running, with one local manifest and three dependency manifests, from Web Awesome, emoji-picker-element and media-chrome. media-chrome is excluded.';
-const infoAlt =
-  'The MCP Server Information message in VS Code, showing the server’s address and port, with a Copy Config JSON button';
+  'The Manifests view in VS Code: one local manifest and three dependency manifests, from Web Awesome, emoji-picker-element and media-chrome. media-chrome is excluded.';
+const agentsAlt =
+  'The Set Up Agents picker in VS Code, listing Claude Code, Cursor, Codex, Gemini CLI and Kiro with the config file for each. Claude Code and Cursor are selected.';
 const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1 11.1 12 6.6Z';
 ---
 
@@ -76,8 +77,8 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <p class="tag-figure__call-line">
               <span class="tag-figure__call-status"></span><span
                 ><span class="tag-figure__call-server">wcai</span> › <span class="tag-figure__call-fn"
-                  >search-web-components(<span class="tag-figure__call-arg">"dialog"</span>)</span
-                > <span class="tag-figure__call-result">1 match</span></span
+                  >find_components(<span class="tag-figure__call-arg">"dialog"</span>)</span
+                > <span class="tag-figure__call-result">2 matches</span></span
               >
             </p>
           </div>
@@ -138,14 +139,22 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <h3 class="feature__title">Finds manifests on its own</h3>
             <p>
               It reads every <code>package.json</code> in your workspace, follows the <code>customElements</code> field into
-              your dependencies, and falls back to any <code>custom-elements.json</code> it finds.
+              your dependencies, and falls back to any <code>custom-elements.json</code> it finds. Dependencies you
+              haven’t installed are read from the jsDelivr CDN, which sees their names.
             </p>
           </div>
           <div class="feature">
             <h3 class="feature__title">Serves them over MCP</h3>
             <p>
-              Agents can search components, get a component’s full API by tag or class name, and list everything
-              available.
+              Agents find the right component, read the parts of its API they need, and get the import that loads it,
+              checked against the version you have. They also see the library’s own examples and where your project
+              already uses it.
+            </p>
+          </div>
+          <div class="feature">
+            <h3 class="feature__title">Works without an editor</h3>
+            <p>
+              The same server runs from the command line. Use it with any MCP client, or ask it yourself: <code>npx -y @wc-ai/cli search dialog</code>.
             </p>
           </div>
         </div>
@@ -177,9 +186,10 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           <div class="setup__body">
             <ol role="list">
               <li><a class="band__link" href={marketplace} target="_blank" rel="noopener">Install the extension</a> (VS Code 1.101 or later).</li>
-              <li>Open a project that uses web components.</li>
+              <li>Open a project that uses web components, and trust it if VS Code asks.</li>
               <li>That’s it. The server registers itself; run <code>MCP: List Servers</code> to see it.</li>
             </ol>
+            <p>Copilot also gets a skill that tells it when to use the tools.</p>
           </div>
         </details>
         <details class="setup__item" name="set-up" id="cursor">
@@ -191,49 +201,59 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <ol role="list">
               <li>Install the extension from <a class="band__link" href={openVsx} target="_blank" rel="noopener">Open VSX</a>.</li>
               <li>
-                Run <b>Web Components AI: MCP Server Information</b> from the command palette and select <b
-                  >Copy Config JSON</b
-                >.
+                Run <b>Web Components AI: Set Up Agents…</b> from the command palette, and pick your agents.
+                <figure class="notice">
+                  <Image class="shot--light" src={agentsLight} alt={agentsAlt} widths={[567, 1134, 1701]} sizes="567px" />
+                  <Image class="shot--dark" src={agentsDark} alt={agentsAlt} widths={[567, 1134, 1701]} sizes="567px" />
+                </figure>
               </li>
-              <li>Paste it into your editor’s MCP settings.</li>
+              <li>Commit the files it writes, so everyone on the project gets the server.</li>
             </ol>
-            <p>The extension saves the server’s port after the first start, so the config keeps working after restarts.</p>
+            <p>
+              It adds the server to each agent’s project config, and a short note to <code>AGENTS.md</code> on when to
+              use it. The server needs Node.js 22 or later.
+            </p>
+            <p>
+              Updating from version 1? Remove its <code>wcai</code> server from your MCP settings first. Its address no
+              longer works, and set-up won’t replace it.
+            </p>
+            <p>
+              Devin Desktop and other editors keep their own MCP settings. The <a class="band__link" href={guide} target="_blank" rel="noopener">setup guide</a> has
+              the config for each.
+            </p>
           </div>
         </details>
         <details class="setup__item" name="set-up" id="claude-code">
           <summary class="setup__summary">
-            <h3 class="setup__name">Claude Code and other terminal agents</h3>
+            <h3 class="setup__name">Claude Code, Codex and other terminal agents</h3>
             <svg class="setup__toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"></path><path class="setup__upright" d="M9 1v16"></path></svg>
           </summary>
           <div class="setup__body">
-            <p>Today the server runs inside the editor, so keep VS Code (or your fork) open with the project.</p>
+            <p>You don’t need the extension, or an editor. You do need Node.js 22 or later.</p>
             <ol role="list">
               <li>
-                Run <b>Web Components AI: MCP Server Information</b> from the command palette, select <b
-                  >Copy Config JSON</b
-                >, and note the port.
-                <figure class="notice">
-                  <Image class="shot--light" src={infoLight} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
-                  <Image class="shot--dark" src={infoDark} alt={infoAlt} widths={[678, 904, 1356]} sizes="452px" />
-                </figure>
-              </li>
-              <li>
-                Add the server:
+                Run this in your project folder:
                 <div class="snippet">
                   <pre
                     class="code"
                     tabindex="0"
-                    aria-label="Command to add the server to Claude Code"><code>claude mcp add --transport http wcai http://127.0.0.1:&lt;port&gt;/mcp</code></pre>
+                    aria-label="Command to set up your agents"><code>npx -y @wc-ai/cli init</code></pre>
                   <button type="button" class="snippet__copy" hidden>Copy</button>
                 </div>
               </li>
+              <li>Commit the files it writes, so everyone on the project gets the server.</li>
             </ol>
-            <p>For other agents, paste the copied config into their MCP settings.</p>
             <p>
-              A standalone CLI for terminals, with no editor needed, is coming. See <a
-                class="band__link"
-                href="#where-its-going">Where it’s going</a
-              >.
+              It sets up the agents your project already uses: Claude Code, Cursor, Codex, Gemini CLI or Kiro. To choose,
+              name them: <code>npx -y @wc-ai/cli init claude codex</code>.
+            </p>
+            <p>
+              Updating from version 1? Remove its server first, with <code>claude mcp remove wcai</code> in Claude Code.
+              Its address no longer works, and <code>init</code> won’t replace it.
+            </p>
+            <p>
+              Any other MCP client can run <code>npx -y @wc-ai/cli mcp</code>. The <a class="band__link" href={guide} target="_blank" rel="noopener">setup guide</a> has
+              the details.
             </p>
           </div>
         </details>
@@ -261,32 +281,32 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
     <section class="band work--blue next" id="where-its-going" aria-labelledby="next-heading">
       <div class="next__head">
         <div>
-          <span class="next__status">Coming, not in v1.2.1</span>
+          <span class="next__status">Coming, not in v2.0.0</span>
           <h2 class="band__headline next__headline" id="next-heading">Where it’s going</h2>
         </div>
-        <p>Agents have moved into terminals, so the next version is agent-first:</p>
+        <p>Agents can look your components up now. Here’s what’s next:</p>
       </div>
       <ul class="next__list">
-        <li class="feature">
-          <h3 class="feature__title">A CLI that runs anywhere</h3>
-          <p><code>npx</code> starts it in any project, with or without an editor.</p>
-        </li>
         <li class="feature">
           <h3 class="feature__title">Checks after every edit</h3>
           <p>Agents verify their markup against your manifests and fix their own mistakes.</p>
         </li>
         <li class="feature">
-          <h3 class="feature__title">Answers for your project</h3>
-          <p>The right import, your installed version, and how to use the component in your framework.</p>
-        </li>
-        <li class="feature">
           <h3 class="feature__title">Safer upgrades</h3>
           <p>See what a library update breaks, and where your code uses it.</p>
+        </li>
+        <li class="feature">
+          <h3 class="feature__title">Previews</h3>
+          <p>See the component your agent picked, in the chat, before it goes in your code.</p>
+        </li>
+        <li class="feature">
+          <h3 class="feature__title">VS Code in the browser</h3>
+          <p>The extension on vscode.dev, where it can’t run today.</p>
         </li>
       </ul>
       <div class="next__foot">
         <p>
-          It’s built with <a class="band__link" href="https://wc-toolkit.com" target="_blank" rel="noopener">wc-toolkit</a>, which already powers manifest
+          The checks wait on work in <a class="band__link" href="https://wc-toolkit.com" target="_blank" rel="noopener">wc-toolkit</a>, which already powers manifest
           generation and editor support for web components.
         </p>
         <p>
