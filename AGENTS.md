@@ -50,7 +50,7 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 │  │  ├─ styles/shared.css.ts   # Lit-css shared sheets adopted globally
 │  │  ├─ system/                # Disposable / events / function / lit-to-stylesheet utils
 │  │  └─ utils/hero-watcher.ts  # ORPHANED — not referenced by any entry
-│  └─ styles/              # one file per cascade-layer concern — see DESIGN.md
+│  └─ styles/              # one file per cascade-layer concern — see docs/styling.md
 │     ├─ 1-layers.css           # @layer props, base, patterns, utilities, overrides
 │     ├─ 2-props-*.css          # color + sizing tokens
 │     ├─ 3-props-*.css          # fonts, spacing, elevation, motion tokens
@@ -119,6 +119,8 @@ The repo uses git worktrees:
 
 ## Where to find things
 
+- What the site should look and sound like: `DESIGN.md`. Read it before changing anything a visitor sees.
+- How the tokens, layers and landing page staging work: `docs/styling.md`
 - Astro-port brief / plan / review / persona audit: `.work/astro-port/`
 - Landing page brief + prototype: `.work/website-handoff/` in the `feature/astro` worktree
 - Previous redesign's reference mocks (static HTML comps the current pages were built from): `.work/design-2026/mock-site/`

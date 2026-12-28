@@ -38,7 +38,7 @@ This site is public and has no browserslist, so the target is **Baseline "widely
 
 ### Step 2 — Token system
 
-The tokens are explicit. Read `DESIGN.md` and the `props.*` files before adding a value.
+The tokens are explicit. Read `DESIGN.md`, `docs/styling.md` and the `props.*` files before adding a value.
 
 | Surface                     | Tokens                                                                                                                                                     |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ This is non-negotiable. It surfaces miscalibration before it corrupts output. Th
 - **Layers.** Order is `props`, `base`, `patterns`, `utilities`, `overrides`. New patterns go in `5-patterns.css`, in an existing sublayer. Case studies have their own `cs.*` layers. Nothing new goes outside a layer.
 - **Class names** are BEM (`block__element--modifier`), checked by stylelint.
 - **Reduced motion.** `7-overrides.css` collapses every transition and animation in the light DOM, but it can't reach into a shadow root, so motion inside a Lit element needs its own query. On the landing page, movement sits inside `prefers-reduced-motion: no-preference`, and color, border and underline changes stay outside it.
-- **Durations and easings** come from the `--motion-*` table in `DESIGN.md`, picked by what the motion is.
+- **Durations and easings** come from the `--motion-*` tokens; see Motion in `DESIGN.md`, picked by what the motion is.
 - **Focus.** Every control keeps a visible `:focus-visible` outline, and keyboard focus gets the hover effect too. Don't use `currentcolor` for an outline when the control's text color changes on hover or focus.
 - **The landing page must be complete without JavaScript and with reduced motion.** `data-staged` turns on the sticky layout; check both with and without it. Don't add `scroll-padding` to the root.
 - **Comments:** none by default. See `AGENTS.md` for the four allowed tags.
@@ -98,7 +98,7 @@ This is non-negotiable. It surfaces miscalibration before it corrupts output. Th
 
 1. `pnpm lint:css` and `pnpm check` report no errors, and `pnpm build` ends with `Complete!`. Prettier formats `.css`, `.ts` and `.md` here, not `.astro`.
 2. Look at the result in a headless browser at the sizes in `TESTING.md`.
-3. If you changed a token, pattern or component listed in `DESIGN.md`, update it.
+3. If you changed a design rule, update `DESIGN.md`. If you changed how something in `docs/styling.md` works, update that. Don't log changes in either.
 
 ## When to load which reference
 

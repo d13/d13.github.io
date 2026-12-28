@@ -23,6 +23,7 @@ pnpm preview      # serve dist/
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md) — orientation for future agent runs (stack, layout, conventions, gotchas).
-- [`DESIGN.md`](DESIGN.md) — tokens, component inventory, web-component conventions, future-state hooks.
+- [`DESIGN.md`](DESIGN.md) — design brief: what the site should look and sound like. Read before changing anything visible.
+- [`docs/styling.md`](docs/styling.md) — how the tokens, layers and landing page staging work.
 - [`TESTING.md`](TESTING.md) — verification approach and Playwright smoke.
 - `.work/astro-port/` — the brief, plan, review, and persona audit for the Astro port.
