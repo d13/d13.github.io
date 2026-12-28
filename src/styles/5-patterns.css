@@ -2832,7 +2832,11 @@
       border-width: 1px 0 0 1px;
     }
 
-    img + img {
+    .today__steps {
+      border-block-start-width: 0;
+    }
+
+    .today__markup {
       margin-block-start: 16px;
     }
 
@@ -2866,14 +2870,6 @@
     grid-row: 1 / span 2;
     grid-column: 1;
     align-self: start;
-
-    @media (width > 1000px) {
-      img {
-        aspect-ratio: 1428 / 1365;
-        object-fit: cover;
-        object-position: top;
-      }
-    }
   }
 
   .today__agents {
@@ -3219,6 +3215,13 @@
       img {
         inline-size: max(100%, 640px);
         max-inline-size: none;
+      }
+
+      .today__prompt {
+        inline-size: 100%;
+        block-size: calc(max(100vw, min(640px, 159vw)) * 270 / 2076);
+        object-fit: cover;
+        object-position: right;
       }
 
       figcaption {

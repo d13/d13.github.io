@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHeader from '../../components/home/HomeHeader.astro';
+import promptLight from '../../assets/projects/wcai/chat-prompt-light.webp';
+import promptDark from '../../assets/projects/wcai/chat-prompt-dark.webp';
 import chatLight from '../../assets/projects/wcai/chat-light.webp';
 import chatDark from '../../assets/projects/wcai/chat-dark.webp';
 import markupLight from '../../assets/projects/wcai/chat-markup-light.webp';
@@ -17,12 +19,13 @@ const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vsc
 const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
 const repo = 'https://github.com/d13/vscode-web-components-ai';
 const guide = `${repo}/blob/main/docs/configure-mcp.md`;
+const promptAlt = 'A prompt to Copilot in VS Code: “Add a confirmation dialog before deleting a file”.';
 const chatAlt =
-  'Copilot in VS Code, about to add a confirmation step before a file is deleted. It makes three calls to Web Component AI Tools, to find components, get one, and see how it’s used, then edits two files.';
+  'Copilot’s first steps. Among them are four calls to Web Component AI Tools: to find components, get one, see how it’s used, and find where the project uses it.';
 const markupAlt =
   'The markup Copilot added to index.html, highlighted: a wa-dialog labelled “Delete file?”, with wa-button elements for Cancel and Delete in its footer slot.';
 const componentsAlt =
-  'The Components view in VS Code. The project’s own file-card comes first, then the 81 components in Web Awesome 3.16.0. wa-button is open to its import and the parts of its API, with a count for each.';
+  'The Components view in VS Code. The project’s own file-card comes first, then the 81 components in Web Awesome 3.16.0. wa-badge is open to its import, the parts of its API with a count for each, and the three places the project uses it.';
 const agentsAlt =
   'The Agents view in VS Code. GitHub Copilot is built in, Claude Code and Cursor are set up, and Codex, Gemini CLI and Kiro are not set up.';
 const setUpAlt =
@@ -167,10 +170,12 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </div>
         </div>
         <figure class="today__shot">
-          <Image class="shot--light" src={chatLight} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
-          <Image class="shot--dark" src={chatDark} alt={chatAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
-          <Image class="shot--light" src={markupLight} alt={markupAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
-          <Image class="shot--dark" src={markupDark} alt={markupAlt} widths={[960, 1440, 1920]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--light today__prompt" src={promptLight} alt={promptAlt} widths={[960, 1440, 2076]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--dark today__prompt" src={promptDark} alt={promptAlt} widths={[960, 1440, 2076]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--light today__steps" src={chatLight} alt={chatAlt} widths={[960, 1440, 2076]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--dark today__steps" src={chatDark} alt={chatAlt} widths={[960, 1440, 2076]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--light today__markup" src={markupLight} alt={markupAlt} widths={[960, 1440, 2050]} sizes="(width <= 800px) 640px, 64vw" />
+          <Image class="shot--dark today__markup" src={markupDark} alt={markupAlt} widths={[960, 1440, 2050]} sizes="(width <= 800px) 640px, 64vw" />
           <figcaption>Copilot looks up the dialog, then writes it with your real components.</figcaption>
         </figure>
       </div>
