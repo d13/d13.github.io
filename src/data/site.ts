@@ -19,7 +19,7 @@ export const site = {
     number: process.env.GITHUB_RUN_NUMBER?.padStart(2, '0') ?? 'local',
   },
   og: {
-    defaultImage: '/media/social/og-image-2026.png',
+    defaultImage: '/media/social/og-image-logo.png',
   },
 } as const;
 
