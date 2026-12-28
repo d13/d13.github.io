@@ -6,8 +6,8 @@ import chatLight from '../../assets/projects/wcai/chat-light.webp';
 import chatDark from '../../assets/projects/wcai/chat-dark.webp';
 import markupLight from '../../assets/projects/wcai/chat-markup-light.webp';
 import markupDark from '../../assets/projects/wcai/chat-markup-dark.webp';
-import componentLight from '../../assets/projects/wcai/component-light.webp';
-import componentDark from '../../assets/projects/wcai/component-dark.webp';
+import componentsLight from '../../assets/projects/wcai/components-light.webp';
+import componentsDark from '../../assets/projects/wcai/components-dark.webp';
 import agentsLight from '../../assets/projects/wcai/agents-light.webp';
 import agentsDark from '../../assets/projects/wcai/agents-dark.webp';
 import setUpLight from '../../assets/projects/wcai/set-up-agents-light.webp';
@@ -21,8 +21,8 @@ const chatAlt =
   'Copilot in VS Code, about to add a confirmation step before a file is deleted. It makes three calls to Web Component AI Tools, to find components, get one, and see how it’s used, then edits two files.';
 const markupAlt =
   'The markup Copilot added to index.html, highlighted: a wa-dialog labelled “Delete file?”, with wa-button elements for Cancel and Delete in its footer slot.';
-const componentAlt =
-  'The Components view in VS Code. wa-dialog is open to its import, the parts of its API with their counts, its four events, and the two places the project uses it.';
+const componentsAlt =
+  'The Components view in VS Code. The project’s own file-card comes first, then the 81 components in Web Awesome 3.16.0. wa-button is open to its import and the parts of its API, with a count for each.';
 const agentsAlt =
   'The Agents view in VS Code. GitHub Copilot is built in, Claude Code and Cursor are set up, and Codex, Gemini CLI and Kiro are not set up.';
 const setUpAlt =
@@ -178,13 +178,13 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
         <div class="feature">
           <h3 class="feature__title">Shows you every component</h3>
           <p>
-            The Components view lists your project’s own components, then every library it finds. Open a component to see
-            its import, its API, and where you use it. Exclude any library you don’t want agents to see.
+            The Components view lists your project’s own components, then every library it finds, with its version. Open a
+            component to see its import, its API, and where you use it. Exclude any library you don’t want agents to see.
           </p>
         </div>
-        <figure class="today__view today__view--component">
-          <Image class="shot--light" src={componentLight} alt={componentAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) 100vw, max(380px, 38vw)" />
-          <Image class="shot--dark" src={componentDark} alt={componentAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) 100vw, max(380px, 38vw)" />
+        <figure class="today__view today__view--components">
+          <Image class="shot--light" src={componentsLight} alt={componentsAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) max(100vw, 476px), max(380px, 38vw)" />
+          <Image class="shot--dark" src={componentsDark} alt={componentsAlt} widths={[476, 952, 1428]} sizes="(width <= 800px) max(100vw, 476px), max(380px, 38vw)" />
         </figure>
         <div class="feature today__agents">
           <h3 class="feature__title">Shows you which agents are ready</h3>

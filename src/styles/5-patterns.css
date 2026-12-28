@@ -2862,10 +2862,18 @@
     }
   }
 
-  .today__view--component {
+  .today__view--components {
     grid-row: 1 / span 2;
     grid-column: 1;
     align-self: start;
+
+    @media (width > 1000px) {
+      img {
+        aspect-ratio: 1428 / 1365;
+        object-fit: cover;
+        object-position: top;
+      }
+    }
   }
 
   .today__agents {
@@ -3194,9 +3202,14 @@
     }
 
     .today__row--views > .feature,
-    .today__view--component {
+    .today__view--components {
       grid-row: auto;
       grid-column: 1;
+    }
+
+    .today__view--components img {
+      inline-size: max(100%, 476px);
+      max-inline-size: none;
     }
 
     .today__shot {
