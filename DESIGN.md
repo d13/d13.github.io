@@ -91,8 +91,9 @@ When something needs a design, in order:
 
 ## Components
 
-- **Buttons** (`.get__link`) are for leaving with something, such as an install. One filled button per group, always blue; the rest are outlined.
-- **Text links** are for reading more. They take the color of the text around them and are always underlined in running text.
+- **Buttons** (`.get__link`) are for the next step. One filled button per group, always blue, for the step most visitors need; the rest are outlined, and smaller (`.get__link--small`) when they matter less.
+- **Text links** are for asides in running text. If a link is the point of the section, make it a button. They take the color of the text around them and are always underlined in running text.
+- **Links to other sites** open in a new tab. Links within the site stay in the same tab, so the page transition plays.
 - **Arrows:** up and to the right leaves the site; straight right stays on it.
 - **Accordions** are for alternatives, where a visitor needs only one. They look like the page's other lists, with a small plus that becomes a minus. Opening one closes the others, so each must make sense alone.
 - **The theme control** shows a sun or a moon in the accent color, with its name in a tooltip.

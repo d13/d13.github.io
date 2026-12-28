@@ -1775,6 +1775,25 @@
     border-color: var(--color-button-primary-background);
   }
 
+  .get__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .get__link--small {
+    flex: 1 1 auto;
+    gap: 8px;
+    min-block-size: var(--landing-target);
+    padding-inline: 12px;
+    font-size: 16px;
+
+    .get__arrow {
+      inline-size: 13px;
+      block-size: 13px;
+    }
+  }
+
   .get__link:is(:hover, :focus-visible) {
     color: var(--section-background);
     background: var(--section-foreground);
@@ -1797,6 +1816,10 @@
   @media (prefers-reduced-motion: no-preference) {
     .get__link:is(:hover, :focus-visible) .get__arrow {
       translate: 3px -3px;
+    }
+
+    .get__link:is(:hover, :focus-visible) .get__arrow--onward {
+      translate: 4px 0;
     }
   }
 

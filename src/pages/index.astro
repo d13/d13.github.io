@@ -195,23 +195,30 @@ const projects = [
               So I built a VS Code extension that does just that. It finds the manifests in your code and your
               dependencies, and gives them to whichever AI assistant you use. My team uses it to build GitLens.
             </p>
-            <p><a class="band__link" href="/projects/web-component-ai-tools">See how it works</a></p>
             <div class="get" slot="end">
-              <a
-                class="get__link get__link--primary"
-                href="https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai"
-              >
-                VS Code Marketplace
-                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M3 15L15 3M6 3h9v9"></path>
+              <a class="get__link get__link--primary" href="/projects/web-component-ai-tools">
+                See how it works
+                <svg class="get__arrow get__arrow--onward" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M1 9h15M10 3l6 6-6 6"></path>
                 </svg>
               </a>
-              <a class="get__link" href="https://open-vsx.org/extension/d13/vscode-web-components-ai">
-                Open VSX
-                <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M3 15L15 3M6 3h9v9"></path>
-                </svg>
-              </a>
+              <div class="get__row">
+                <a
+                  class="get__link get__link--small"
+                  href="https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai" target="_blank" rel="noopener"
+                >
+                  VS Code Marketplace
+                  <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
+                    <path d="M3 15L15 3M6 3h9v9"></path>
+                  </svg>
+                </a>
+                <a class="get__link get__link--small" href="https://open-vsx.org/extension/d13/vscode-web-components-ai" target="_blank" rel="noopener">
+                  Open VSX
+                  <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
+                    <path d="M3 15L15 3M6 3h9v9"></path>
+                  </svg>
+                </a>
+              </div>
               <p class="get__note">Free. Works with Copilot, Cursor, Claude Code, and more.</p>
             </div>
             <div class="work__picture work__picture--session" slot="picture">
@@ -282,7 +289,7 @@ const projects = [
               <ul class="public__list">
                 {talks.map((talk, i) => (
                   <li>
-                    <a class="public__link" href={talk.href} data-talk={i + 1}>
+                    <a class="public__link" href={talk.href} target="_blank" rel="noopener" data-talk={i + 1}>
                       <span class="public__title">{talk.title}</span> <span class="public__year">{talk.year}</span>
                     </a>
                   </li>
@@ -292,7 +299,7 @@ const projects = [
               <ul class="public__list">
                 {projects.map(project => (
                   <li>
-                    <a class="public__link" href={project.href}>
+                    <a class="public__link" href={project.href} target="_blank" rel="noopener">
                       <span class="public__title">{project.name}</span>
                       <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true">
                         <path d="M3 15L15 3M6 3h9v9"></path>
@@ -303,13 +310,13 @@ const projects = [
               </ul>
               <p class="public__end" slot="end">
                 I also contribute to the tools I use, including the{' '}
-                <a href="https://github.com/estruyf/vscode-community-ui-toolkit">VS Code Community UI Toolkit</a>,{' '}
-                <a href="https://github.com/SassDoc/sassdoc">SassDoc</a>, and{' '}
-                <a href="https://github.com/alvarotrigo/fullPage.js">fullPage.js</a>.
+                <a href="https://github.com/estruyf/vscode-community-ui-toolkit" target="_blank" rel="noopener">VS Code Community UI Toolkit</a>,{' '}
+                <a href="https://github.com/SassDoc/sassdoc" target="_blank" rel="noopener">SassDoc</a>, and{' '}
+                <a href="https://github.com/alvarotrigo/fullPage.js" target="_blank" rel="noopener">fullPage.js</a>.
               </p>
               <div class="talks" slot="picture">
                 {talks.map((talk, i) => (
-                  <a class="talks__card" href={talk.href} data-talk={i + 1}>
+                  <a class="talks__card" href={talk.href} target="_blank" rel="noopener" data-talk={i + 1}>
                     <Image src={talk.image} alt={`Watch ${talk.title}`} widths={[640, 1280]} sizes={talk.sizes} />
                   </a>
                 ))}
@@ -365,13 +372,13 @@ const projects = [
           </a>
         </li>
         <li>
-          <a class="connect__link" href="https://www.linkedin.com/in/keithdaulton">
+          <a class="connect__link" href="https://www.linkedin.com/in/keithdaulton" target="_blank" rel="noopener">
             <b class="connect__name">LinkedIn</b>
             <span class="connect__address">/in/keithdaulton</span>
           </a>
         </li>
         <li>
-          <a class="connect__link" href="https://github.com/d13">
+          <a class="connect__link" href="https://github.com/d13" target="_blank" rel="noopener">
             <b class="connect__name">GitHub</b>
             <span class="connect__address">/d13</span>
           </a>

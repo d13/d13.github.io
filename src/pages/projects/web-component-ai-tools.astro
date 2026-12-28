@@ -42,15 +42,15 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           guesses.
         </p>
         <div class="get tool-hero__get">
-          <a class="get__link get__link--primary" href={marketplace}>
+          <a class="get__link get__link--primary" href={marketplace} target="_blank" rel="noopener">
             Install for VS Code
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
-          <a class="get__link" href={openVsx}>
+          <a class="get__link" href={openVsx} target="_blank" rel="noopener">
             Install for Cursor and other editors
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
-          <a class="get__link" href={repo}>
+          <a class="get__link" href={repo} target="_blank" rel="noopener">
             View on GitHub
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
@@ -176,7 +176,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </summary>
           <div class="setup__body">
             <ol role="list">
-              <li><a class="band__link" href={marketplace}>Install the extension</a> (VS Code 1.101 or later).</li>
+              <li><a class="band__link" href={marketplace} target="_blank" rel="noopener">Install the extension</a> (VS Code 1.101 or later).</li>
               <li>Open a project that uses web components.</li>
               <li>That’s it. The server registers itself; run <code>MCP: List Servers</code> to see it.</li>
             </ol>
@@ -189,7 +189,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </summary>
           <div class="setup__body">
             <ol role="list">
-              <li>Install the extension from <a class="band__link" href={openVsx}>Open VSX</a>.</li>
+              <li>Install the extension from <a class="band__link" href={openVsx} target="_blank" rel="noopener">Open VSX</a>.</li>
               <li>
                 Run <b>Web Components AI: MCP Server Information</b> from the command palette and select <b
                   >Copy Config JSON</b
@@ -249,7 +249,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
         <li>
           Publish a <code>custom-elements.json</code> with your package. <a
             class="band__link"
-            href="https://github.com/wc-toolkit/cem-generator">cem-generator</a
+            href="https://github.com/wc-toolkit/cem-generator" target="_blank" rel="noopener">cem-generator</a
           > generates one from your source.
         </li>
         <li>Point to it with <code>"customElements": "custom-elements.json"</code> in <code>package.json</code>.</li>
@@ -286,11 +286,11 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
       </ul>
       <div class="next__foot">
         <p>
-          It’s built with <a class="band__link" href="https://wc-toolkit.com">wc-toolkit</a>, which already powers manifest
+          It’s built with <a class="band__link" href="https://wc-toolkit.com" target="_blank" rel="noopener">wc-toolkit</a>, which already powers manifest
           generation and editor support for web components.
         </p>
         <p>
-          Follow along or tell me what you need on <a class="band__link" href={`${repo}/discussions`}>GitHub Discussions</a>.
+          Follow along or tell me what you need on <a class="band__link" href={`${repo}/discussions`} target="_blank" rel="noopener">GitHub Discussions</a>.
         </p>
       </div>
     </section>
@@ -299,14 +299,14 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
       <h2 class="band__headline" id="built-heading">Built on</h2>
       <ul class="public__list">
         <li>
-          <a class="public__link" href="https://custom-elements-manifest.open-wc.org/"
+          <a class="public__link" href="https://custom-elements-manifest.open-wc.org/" target="_blank" rel="noopener"
             ><span
               ><b class="public__title">Custom Elements Manifest</b>: the standard description of a web component’s API</span
             ><svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg></a
           >
         </li>
         <li>
-          <a class="public__link" href="https://modelcontextprotocol.io/"
+          <a class="public__link" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"
             ><span><b class="public__title">Model Context Protocol</b>: how agents call tools</span><svg
               class="public__arrow"
               viewBox="0 0 18 18"
@@ -315,7 +315,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           >
         </li>
         <li>
-          <a class="public__link" href="https://wc-toolkit.com"
+          <a class="public__link" href="https://wc-toolkit.com" target="_blank" rel="noopener"
             ><span><b class="public__title">wc-toolkit</b>: manifest generation, validation and editor support</span><svg
               class="public__arrow"
               viewBox="0 0 18 18"
