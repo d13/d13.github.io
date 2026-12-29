@@ -18,6 +18,8 @@ export const site = {
     number: process.env.GITHUB_RUN_NUMBER?.padStart(2, '0') ?? 'local',
   },
   og: {
+    imageWidth: 2400,
+    imageHeight: 1260,
     defaultImage: '/media/social/og-image-logo.png',
     defaultImageAlt:
       'An engineering leader who makes things people love to use. Keith Daulton, beside a folded blue and red ribbon logo.',
