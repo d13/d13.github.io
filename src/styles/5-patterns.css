@@ -1922,8 +1922,9 @@
   }
 
   /* A talk's card and its title light up together. */
+  .public__link:is(:hover, :focus-visible),
   :is(
-    :is(.public__link, .public__end a):is(:hover, :focus-visible),
+    .public__end a:is(:hover, :focus-visible),
     .work:has([data-talk='1']:is(:hover, :focus-visible)) [data-talk='1'],
     .work:has([data-talk='2']:is(:hover, :focus-visible)) [data-talk='2'],
     .work:has([data-talk='3']:is(:hover, :focus-visible)) [data-talk='3']
@@ -3123,7 +3124,9 @@
     gap: 24px clamp(32px, 6vw, 112px);
 
     .public__link {
-      padding-block: 16px;
+      gap: clamp(18px, 2vw, 28px);
+      align-items: center;
+      padding-block: 24px;
     }
 
     .public__link:is(:hover, :focus-visible) {
@@ -3131,8 +3134,48 @@
     }
 
     .public__list {
-      font-size: 18px;
+      font-size: var(--type-landing-copy-size);
+      line-height: 1.45;
     }
+
+    .public__title {
+      display: block;
+      margin-block-end: 8px;
+      font-family: var(--font-family-heading);
+      font-size: 26px;
+      font-variation-settings: 'wdth' var(--font-width-heading);
+      font-weight: var(--font-weight-heading);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .public__link:active .public__title {
+      text-decoration-thickness: 4px;
+    }
+
+    .public__arrow {
+      inline-size: 18px;
+      block-size: 18px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .public__link:is(:hover, :focus-visible) .public__arrow {
+        translate: 4px -4px;
+      }
+    }
+  }
+
+  .built__logo {
+    flex: none;
+    inline-size: clamp(48px, 3.9vw, 56px);
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+
+  .built__copy {
+    flex: 1;
+    min-inline-size: 0;
   }
 
   /* === PROJECT · SCHEMES ========================================= */

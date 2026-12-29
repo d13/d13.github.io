@@ -14,6 +14,9 @@ import agentsLight from '../../assets/projects/wcai/agents-light.webp';
 import agentsDark from '../../assets/projects/wcai/agents-dark.webp';
 import setUpLight from '../../assets/projects/wcai/set-up-agents-light.webp';
 import setUpDark from '../../assets/projects/wcai/set-up-agents-dark.webp';
+import logoManifest from '../../assets/projects/wcai/logo-custom-elements-manifest.svg';
+import LogoMcp from '../../assets/projects/wcai/logo-mcp.svg';
+import logoToolkit from '../../assets/projects/wcai/logo-wc-toolkit.svg';
 
 const marketplace = 'https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai';
 const openVsx = 'https://open-vsx.org/extension/d13/vscode-web-components-ai';
@@ -359,29 +362,34 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
       <h2 class="band__headline" id="built-heading">Built on</h2>
       <ul class="public__list">
         <li>
-          <a class="public__link" href="https://wc-toolkit.com" target="_blank" rel="noopener"
-            ><span><b class="public__title">wc-toolkit</b>: manifest generation, validation and editor support</span><svg
-              class="public__arrow"
-              viewBox="0 0 18 18"
-              aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg
-            ></a
-          >
+          <a class="public__link" href="https://wc-toolkit.com" target="_blank" rel="noopener">
+            <img class="built__logo" src={logoToolkit.src} alt="" width="64" height="64" loading="lazy" />
+            <span class="built__copy">
+              <b class="public__title">wc-toolkit</b>
+              Manifest generation, validation and editor support.
+            </span>
+            <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
         </li>
         <li>
-          <a class="public__link" href="https://custom-elements-manifest.open-wc.org/" target="_blank" rel="noopener"
-            ><span
-              ><b class="public__title">Custom Elements Manifest</b>: the standard description of a web component’s API</span
-            ><svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg></a
-          >
+          <a class="public__link" href="https://custom-elements-manifest.open-wc.org/" target="_blank" rel="noopener">
+            <img class="built__logo" src={logoManifest.src} alt="" width="64" height="64" loading="lazy" />
+            <span class="built__copy">
+              <b class="public__title">Custom Elements Manifest</b>
+              The standard description of a web component’s API.
+            </span>
+            <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
         </li>
         <li>
-          <a class="public__link" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"
-            ><span><b class="public__title">Model Context Protocol</b>: how agents call tools</span><svg
-              class="public__arrow"
-              viewBox="0 0 18 18"
-              aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg
-            ></a
-          >
+          <a class="public__link" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">
+            <LogoMcp class="built__logo" width="64" height="64" aria-hidden="true" />
+            <span class="built__copy">
+              <b class="public__title">Model Context Protocol</b>
+              How agents call tools.
+            </span>
+            <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
+          </a>
         </li>
       </ul>
     </section>
