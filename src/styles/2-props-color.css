@@ -99,7 +99,7 @@
     --color-section-blue-background: var(--color-raw-blue-40);
     --color-section-blue-foreground: #fff;
     --color-section-quiet-foreground: var(--color-raw-neutral-80);
-    --color-section-session-background: #252525;
+    --color-section-session-background: #1f1f1f;
     --color-section-page-background: #fff;
     --color-button-primary-background: var(--color-raw-blue-50);
     --color-button-primary-foreground: #fff;

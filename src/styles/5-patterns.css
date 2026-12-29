@@ -1349,8 +1349,8 @@
     background: var(--color-section-session-background);
 
     img {
-      inset: 0 auto auto -28.5%;
-      inline-size: 134.4%;
+      inset: 0 auto auto 0;
+      inline-size: max(100%, 580px);
       block-size: auto;
     }
   }
@@ -1410,6 +1410,11 @@
     .work__picture--session {
       block-size: auto;
       aspect-ratio: 1339 / 1074;
+
+      img {
+        inset-block-start: clamp(-152px, 100% - 465px, 0px);
+        inset-inline-start: clamp(-36px, 100% - 580px, 0px);
+      }
     }
 
     .work__picture--checkout {
