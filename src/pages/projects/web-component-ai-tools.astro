@@ -27,9 +27,9 @@ const markupAlt =
 const componentsAlt =
   'The Components view in VS Code. The project’s own file-card comes first, then the 81 components in Web Awesome 3.16.0. wa-badge is open to its import, the parts of its API with a count for each, and the three places the project uses it.';
 const agentsAlt =
-  'The Agents view in VS Code. GitHub Copilot is built in, Claude Code and Cursor are set up, and Codex, Gemini CLI and Kiro are not set up.';
+  'The Agents view in VS Code. GitHub Copilot is built in, and Claude Code and Grok Build (formerly Cursor) are set up. The rest are in a closed group, Other supported agents.';
 const setUpAlt =
-  'The Set Up Agents picker in VS Code, listing Claude Code, Cursor, Codex, Gemini CLI and Kiro with the config file for each. Claude Code and Cursor are selected.';
+  'The Set Up Agents picker in VS Code, listing Claude Code, Grok Build (formerly Cursor), Codex, Gemini CLI and Kiro with the config file for each. Claude Code and Grok Build are selected.';
 const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1 11.1 12 6.6Z';
 ---
 
@@ -64,7 +64,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
           <a class="get__link" href={openVsx} target="_blank" rel="noopener">
-            Install for Cursor and other editors
+            Install for Grok Build (Cursor) and others
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
           <a class="get__link" href={repo} target="_blank" rel="noopener">
@@ -237,7 +237,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
         </details>
         <details class="setup__item" name="set-up" id="cursor">
           <summary class="setup__summary">
-            <h3 class="setup__name">Cursor, Kiro, Devin Desktop and other VS Code-based editors</h3>
+            <h3 class="setup__name">Grok Build (formerly Cursor), Kiro, Devin Desktop and other VS Code-based editors</h3>
             <svg class="setup__toggle" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"></path><path class="setup__upright" d="M9 1v16"></path></svg>
           </summary>
           <div class="setup__body">
@@ -287,8 +287,8 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
               <li>Commit the files it writes, so everyone on the project gets the server.</li>
             </ol>
             <p>
-              It sets up the agents your project already uses: Claude Code, Cursor, Codex, Gemini CLI or Kiro. To choose,
-              name them: <code>npx -y @wc-ai/cli init claude codex</code>.
+              It sets up the agents your project already uses: Claude Code, Grok Build (formerly Cursor), Codex, Gemini CLI
+              or Kiro. To choose, name them: <code>npx -y @wc-ai/cli init claude codex</code>.
             </p>
             <p>
               Updating from version 1.2 or earlier? If you added its server to Claude Code, run
