@@ -17,6 +17,12 @@ export const site = {
     version: `${String(buildDate.getFullYear())}.${String(buildDate.getMonth() + 1).padStart(2, '0')}`,
     number: process.env.GITHUB_RUN_NUMBER?.padStart(2, '0') ?? 'local',
   },
+  // SEE: fixed versions and their hashes are listed at https://www.goatcounter.com/help/countjs-versions
+  goatcounter: {
+    endpoint: 'https://kd13.goatcounter.com/count',
+    script: 'https://gc.zgo.at/count.v5.js',
+    integrity: 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ',
+  },
   og: {
     imageWidth: 2400,
     imageHeight: 1260,

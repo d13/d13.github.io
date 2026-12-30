@@ -31,7 +31,7 @@ Keith Daulton's personal site. `/` is a scroll-driven landing page: a bracket he
 │  ├─ layouts/
 │  │  └─ BaseLayout.astro       # html + head (meta/OG/fonts/theme scripts) + chrome + slot
 │  ├─ assets/home/         # full-quality landing page images, resized by astro:assets
-│  ├─ components/          # SiteHeader (nav + <d-modes-menu>), SiteFooter, SkipLinks, PageMeta
+│  ├─ components/          # SiteHeader (nav + <d-modes-menu>), SiteFooter, SkipLinks, PageMeta, VisitorCount
 │  │  └─ home/                  # HomeHeader (also /404), WorkSection, BrandMark
 │  ├─ pages/
 │  │  ├─ index.astro            # / — landing: every section's copy, as plain HTML
@@ -94,6 +94,7 @@ To use the compound config, start Chrome with `--remote-debugging-port=9222` or 
 - **Web components.** New components use Lit. Native registration via `customElements.define` (or `@customElement`). Lazy-imported from the page's script entry so HTML renders before the upgrade.
 - **Theme modes.** `<html data-scheme="auto|light|dark" data-accent="mix|blue|red">`. `<d-modes-menu>` (in `SiteHeader` and `HomeHeader`) persists choices to `localStorage` (`d13:scheme`, `d13:accent`); an inline script in `BaseLayout`'s head re-applies them before paint. The landing page starts dark (`mode="dark"`) until a visitor chooses. Its `base` and `inverse` sections follow the scheme; the theme, black, red and blue ones don't.
 - **Routing.** File-based. `/` is the primary surface; in-page nav uses section anchors (`#language` for Work, `#story` for About, `#connect`).
+- **Visitor counts.** `VisitorCount.astro` loads GoatCounter in both layouts, on the live hostname only, so dev and preview send nothing. Name a counted link or button with `countClick()` from `src/data/clicks.ts`, and start the name with its page.
 - **Locked copy.** All landing page text in `index.astro` and `src/data/home.ts` is approved word for word. Treat as data, not copy.
 - **Accessibility.** Skip-links at the top of every page. Custom elements declare `aria-hidden` where they are decorative. The landing page must stay complete with reduced motion and without JavaScript.
 - **Agent skills.** Use `modern-css` for any CSS change, `a11y-audit` for one component or folder, and `a11y-flow-audit` for a whole page. The audits write to `.work/audits/`, which is git-ignored. Each skill has a `REFRESH.md` for its browser-support or spec data.

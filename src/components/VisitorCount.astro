@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site.ts';
+
+const { hostname } = new URL(site.url);
+const { endpoint, script, integrity } = site.goatcounter;
+---
+
+<script is:inline define:vars={{ hostname, endpoint, script, integrity }}>
+  if (location.hostname === hostname) {
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.crossOrigin = 'anonymous';
+    tag.integrity = integrity;
+    tag.dataset.goatcounter = endpoint;
+    tag.src = script;
+    document.head.append(tag);
+  }
+</script>

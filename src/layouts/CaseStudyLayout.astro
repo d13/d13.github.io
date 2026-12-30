@@ -5,6 +5,7 @@
  * and tokens. It is noindex by default: case studies live on unlinked paths.
  */
 import PageMeta from '../components/PageMeta.astro';
+import VisitorCount from '../components/VisitorCount.astro';
 import '../styles/case-study/case-study.css';
 import '../styles/case-study/vscode-theme.css';
 
@@ -65,6 +66,7 @@ const boot = { themeIds, themeStorageKey, modeStorageKey, lightTheme: lightTheme
         }
       })();
     </script>
+    <VisitorCount />
   </head>
   <body class="cs-page">
     <a class="cs-skip" href="#cs-main">Skip to content</a>

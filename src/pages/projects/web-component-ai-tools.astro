@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHeader from '../../components/home/HomeHeader.astro';
+import { countClick } from '../../data/clicks.ts';
 import promptLight from '../../assets/projects/wcai/chat-prompt-light.webp';
 import promptDark from '../../assets/projects/wcai/chat-prompt-dark.webp';
 import chatLight from '../../assets/projects/wcai/chat-light.webp';
@@ -64,15 +65,15 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           >.
         </p>
         <div class="get tool-hero__get">
-          <a class="get__link get__link--primary" href={marketplace} target="_blank" rel="noopener">
+          <a class="get__link get__link--primary" href={marketplace} {...countClick('ai-tools: marketplace (top)')} target="_blank" rel="noopener">
             Install for VS Code
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
-          <a class="get__link" href={openVsx} target="_blank" rel="noopener">
+          <a class="get__link" href={openVsx} {...countClick('ai-tools: open-vsx (top)')} target="_blank" rel="noopener">
             Install for Grok Build (Cursor) and others
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
-          <a class="get__link" href={repo} target="_blank" rel="noopener">
+          <a class="get__link" href={repo} {...countClick('ai-tools: github')} target="_blank" rel="noopener">
             View on GitHub
             <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M6 3h9v9"></path></svg>
           </a>
@@ -232,7 +233,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </summary>
           <div class="setup__body">
             <ol role="list">
-              <li><a class="band__link" href={marketplace} target="_blank" rel="noopener">Install the extension</a> (VS Code 1.101 or later).</li>
+              <li><a class="band__link" href={marketplace} {...countClick('ai-tools: marketplace (set up)')} target="_blank" rel="noopener">Install the extension</a> (VS Code 1.101 or later).</li>
               <li>Open a project that uses web components, and trust it if VS Code asks.</li>
               <li>That’s it. The server registers itself; run <code>MCP: List Servers</code> to see it.</li>
             </ol>
@@ -246,7 +247,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
           </summary>
           <div class="setup__body">
             <ol role="list">
-              <li>Install the extension from <a class="band__link" href={openVsx} target="_blank" rel="noopener">Open VSX</a>.</li>
+              <li>Install the extension from <a class="band__link" href={openVsx} {...countClick('ai-tools: open-vsx (set up)')} target="_blank" rel="noopener">Open VSX</a>.</li>
               <li>
                 Run <b>Set Up Agents…</b> from the Agents view or the command palette, and pick your agents.
                 <figure class="notice">
@@ -285,7 +286,7 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
                     class="code"
                     tabindex="0"
                     aria-label="Command to set up your agents"><code>npx -y @wc-ai/cli init</code></pre>
-                  <button type="button" class="snippet__copy" hidden>Copy</button>
+                  <button type="button" class="snippet__copy" {...countClick('ai-tools: copy install command')} hidden>Copy</button>
                 </div>
               </li>
               <li>Commit the files it writes, so everyone on the project gets the server.</li>

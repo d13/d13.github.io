@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/home/BrandMark.astro';
 import HomeHeader from '../components/home/HomeHeader.astro';
 import WorkSection from '../components/home/WorkSection.astro';
+import { countClick } from '../data/clicks.ts';
 import { defaultStepId, previewThemes, workflowSteps } from '../data/home.ts';
 import aiTools from '../assets/home/web-component-ai-tools.webp';
 import checkout from '../assets/home/chewy-checkout.png';
@@ -56,7 +57,7 @@ const talks = [
 
 const projects = [
   { name: 'GitLens', href: 'https://github.com/gitkraken/vscode-gitlens' },
-  { name: 'Web Component AI Tools', href: 'https://github.com/d13/vscode-web-components-ai' },
+  { name: 'Web Component AI Tools', href: 'https://github.com/d13/vscode-web-components-ai', click: 'home: ai-tools github' },
   { name: 'This website', href: 'https://github.com/d13/d13.github.io' },
 ];
 ---
@@ -206,13 +207,14 @@ const projects = [
                 <a
                   class="get__link get__link--small"
                   href="https://marketplace.visualstudio.com/items?itemName=d13.vscode-web-components-ai" target="_blank" rel="noopener"
+                  {...countClick('home: ai-tools marketplace')}
                 >
                   VS Code Marketplace
                   <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
                     <path d="M3 15L15 3M6 3h9v9"></path>
                   </svg>
                 </a>
-                <a class="get__link get__link--small" href="https://open-vsx.org/extension/d13/vscode-web-components-ai" target="_blank" rel="noopener">
+                <a class="get__link get__link--small" href="https://open-vsx.org/extension/d13/vscode-web-components-ai" {...countClick('home: ai-tools open-vsx')} target="_blank" rel="noopener">
                   Open VSX
                   <svg class="get__arrow" viewBox="0 0 18 18" aria-hidden="true">
                     <path d="M3 15L15 3M6 3h9v9"></path>
@@ -299,7 +301,7 @@ const projects = [
               <ul class="public__list">
                 {projects.map(project => (
                   <li>
-                    <a class="public__link" href={project.href} target="_blank" rel="noopener">
+                    <a class="public__link" href={project.href} {...(project.click ? countClick(project.click) : {})} target="_blank" rel="noopener">
                       <span class="public__title">{project.name}</span>
                       <svg class="public__arrow" viewBox="0 0 18 18" aria-hidden="true">
                         <path d="M3 15L15 3M6 3h9v9"></path>

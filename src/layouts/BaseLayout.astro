@@ -4,6 +4,7 @@ import PageMeta from '../components/PageMeta.astro';
 import SkipLinks from '../components/SkipLinks.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import VisitorCount from '../components/VisitorCount.astro';
 import '../styles/1-layers.css';
 import '../styles/2-props-color.css';
 import '../styles/2-props-sizing.css';
@@ -115,6 +116,7 @@ function schemeMedia(scheme: 'light' | 'dark'): string {
         }
       })();
     </script>
+    <VisitorCount />
   </head>
   <body class={bodyClass}>
     <SkipLinks />
