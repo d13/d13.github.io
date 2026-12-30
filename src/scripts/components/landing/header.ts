@@ -11,7 +11,7 @@ export function watchLandingHeader(): void {
   const surfaces = [
     ...document.querySelectorAll<HTMLElement>('.landing-hero, .work, .band, .scenic, .connect, .footer'),
   ];
-  let phase: LandingPhase = 'static';
+  let phase: LandingPhase = document.querySelector('.landing[data-staged]') ? 'hero' : 'static';
 
   const update = () => {
     const middle = header.offsetHeight / 2;

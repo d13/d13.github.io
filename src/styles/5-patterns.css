@@ -988,6 +988,10 @@
       position: sticky;
       inset-block-start: calc(100svh - var(--landing-content-height, 100svh));
     }
+
+    &:has(.landing__brackets:not(:defined)) .landing__content {
+      clip-path: inset(100% 0 0);
+    }
   }
 
   /* === LANDING · HEADER ========================================= */

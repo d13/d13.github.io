@@ -68,6 +68,34 @@ const projects = [
     import '../scripts/home.ts';
   </script>
   <div class="landing" id="landing">
+    <script is:inline>
+      // KEEP: before first paint. Staging later hides the headline again and moves a restored scroll position.
+      (function () {
+        var landing = document.getElementById('landing');
+        var navigation = performance.getEntriesByType('navigation')[0];
+        var arrivingAtHash = location.hash && (!navigation || navigation.type === 'navigate');
+        if (arrivingAtHash || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        var unstage = function () {
+          if (!customElements.get('d-brackets')) {
+            landing.removeAttribute('data-staged');
+          }
+        };
+        landing.setAttribute('data-staged', '');
+        addEventListener(
+          'error',
+          function (e) {
+            if (e.target instanceof HTMLScriptElement && e.target.type === 'module') {
+              unstage();
+            }
+          },
+          true,
+        );
+        setTimeout(unstage, 5000);
+      })();
+    </script>
     <div class="landing__backdrop" data-landing-backdrop></div>
     <div class="landing__stage" data-landing-stage>
       <section class="landing-hero" id="hero" data-landing-hero>
