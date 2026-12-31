@@ -121,7 +121,7 @@ function schemeMedia(scheme: 'light' | 'dark'): string {
   <body class={bodyClass}>
     <SkipLinks />
     <slot name="header"><SiteHeader /></slot>
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter isHome={isHome} />
   </body>
 </html>

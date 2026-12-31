@@ -1191,7 +1191,8 @@
 
   .landing-hero {
     display: grid;
-    place-content: center;
+    grid-template-columns: 100%;
+    align-content: center;
     block-size: 100svh;
     padding-block-start: 4svh;
     color: var(--color-section-base-foreground);
@@ -1206,7 +1207,6 @@
 
   .landing-hero__headline {
     font-size: var(--type-landing-hero-size);
-    text-wrap: nowrap;
   }
 
   .landing-hero__sub {
@@ -1226,6 +1226,12 @@
 
     .landing-hero__narrow {
       display: inline;
+    }
+  }
+
+  @media (height <= 400px) {
+    .landing-hero {
+      padding-block-start: var(--landing-header-height);
     }
   }
 

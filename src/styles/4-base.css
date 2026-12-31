@@ -61,6 +61,10 @@
     outline: var(--size-rule-heavy) solid var(--color-focus-foreground);
     outline-offset: var(--spacing-xs);
   }
+
+  main:focus-visible {
+    outline: none;
+  }
 }
 
 @layer base.content {
