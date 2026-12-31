@@ -34,8 +34,9 @@ Put movement inside `prefers-reduced-motion: no-preference`, and leave color, bo
 
 ## Landing page staging
 
-- `data-staged` on `.landing` turns on the fixed and sticky layout. An inline script in `index.astro` sets it before first paint, and removes it if the brackets fail to load. When a visitor arrives at a hash, or changes their motion setting, `<d-brackets>` sets it instead. With reduced motion or no JavaScript it is never set, and the page scrolls normally.
-- Until `<d-brackets>` is defined, CSS clips the work so it can't show under the headline.
+- `data-staged` on `.landing` turns on the fixed and sticky layout. An inline script in `index.astro` sets it before first paint. When a visitor arrives at a hash, or changes their motion setting, `<d-brackets>` sets it instead. With reduced motion or no JavaScript it is never set, and the page scrolls normally.
+- Until `<d-brackets>` is defined, `ClosedBrackets.astro` draws the closed logo and CSS clips the headline and the work. The headline stays available to screen readers.
+- If the brackets fail, take over 2 seconds, or focus or a hash link reaches the page first, the inline script swaps `data-staged` for `data-plain`. The page then stays plain for that visit, so a late script can't move it.
 - `<d-brackets>` announces each phase with a `d-landing-phase` event. `landing/header.ts` uses that to color, clear or hide the header.
 - `<d-theme-picker>` sets the section colors on `#language` and fires `d-landing-theme`, so the header follows. The theme colors are in `src/data/home.ts`.
 - Workflow steps jump to their final layout and animate back from the old one with `translate` and `scale`.

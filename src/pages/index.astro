@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/home/BrandMark.astro';
+import ClosedBrackets from '../components/home/ClosedBrackets.astro';
 import HomeHeader from '../components/home/HomeHeader.astro';
 import WorkSection from '../components/home/WorkSection.astro';
 import { countClick } from '../data/clicks.ts';
@@ -69,7 +70,7 @@ const projects = [
   </script>
   <div class="landing" id="landing">
     <script is:inline>
-      // KEEP: before first paint. Staging later hides the headline again and moves a restored scroll position.
+      // KEEP: before first paint. Staging later shows the headline, covers it again and moves a restored scroll position.
       (function () {
         var landing = document.getElementById('landing');
         var navigation = performance.getEntriesByType('navigation')[0];
@@ -77,23 +78,41 @@ const projects = [
         if (arrivingAtHash || matchMedia('(prefers-reduced-motion: reduce)').matches) {
           return;
         }
+        landing.setAttribute('data-staged', '');
 
-        var unstage = function () {
-          if (!customElements.get('d-brackets')) {
-            landing.removeAttribute('data-staged');
+        var showPlainPage = function (target, block) {
+          if (customElements.get('d-brackets') || landing.hasAttribute('data-plain')) {
+            return;
+          }
+          landing.setAttribute('data-plain', '');
+          landing.removeAttribute('data-staged');
+          if (target) {
+            target.scrollIntoView({ block: block, behavior: 'instant' });
           }
         };
-        landing.setAttribute('data-staged', '');
+        setTimeout(function () {
+          showPlainPage();
+        }, 2000);
+        document.addEventListener('focusin', function (e) {
+          if (landing.contains(e.target) || e.target.closest('.footer')) {
+            showPlainPage(e.target, 'nearest');
+          }
+        });
+        addEventListener('hashchange', function () {
+          var target = document.getElementById(location.hash.slice(1));
+          if (target && (landing.contains(target) || target.contains(landing))) {
+            showPlainPage(target, 'start');
+          }
+        });
         addEventListener(
           'error',
           function (e) {
             if (e.target instanceof HTMLScriptElement && e.target.type === 'module') {
-              unstage();
+              showPlainPage();
             }
           },
           true,
         );
-        setTimeout(unstage, 5000);
       })();
     </script>
     <div class="landing__backdrop" data-landing-backdrop></div>
@@ -117,7 +136,7 @@ const projects = [
           the people using them.
         </p>
       </section>
-      <d-brackets class="landing__brackets" aria-hidden="true"></d-brackets>
+      <d-brackets class="landing__brackets" aria-hidden="true"><ClosedBrackets /></d-brackets>
     </div>
     <div class="landing__way">
       <div class="landing__pin">

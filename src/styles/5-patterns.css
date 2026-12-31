@@ -938,7 +938,42 @@
     display: none;
   }
 
-  /* The bracket choreography. d-brackets sets data-staged once it takes over the scroll. */
+  .landing:not([data-staged]) .closed-brackets {
+    display: none;
+  }
+
+  /* KEEP: same size and place as the closed pose in brackets.ts, which takes over from this without a jump. */
+  .closed-brackets {
+    position: absolute;
+    inset-block-start: 52%;
+    inset-inline-start: 50%;
+    block-size: min(52%, 70.2vw);
+    aspect-ratio: 749 / 899;
+    overflow: visible;
+    translate: -50% -50%;
+  }
+
+  .closed-brackets__red {
+    --side: var(--mark-red);
+  }
+
+  .closed-brackets__blue {
+    --side: var(--mark-blue);
+  }
+
+  .closed-brackets__facet {
+    fill: color-mix(in srgb, var(--side), #000 var(--shade));
+    stroke: color-mix(in srgb, var(--side), #000 var(--shade));
+    stroke-width: 1;
+  }
+
+  .closed-brackets__patch {
+    opacity: 0.86;
+    fill: var(--mark-red);
+    stroke: var(--mark-red);
+    stroke-width: 2.5;
+  }
+
   .landing[data-staged] {
     .landing__backdrop {
       position: fixed;
@@ -989,8 +1024,18 @@
       inset-block-start: calc(100svh - var(--landing-content-height, 100svh));
     }
 
-    &:has(.landing__brackets:not(:defined)) .landing__content {
-      clip-path: inset(100% 0 0);
+    .landing__brackets:not(:defined) {
+      opacity: 1;
+    }
+
+    &:has(.landing__brackets:not(:defined)) {
+      .landing-hero {
+        clip-path: inset(50%);
+      }
+
+      .landing__content {
+        clip-path: inset(100% 0 0);
+      }
     }
   }
 

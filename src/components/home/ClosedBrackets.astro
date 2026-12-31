@@ -1,0 +1,23 @@
+---
+import { facets, markHeight, markWidth, type Side } from '../../scripts/components/landing/geometry.ts';
+
+const sides: Side[] = ['red', 'blue'];
+---
+
+<svg class="mark closed-brackets" viewBox={`0 0 ${markWidth} ${markHeight}`} aria-hidden="true">
+  {sides.map(side => (
+    <g class={`closed-brackets__${side}`}>
+      {facets.filter(facet => facet.side === side).map(facet => (
+        <polygon class="closed-brackets__facet" points={facet.points} style={`--shade: ${facet.shade}%`}></polygon>
+      ))}
+    </g>
+  ))}
+  <linearGradient id="closed-fold" x1="149.8" y1="524.4" x2="599.3" y2="973.8" gradientUnits="userSpaceOnUse">
+    <stop stop-opacity="0.48"></stop>
+    <stop offset="0.03" stop-opacity="0.4"></stop>
+    <stop offset="0.22" stop-opacity="0.25"></stop>
+    <stop offset="0.51" stop-opacity="0"></stop>
+  </linearGradient>
+  <path d="M74.9 599.333L224.7 449.5L674.1 899H374.5Z" fill="url(#closed-fold)"></path>
+  <path class="closed-brackets__patch" d="M187.749 712.208L337.549 562.374L487.349 712.208L337.549 862.041Z"></path>
+</svg>

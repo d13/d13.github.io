@@ -247,7 +247,7 @@ export class Brackets extends LitElement {
       return;
     }
 
-    const shouldStage = !this.reducedMotion.matches;
+    const shouldStage = !this.reducedMotion.matches && !this.landing.hasAttribute('data-plain');
     if (shouldStage !== this.staged) {
       this.setStaged(shouldStage);
     }
