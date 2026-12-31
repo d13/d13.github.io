@@ -1,6 +1,8 @@
 import { litToStyleSheet } from './system/lit-to-stylesheet';
 import * as sharedStyles from './styles/shared.css';
 import { watchLandingHeader } from './components/landing/header';
+// KEEP: not lazy. The figure is hidden before this loads, so its content waits on it.
+import './components/project/logo-reveal';
 
 const styles = litToStyleSheet(...Object.values(sharedStyles));
 document.adoptedStyleSheets.push(...styles);
@@ -54,5 +56,4 @@ openTarget();
 // Defer custom-element registration so shared styles are adopted first.
 setTimeout(() => {
   void import('./components/modes-menu');
-  void import('./components/project/logo-reveal');
 });

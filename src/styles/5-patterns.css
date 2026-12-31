@@ -2615,6 +2615,17 @@
       }
     }
 
+    /* KEEP: opacity, not visibility, so screen readers can read the figure before the script loads. */
+    d-logo-reveal:not(:defined) .tag-figure--logo[data-logo] {
+      .tag-figure__type {
+        visibility: visible;
+      }
+
+      :is(.tag-figure__type, dd, figcaption) {
+        opacity: 0;
+      }
+    }
+
     .tag-figure--logo[data-logo] :is(.tag-figure__api dt, .tag-figure__line) {
       transition:
         opacity var(--motion-duration-2) var(--motion-ease-out),

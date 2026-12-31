@@ -81,6 +81,33 @@ const spark = 'M12 6.6Q12.9 11.1 17.4 12Q12.9 12.9 12 17.4Q11.1 12.9 6.6 12Q11.1
       </div>
       <d-logo-reveal>
         <figure class="tag-figure tag-figure--logo">
+          <script is:inline>
+            // KEEP: before first paint, or the finished figure shows before its intro hides it.
+            (function () {
+              var figure = document.currentScript.parentElement;
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+              }
+              figure.setAttribute('data-logo', 'wait');
+
+              var showPlainFigure = function () {
+                if (!customElements.get('d-logo-reveal')) {
+                  figure.removeAttribute('data-logo');
+                  figure.setAttribute('data-plain', '');
+                }
+              };
+              setTimeout(showPlainFigure, 2000);
+              addEventListener(
+                'error',
+                function (e) {
+                  if (e.target instanceof HTMLScriptElement && e.target.type === 'module') {
+                    showPlainFigure();
+                  }
+                },
+                true,
+              );
+            })();
+          </script>
           <div class="tag-figure__tag">
             <span class="tag-figure__bracket tag-figure__bracket--open" aria-hidden="true"></span>
             <span class="tag-figure__name"

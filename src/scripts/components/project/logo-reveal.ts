@@ -46,7 +46,7 @@ export class LogoReveal extends LitElement {
 
   override firstUpdated(): void {
     const figure = this.querySelector<HTMLElement>('.tag-figure--logo');
-    if (!figure || this.still.matches) {
+    if (!figure || this.still.matches || figure.hasAttribute('data-plain')) {
       return;
     }
 
